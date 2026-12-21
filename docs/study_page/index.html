@@ -125,6 +125,14 @@ pre{overflow-x:auto;background:light-dark(#f3f3f7,#171a2a);padding:14px;border-r
 <p>The same headroom runs several independent answers at once: 16 sampled answers per decode step cost 1.5× one. A majority vote on GSM8K math problems lifts Qwen2.5-1.5B from 72.7% to 85.3% at about twice the time per problem, close to Qwen2.5-3B answering once (87.0% in the same time). Qwen2.5-3B goes from 87.0% to 91.0% for 1.25× the time. Most of the extra time is waiting for the longest answer, not computing the extra ones.</p>
 <figure><img src="figures/votes.svg" alt="Line chart of GSM8K accuracy against seconds per problem. Qwen2.5-1.5B: one answer 72.7% at 1.1 s, vote of 4 80.0% at 1.4 s, vote of 8 83.3% at 1.6 s, vote of 16 85.3% at 1.9 s. Qwen2.5-3B: one answer 87.0% at 2.1 s, vote of 4 91.0% at 2.7 s, vote of 8 91.3% at 2.9 s, vote of 16 93.0% at 3.8 s."><figcaption>First 300 GSM8K test problems, INT8 engines, temperature 0.7, majority vote. Standard errors are about 2 points.</figcaption></figure>
 <p>Stopping once 3 of 8 answers agree removes most of that wait. On problems not used to choose the rule, it takes 21–22% less time than the full vote with accuracy within 1 point: Qwen2.5-1.5B goes from 75.2% to 80.8% for 1.30× the time of one answer (500 problems), Qwen2.5-3B from 84.8% to 89.2% for 1.20× (250 problems).</p>
+<p>The answers can also draft for each other: they repeat each other's phrases, so what followed the same few tokens in another answer is a free guess (a known idea, <a href="https://arxiv.org/abs/2503.05330">Li et al., 2025</a>). With it, the stopped vote of 8 takes about the time of one plainly decoded answer:</p>
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th>1 answer, plain</th><th>Stopped vote of 8</th></tr></thead>
+<tbody>
+<tr><td>Qwen2.5-1.5B</td><td>75.2%, 1.07 s</td><td><b>82.2%, 1.10 s</b></td></tr>
+<tr><td>Qwen2.5-3B</td><td>84.8%, 2.08 s</td><td><b>89.2%, 1.93 s</b></td></tr>
+</tbody></table></div>
+<p>A single answer sped up by a draft model would again be faster than the vote, and voting only applies to answers that can be compared, such as a number.</p>
 
 <h2 id="traps">Measurement traps on a consumer GPU</h2>
 <p>Each changed a result in this project by 10% to 10× before it was caught.</p>

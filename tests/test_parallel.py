@@ -35,19 +35,26 @@ def test_batched_attention(B):
 
 
 @pytest.mark.skipif(not (MODEL / "model.safetensors").exists(), reason="model not downloaded")
-def test_sampler_matches_greedy_at_low_temperature():
+@pytest.mark.parametrize("n,draft", [(3, 0), (8, 1), (4, 3)])
+def test_sampler_matches_greedy_at_low_temperature(n, draft):
     from engine.parallel import ParallelSampler
+    from transformers import AutoTokenizer
     from engine.qwen2 import Qwen2Engine
     eng = Qwen2Engine(MODEL, max_ctx=512, backend="triton", weights="int8")
-    prompt = torch.tensor([151644, 872, 198, 3838, 374, 220, 17, 10, 17, 30, 151645, 198, 151644, 77091, 198],
-                          device="cuda")
-    greedy = eng.generate(prompt, 24)
-    sm = ParallelSampler(eng, 3, temperature=1e-4)
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    text = tok.apply_chat_template([{"role": "user", "content": "Write this sentence six times, one per line: "
+                                     "The quick brown fox jumps over the lazy dog."}],
+                                   add_generation_prompt=True, tokenize=False)
+    prompt = torch.tensor(tok(text, add_special_tokens=False).input_ids, device="cuda")
+    greedy = eng.generate(prompt, 96)
+    if 151645 in greedy:
+        greedy = greedy[:greedy.index(151645) + 1]
+    sm = ParallelSampler(eng, n, temperature=1e-4, draft=draft, stop_ids=(151645,))
     sm.start(prompt)
-    seqs, _ = sm.run(24, [151645])
-    for s in seqs:
-        n = min(len(s), 24)
-        assert s[:n] == greedy[:n]
+    seqs, steps = sm.run(96, [151645], check_every=1)
+    assert all(s == greedy for s in seqs)
+    if draft:  # a repetitive answer: guesses must save steps
+        assert steps < 0.8 * len(greedy)
 
 
 @pytest.mark.skipif(not (MODEL / "model.safetensors").exists(), reason="model not downloaded")

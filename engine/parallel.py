@@ -5,6 +5,13 @@ independent sequences reads the weights once, like one step for one sequence. Th
 module decodes N sequences that share a prompt, each with its own KV cache, in one CUDA
 graph per step, with temperature sampling on the GPU (Gumbel-max: argmax of
 logits / temperature + Gumbel noise, which samples from softmax(logits / temperature)).
+
+With draft > 0 each step also checks `draft` guessed tokens per sequence. Guesses are
+copied from the text so far: the tokens that followed the latest place where the
+sequence's last 2-4 tokens already occurred, in its own text or in the other answers
+(answers to one prompt repeat each other's phrases; Li et al., arXiv 2503.05330). A guess
+is kept only if it equals the token sampled for that position, so the answers follow the
+same distribution as without drafting; a wrong guess only wastes its row.
 """
 
 from __future__ import annotations
@@ -15,27 +22,68 @@ from engine.speculative import BLOCK_M, MultiAttention, forward_tokens
 
 
 class ParallelSampler:
-    def __init__(self, eng, n: int, temperature: float = 0.7):
-        assert 1 <= n <= BLOCK_M and eng.weights == "int8"
+    def __init__(self, eng, n: int, temperature: float = 0.7, draft: int = 0,
+                 stop_ids: tuple[int, ...] = ()):
+        """stop_ids: tokens after which a sequence is frozen on the GPU (needed with
+        draft > 0, where sequences advance at different rates)."""
+        assert n >= 1 and n * (1 + draft) <= BLOCK_M and eng.weights == "int8"
+        assert draft == 0 or stop_ids
         cfg = eng.cfg
-        self.eng, self.n, self.temperature = eng, n, temperature
+        self.eng, self.n, self.temperature, self.draft = eng, n, temperature, draft
         dev, C = eng.device, eng.max_ctx
         self.kv = torch.zeros((n, cfg.layers, 2, cfg.kv_heads, C, cfg.head_dim), dtype=eng.dtype, device=dev)
-        self.att = MultiAttention(cfg.heads, cfg.kv_heads, cfg.head_dim, C, 1, dev, max_b=n)
-        self.tok = torch.zeros(n, dtype=torch.long, device=dev)
-        self.pos = torch.zeros(n, dtype=torch.long, device=dev)
+        self.att = MultiAttention(cfg.heads, cfg.kv_heads, cfg.head_dim, C, 1 + draft, dev, max_b=n)
+        self.tok = torch.zeros(n, dtype=torch.long, device=dev)   # last sampled token, not yet fed
+        self.pos = torch.zeros(n, dtype=torch.long, device=dev)   # its position
         self.out = torch.zeros(n, C, dtype=torch.long, device=dev)
+        self.done = torch.zeros(n, dtype=torch.bool, device=dev)
+        self.limit = torch.zeros(1, dtype=torch.long, device=dev)  # freeze at this position
+        self.stop = torch.tensor(stop_ids, dtype=torch.long, device=dev) if stop_ids else None
+        self.ar = torch.arange(1 + draft, device=dev)
+        self.cols = torch.arange(C, device=dev)
+        self.own = torch.eye(n, dtype=torch.long, device=dev).unsqueeze(-1)
         self.graph = None
 
     def _sample(self, logits: torch.Tensor) -> torch.Tensor:
         u = torch.rand(logits.shape, device=logits.device, dtype=torch.float32).clamp_(1e-20, 1.0)
         return (logits.float() / self.temperature - torch.log(-torch.log(u))).argmax(-1)
 
+    def _propose(self) -> torch.Tensor:
+        """[n, draft] guessed next tokens. Every place (answer o, column e) whose next
+        token is already known is scored by how many of the sequence's last tokens match
+        there (2 to 4), then own text before the others, then the latest column."""
+        C = self.out.shape[1]
+        hit = (self.cols < self.pos.view(-1, 1)).unsqueeze(0)      # [1, n, C]: next token known
+        length = torch.zeros((), dtype=torch.long, device=self.out.device)
+        for back in range(4):
+            key = self.out.gather(1, (self.pos - back).clamp_min(0).view(-1, 1))  # [n, 1]
+            prev = torch.roll(self.out, back, dims=1)               # prev[o, e] = out[o, e - back]
+            hit = hit & (prev.unsqueeze(0) == key.unsqueeze(1)) & (self.cols >= back)
+            length = length + hit
+        score = torch.where(length >= 2, (length * 2 + self.own) * C + self.cols, -1)
+        best = score.view(self.n, -1).argmax(1)                     # no match: any guess is safe
+        idx = (best % C).view(-1, 1) + 1 + self.ar[:-1]
+        return self.out[(best // C).view(-1, 1), idx.clamp_max(C - 1)]
+
     def _step(self) -> None:
+        n, T = self.n, 1 + self.draft
         self.out.scatter_(1, self.pos.view(-1, 1), self.tok.view(-1, 1))
-        logits = forward_tokens(self.eng, self.tok, self.pos, self.kv, self.att, B=self.n)
-        self.tok.copy_(self._sample(logits))
-        self.pos.add_(1)
+        toks = self.tok.view(-1, 1)
+        if self.draft:
+            toks = torch.cat([toks, self._propose()], 1)            # [n, T]
+        q_pos = self.pos.view(-1, 1) + self.ar
+        self.out.scatter_(1, q_pos, toks)  # kept guesses are now text; others get overwritten
+        y = self._sample(forward_tokens(self.eng, toks.view(-1), q_pos.view(-1), self.kv, self.att,
+                                        B=n)).view(n, T)
+        kept = torch.cumprod((toks[:, 1:] == y[:, :-1]).long(), 1).sum(1)  # [n]
+        go = (~self.done).long()
+        last = y.gather(1, kept.view(-1, 1)).view(-1)
+        if self.stop is not None:
+            fresh = self.ar <= kept.view(-1, 1)
+            self.done.logical_or_((torch.isin(y, self.stop) & fresh).any(1))
+        self.tok.copy_(torch.where(go.bool(), last, self.tok))
+        self.pos.add_((kept + 1) * go)
+        self.done.logical_or_(self.pos >= self.limit)
 
     @torch.inference_mode()
     def start(self, prompt: torch.Tensor) -> None:
@@ -43,11 +91,17 @@ class ParallelSampler:
         eng, L = self.eng, prompt.shape[0]
         logits = eng.forward(prompt, torch.zeros(1, dtype=torch.long, device=eng.device))
         self.kv[:, :, :, :, :L] = eng.kv_cache[:, :, :, :L].unsqueeze(0)
+        self.out[:, :L] = prompt
         self.tok.copy_(self._sample(logits.unsqueeze(0).expand(self.n, -1)))
         self.pos.fill_(L)
+        self.done.zero_()
+        if self.stop is not None:
+            self.done.copy_(torch.isin(self.tok, self.stop))
+        self.limit.fill_(eng.max_ctx - 1 - self.draft)
         self.prompt_len = L
         if self.graph is None:
-            saved = (self.tok.clone(), self.pos.clone(), self.kv.clone())
+            state = (self.tok, self.pos, self.kv, self.out, self.done)
+            saved = [x.clone() for x in state]
             s = torch.cuda.Stream()
             s.wait_stream(torch.cuda.current_stream())
             with torch.cuda.stream(s):
@@ -57,7 +111,8 @@ class ParallelSampler:
             self.graph = torch.cuda.CUDAGraph()
             with torch.cuda.graph(self.graph):
                 self._step()
-            self.tok.copy_(saved[0]); self.pos.copy_(saved[1]); self.kv.copy_(saved[2])
+            for x, v in zip(state, saved):
+                x.copy_(v)
             torch.cuda.synchronize()
 
     @torch.inference_mode()
@@ -70,21 +125,28 @@ class ParallelSampler:
         with {sequence index: tokens} of all finished sequences; returning True ends the
         run, and the unfinished sequences come back as they are (e.g. a decided vote)."""
         L = self.prompt_len
-        assert L + max_new + check_every <= self.eng.max_ctx
+        assert L + max_new + self.draft < self.eng.max_ctx
+        self.limit.fill_(L + max_new)
         stops = set(stop_ids)
         finished: dict[int, list[int]] = {}
+        seen = [0] * self.n
         steps = 0
-        while steps < max_new and len(finished) < self.n:
+        while True:
             for _ in range(check_every):
                 self.graph.replay()
-            new = self.out[:, L + steps:L + steps + check_every].tolist()  # waits for the GPU
-            before = len(finished)
-            for b, row in enumerate(new):
-                cut = next((j for j, t in enumerate(row) if t in stops), None)
-                if b not in finished and cut is not None:
-                    finished[b] = self.out[b, L:L + steps + cut + 1].tolist()
             steps += check_every
+            # one transfer per check: positions, pending tokens, text
+            state = torch.cat([self.pos.view(-1, 1), self.tok.view(-1, 1),
+                               self.out[:, L:L + max_new]], 1).tolist()
+            rows = [(r[2:2 + r[0] - L] + [r[1]])[:max_new] for r in state]
+            before = len(finished)
+            for b, row in enumerate(rows):
+                cut = next((j for j in range(seen[b], len(row)) if row[j] in stops), None)
+                seen[b] = len(row)
+                if b not in finished and cut is not None:
+                    finished[b] = row[:cut + 1]
             if stop_when is not None and len(finished) > before and stop_when(finished):
                 break
-        rows = self.out[:, L:L + min(steps, max_new)].tolist()
-        return [finished.get(b, rows[b])[:max_new] for b in range(self.n)], steps
+            if all(b in finished or len(rows[b]) >= max_new for b in range(self.n)):
+                break
+        return [finished.get(b, rows[b]) for b in range(self.n)], steps

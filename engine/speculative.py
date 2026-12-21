@@ -172,13 +172,13 @@ class MultiAttention:
 
 
 @triton.jit
-def _qkv_post_kernel(QKV, BIAS, COS, SIN, POS, QOUT, KCACHE, VCACHE, max_ctx, CS,
+def _qkv_post_kernel(QKV, BIAS, COS, SIN, POS, QOUT, KCACHE, VCACHE, max_ctx, CS, T,
                      H: tl.constexpr, KVH: tl.constexpr, HD: tl.constexpr, HAS_BIAS: tl.constexpr):
     """Grid (T, H + 2 * KVH): one token and one head of the QKV output, whose rows are in
     RoPE pair order (row 2j = dim j, row 2j + 1 = dim j + HD/2). Adds the bias, applies
     RoPE to Q and K heads, and writes Q to QOUT [T, H, HD] and K/V to the cache at the
-    token's position, all in the model's dim order. Token t's cache is at t * CS
-    (CS = 0: all tokens of one sequence; else one token per parallel sequence)."""
+    token's position, all in the model's dim order. Rows are T consecutive
+    tokens per sequence; sequence b's cache is at b * CS."""
     t = tl.program_id(0)
     h = tl.program_id(1)
     half: tl.constexpr = HD // 2
@@ -198,9 +198,9 @@ def _qkv_post_kernel(QKV, BIAS, COS, SIN, POS, QOUT, KCACHE, VCACHE, max_ctx, CS
     if h < H:
         o = QOUT + (t * H + h) * HD
     elif h < H + KVH:
-        o = KCACHE + t * CS + ((h - H) * max_ctx + pos) * HD
+        o = KCACHE + (t // T) * CS + ((h - H) * max_ctx + pos) * HD
     else:
-        o = VCACHE + t * CS + ((h - H - KVH) * max_ctx + pos) * HD
+        o = VCACHE + (t // T) * CS + ((h - H - KVH) * max_ctx + pos) * HD
     tl.store(o + j, a.to(tl.float16))
     tl.store(o + half + j, b.to(tl.float16))
 
@@ -291,16 +291,16 @@ def forward_tokens(eng, tokens: torch.Tensor, q_pos: torch.Tensor, kv: torch.Ten
                    B: int) -> torch.Tensor:
     """Forward of B * T tokens with the multi-token kernels; returns [B * T, vocab] fp16.
 
-    B == 1: T consecutive tokens of one sequence, cache kv[0].
-    B > 1:  one token (T = 1) for each of B independent sequences, sequence b with its
-            own cache kv[b] and position q_pos[b] (parallel sampling).
+    Rows are ordered by sequence: T consecutive tokens (positions q_pos) of sequence 0,
+    then of sequence 1, ...; sequence b has its own cache kv[b].
     kv: [B, layers, 2, kv_heads, max_ctx, head_dim]."""
     cfg, hd = eng.cfg, eng.cfg.head_dim
     n = tokens.shape[0]
     T = n // B
-    assert B == 1 or T == 1
+    assert n == B * T
     cs = kv.stride(0) if B > 1 else 0
     nq = cfg.heads * hd
+    first_pos = q_pos[::T].contiguous()
     bias = eng.decode_b_qkv  # in RoPE pair order, like the QKV rows
     x = F.embedding(tokens, eng.embed)
     for i, L in enumerate(eng.layers):
@@ -311,9 +311,9 @@ def forward_tokens(eng, tokens: torch.Tensor, q_pos: torch.Tensor, kv: torch.Ten
         q = torch.empty(n, cfg.heads, hd, dtype=x.dtype, device=x.device)
         _qkv_post_kernel[(n, cfg.heads + 2 * cfg.kv_heads)](
             qkv, bias[i] if bias[i] is not None else qkv, eng.cos, eng.sin, q_pos, q,
-            kc, vc, eng.max_ctx, cs,
+            kc, vc, eng.max_ctx, cs, T,
             H=cfg.heads, KVH=cfg.kv_heads, HD=hd, HAS_BIAS=bias[i] is not None, num_warps=1)
-        o = att(q, kc, vc, q_pos if B > 1 else q_pos[:1], T, B=B, cache_stride=cs).view(n, nq)
+        o = att(q, kc, vc, first_pos, T, B=B, cache_stride=cs).view(n, nq)
         x = _lin(o, W["w_o"], res=x)
         h = eng._rms_norm(x, L["mlp_norm"])
         gu = _lin(h, W["w_gate_up"])

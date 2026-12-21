@@ -169,6 +169,14 @@ Stopping once 3 of 8 answers agree removes most of that wait. On fresh problems 
 75.2% to 80.8% for 1.30x the time of one answer, Qwen2.5-3B from 84.8% to 89.2% for 1.20x
 (F31; standard errors about 2 points).
 
+The answers can also draft for each other: they repeat each other's phrases, so the token
+that followed the same few tokens in another answer is a free guess (a known idea, Li et
+al., arXiv 2503.05330). One guess per answer fits the rows the kernels already process
+and decodes 1.28-1.31x faster. The stopped vote of 8 then takes about the time of one
+plainly decoded answer: Qwen2.5-1.5B 82.2% in 1.10 s against 75.2% in 1.07 s, Qwen2.5-3B
+89.2% in 1.93 s against 84.8% in 2.08 s (F32). A single answer sped up by a draft model
+would again be faster than the vote.
+
 ## Measurement traps on a consumer GPU
 
 Each of these changed a result in this project by 10% to 10x before it was caught.

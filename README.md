@@ -113,6 +113,16 @@ Stopping as soon as 3 of 8 answers agree, on problems not used to choose the rul
 Qwen2.5-1.5B 75.2% -> 80.8% for 1.30x the time of one answer, Qwen2.5-3B 84.8% -> 89.2%
 for 1.20x (standard errors about 2 points).
 
+With the answers also drafting for each other (n-gram lookup in the other answers, no
+draft model; F32), the same stopped vote of 8 takes about the time of one plain answer:
+
+| Model | 1 answer, plain decoding | stopped vote of 8 |
+|---|---|---|
+| Qwen2.5-1.5B INT8 (500 problems) | 75.2%, 1.07 s | **82.2%, 1.10 s** |
+| Qwen2.5-3B INT8 (250 problems) | 84.8%, 2.08 s | **89.2%, 1.93 s** |
+
+One answer can be sped up by a draft model as well (F29), which this comparison leaves out.
+
 ### Why the engine is faster, and how fair the comparison is (F26)
 
 llama.cpp's quantized matvec kernels are as fast as the engine's on large matrices.

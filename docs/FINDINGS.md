@@ -1049,3 +1049,58 @@ the same samples, the early time being the moment the rule fires):
 This works for tasks with a short comparable answer (a number); free text has no vote.
 Stopping self-consistency early is a known idea; what is measured here is its wall time
 when the answers run in parallel at batch-1 cost.
+
+## F32. Parallel answers drafting for each other: a stopped vote of 8 takes 1.03x (1.5B) and 0.93x (3B) the time of one plainly decoded answer
+
+Answers to one prompt repeat each other's phrases, so the text of the other answers can
+serve as drafts with no draft model. Known idea: Li et al., "Speculative Decoding for
+Multi-Sample Inference" (arXiv 2503.05330). Measured here: its wall time at batch 1 on a
+consumer GPU, combined with the early stop of F31.
+
+**Estimate first.** `bench/sibling_draft_sim.py` (`results/sibling_draft_sim.json`, 40
+problems, 8 answers of the 1.5B) replays sampled answers with n-gram lookup (last 4, 3 or
+2 tokens); `bench/mm_rows_cost.py` (`results/mm_rows_cost_qwen2.5-1.5b.json`) times the
+matmuls of a step at the rows this needs:
+
+| Guesses per answer (k) | Rows for 8 answers | Fewer steps, own text only | Fewer steps, all answers | Matmul time per step |
+|---|---|---|---|---|
+| 1 | 16 | 1.28x | 1.45x | 3.63 ms |
+| 3 | 32 | 1.46x | 1.79x | 5.18 ms |
+| 7 | 64 | 1.53x | 1.95x | 8.56 ms |
+
+One guess fits the 16 rows the kernel already pads to, and wider passes give back what
+they gain, so only k = 1 was measured in the engine.
+
+**Built** (`engine/parallel.py`, `ParallelSampler(draft=...)`): the n-gram lookup over all
+answers, the check and the per-answer advance run in the step's CUDA graph. Each position
+is sampled from the model with fresh noise and a guess is kept only if it equals that
+sample, so the distribution of the answers does not change. Finished answers are frozen
+on the GPU.
+
+Decode speed, 8 answers (`bench/sibling_draft.py`, `results/sibling_draft_*.json`):
+
+| Model | ms per step, plain / drafted | Tokens per answer and step | ms per token of one answer | Gain |
+|---|---|---|---|---|
+| Qwen2.5-1.5B | 4.59 / 4.97 | 1.39 | 4.59 -> 3.59 | 1.28x |
+| Qwen2.5-3B | 8.14 / 8.67 | 1.39 | 8.14 -> 6.22 | 1.31x |
+
+End to end, same problems and method as F31 (`bench/early_vote.py --draft 1`,
+`results/early_vote_qwen2.5-{1.5b,3b}_draft1.json`):
+
+| Model (problems) | Method | Accuracy (std. err.) | Seconds per problem | F31, no drafting |
+|---|---|---|---|---|
+| Qwen2.5-1.5B (500) | 1 answer (greedy) | 75.2% (1.9) | 1.07 | 1.06 s |
+| | **3 of 8 agree** | **82.2% (1.7)** | **1.10** | 80.8%, 1.38 s |
+| | full vote of 8 | 82.0% (1.7) | 1.37 | 81.6%, 1.77 s |
+| Qwen2.5-3B (250) | 1 answer (greedy) | 84.8% (2.3) | 2.08 | 2.10 s |
+| | **3 of 8 agree** | **89.2% (2.0)** | **1.93** | 89.2%, 2.52 s |
+| | full vote of 8 | 90.8% (1.8) | 2.40 | 90.0%, 3.18 s |
+
+- Accuracy with and without drafting agrees within the sampling error, as it should.
+- Against one answer: +7.0 points for 3% more time (1.5B; right-only 48 vs 13 problems),
+  +4.4 points in 7% less time (3B; 18 vs 7, p about 0.04).
+- **The one-answer baseline is plain decoding.** One answer can be sped up too: the 1.5B
+  with a 0.5B draft model ran 1.50x faster on the math prompt of F29. Against that, the
+  vote costs roughly 1.5x the time, not 1.03x. No such measurement exists for the 3B.
+- Only for tasks whose answers can be compared (a number, a choice), and only one task
+  was tested. Memory: 8 KV caches.

@@ -68,3 +68,14 @@ baselines that differ from ours. Sources were read on 2026-12-21; arXiv items ma
 10. https://github.com/Luce-Org/lucebox-hub (README via search summary; megakernel folder not readable)
 11. https://cohere.com/blog/megakernels (via search summary)
 12. https://github.com/SamuelReeder/megakernels (via search summary)
+
+## Parallel answers and voting (F30-F32)
+
+- Drafts from the other samples: Li et al., "Speculative Decoding for Multi-Sample
+  Inference", arXiv 2503.05330 (Findings of EMNLP 2025). F32 is a simple form of it.
+- Stopping parallel samples early: MARS, arXiv 2606.12935, argues that stopping at
+  consensus can lock in early errors on hard questions and certifies a margin instead.
+  F31 sees at most a small loss against the full vote.
+- More diverse samples for the same vote: arithmetic sampling, arXiv 2210.15458.
+- Whole speculative cycles in one CUDA graph also exist on server GPUs (HeadStart, arXiv
+  2612.06227).

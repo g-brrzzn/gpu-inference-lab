@@ -101,8 +101,12 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       copy of the prompt's KV)
 - [x] Stop waiting for the longest answer: stopping at 3 of 8 agreeing takes 21-22%
       less time than the full vote, accuracy within 1 point (F31)
-- [ ] Speculative decoding inside parallel sampling (draft and target share the Gumbel
-      noise); estimate the gain before building
+- [x] Drafting inside parallel sampling, from the other answers' text: 1.28-1.31x per
+      token; a stopped vote of 8 takes about the time of one plain answer (F32). A draft
+      model inside parallel sampling was not built: similar expected gain, more memory
+- [ ] Arithmetic sampling (arXiv 2210.15458) to spread the answers of a vote; needs about
+      1000 problems to resolve the few points it may bring
+- [ ] Voting on a second task (multiple choice, code with tests)
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)
 - [ ] Write-up with plots; every claim tied to a script and a results file
 

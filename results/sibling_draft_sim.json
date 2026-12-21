@@ -1,0 +1,44 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct",
+ "n_answers": 8,
+ "problems": 40,
+ "plain_steps": 15854,
+ "rows": [
+  {
+   "source": "own",
+   "k": 1,
+   "tokens_per_round": 1.257,
+   "steps_over_rounds": 1.284
+  },
+  {
+   "source": "own",
+   "k": 3,
+   "tokens_per_round": 1.416,
+   "steps_over_rounds": 1.459
+  },
+  {
+   "source": "own",
+   "k": 7,
+   "tokens_per_round": 1.486,
+   "steps_over_rounds": 1.533
+  },
+  {
+   "source": "siblings",
+   "k": 1,
+   "tokens_per_round": 1.429,
+   "steps_over_rounds": 1.448
+  },
+  {
+   "source": "siblings",
+   "k": 3,
+   "tokens_per_round": 1.744,
+   "steps_over_rounds": 1.785
+  },
+  {
+   "source": "siblings",
+   "k": 7,
+   "tokens_per_round": 1.904,
+   "steps_over_rounds": 1.945
+  }
+ ]
+}

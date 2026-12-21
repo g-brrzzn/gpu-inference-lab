@@ -38,13 +38,14 @@ def main():
     ap.add_argument("--model", default="Qwen2.5-1.5B-Instruct")
     ap.add_argument("--first", type=int, default=300)
     ap.add_argument("--problems", type=int, default=500)
+    ap.add_argument("--draft", type=int, default=0, help="guessed tokens per answer and step (F32)")
     args = ap.parse_args()
     torch.manual_seed(1)
     tok = AutoTokenizer.from_pretrained(model_dir(args.model))
     stop_ids = [tok.eos_token_id]
     eng = Qwen2Engine(model_dir(args.model), max_ctx=1024, backend="triton", weights="int8")
     df = pd.read_parquet(DATA).iloc[args.first:args.first + args.problems]
-    sampler = ParallelSampler(eng, N, 0.7)
+    sampler = ParallelSampler(eng, N, 0.7, draft=args.draft, stop_ids=tuple(stop_ids) if args.draft else ())
     rows = []
 
     def encode(q):
@@ -98,8 +99,8 @@ def main():
     summary["early_differs_from_full"] = sum(x["early"] != x["full"] for x in rows)
     summary["rule_fired"] = sum(x["fired"] for x in rows)
     out = {"model": args.model, "weights": "int8 g128", "first": args.first, "n_problems": n, "n_answers": N,
-           "agree": AGREE, "check_every": CHECK, "temperature": 0.7, "summary": summary, "rows": rows}
-    (ROOT / "results" / f"early_vote{result_suffix(args.model)}.json").write_text(json.dumps(out, indent=1))
+           "agree": AGREE, "check_every": CHECK, "temperature": 0.7, "draft": args.draft, "summary": summary, "rows": rows}
+    (ROOT / "results" / f"early_vote{result_suffix(args.model)}{f'_draft{args.draft}' if args.draft else ''}.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(summary, indent=1))
 
 

@@ -203,3 +203,5 @@ Short dated entries: what was done, what was learned, what is next.
   checkpoint; INT8 loads quantize from CPU). GSM8K test split in .cache/data.
 - 2026-12-21: Early-stopped voting (F31): rule chosen on GSM8K problems 0-299, measured
   on 300+. Keep that split: pick settings on 0-299 only, report on the rest.
+- 2026-12-21: Sibling drafting in ParallelSampler (F32): stopped vote of 8 at about the
+  time of one plain answer. Compare against a speculative single answer when quoting it.
