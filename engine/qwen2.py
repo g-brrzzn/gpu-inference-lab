@@ -109,8 +109,15 @@ class Qwen2Engine:
             raise ValueError(f"unknown backend {backend!r}")
         # Convert on the CPU, then move: loading BF16 to the GPU and converting there
         # holds both copies at once (6.2 GB peak for the 1.5B model on an 8 GB card).
-        w = load_file(str(model_dir / "model.safetensors"), device="cpu")
-        w = {k: v.to(dtype).to(device) for k, v in w.items()}
+        # INT8 engines leave the matmul weights on the CPU until each one is quantized
+        # (_build_decode_weights), so the FP16 model never sits whole on the GPU (the 3B
+        # model is 6.2 GB in FP16).
+        w = {}
+        for f in sorted(model_dir.glob("model*.safetensors")):  # one file or shards
+            w.update(load_file(str(f), device="cpu"))
+        keep_on_cpu = weights == "int8"
+        w = {k: v.to(dtype) if keep_on_cpu and k.endswith("proj.weight") else v.to(dtype).to(device)
+             for k, v in w.items()}
 
         self.embed = w["model.embed_tokens.weight"]
         self.lm_head = self.embed if cfg.tie_embeddings else w["lm_head.weight"]
@@ -186,7 +193,7 @@ class Qwen2Engine:
             from engine.triton_kernels import rope_pair_order
             order = rope_pair_order(cfg.heads + 2 * cfg.kv_heads, cfg.head_dim, self.device)
             for m in mats:
-                m["w_qkv"] = m["w_qkv"][order].contiguous()
+                m["w_qkv"] = m["w_qkv"][order.to(m["w_qkv"].device)].contiguous()
             self.decode_b_qkv = [b[order].contiguous() if b is not None else None for b in self.decode_b_qkv]
             self.qkv_inv_order = torch.argsort(order)
         mats.append({"lm_head": self.lm_head})
@@ -199,7 +206,7 @@ class Qwen2Engine:
         from engine.triton_kernels import quantize_int8
         out = []
         for i, m in enumerate(mats):
-            out.append({n: quantize_int8(w, group) for n, w in m.items()})
+            out.append({n: quantize_int8(w.to(self.device), group) for n, w in m.items()})
             mats[i] = None
             if i < len(self.layers):
                 for n in names:

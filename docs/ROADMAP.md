@@ -95,7 +95,11 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
 - [x] On-GPU speculative decoding: 400 tok/s on the 1.5B (1.29x plain, up to 1.55x),
       ~2x llama.cpp; F28's estimate was 451 (F29)
 - [ ] Cheaper drafting: the draft is ~60% of a round (F29)
-- [ ] "Free quality": several answers in parallel at the price of one (F27 headroom)
+- [x] Parallel answers: 16 per step for 1.5x one; GSM8K 1.5B 72.7% -> 85.3% (vote of
+      16), 3B 87.0% -> 93.0%; does not beat the 2x model at equal time (F30)
+- [ ] Shared-prefix attention for parallel answers (every sequence now reads its own
+      copy of the prompt's KV)
+- [ ] Stop waiting for the longest answer: vote as soon as a majority agrees
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)
 - [ ] Write-up with plots; every claim tied to a script and a results file
 

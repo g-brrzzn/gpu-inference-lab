@@ -57,17 +57,31 @@ def _mm_int8_kernel(X, W, S, Y, RES, M, N, K, K_PER_SPLIT,
 
 @triton.jit
 def _attn_multi_kernel(Q, KCACHE, VCACHE, PM, PL, PACC, POS, scale, max_ctx, COUNTER, OUT,
-                       T, H: tl.constexpr, GROUP: tl.constexpr, RPAD: tl.constexpr, HD: tl.constexpr,
-                       CHUNK: tl.constexpr, N_SPLITS: tl.constexpr):
+                       T, QB, CS, H: tl.constexpr, GROUP: tl.constexpr, RPAD: tl.constexpr,
+                       HD: tl.constexpr, CHUNK: tl.constexpr, N_SPLITS: tl.constexpr, KVH: tl.constexpr):
     """Attention of T consecutive query positions (POS .. POS + T - 1) over a static
     cache, the multi-token form of triton_kernels._attn_split_kernel: grid (kv_heads,
     N_SPLITS), each program takes a run of CHUNK-position tiles and the T * GROUP query
     rows of one KV head (row r: token r // GROUP, head kh * GROUP + r % GROUP), masks
     each row to cache positions <= its own position, and keeps an online softmax; the
-    last program of a KV head to finish merges the partial states into OUT [T, H, HD]."""
+    last program of a KV head to finish merges the partial states into OUT [T, H, HD].
+
+    Grid axis 2 is the batch: sequence b has its queries and output at b * QB, its cache
+    at b * CS, its first query position at POS[b] (independent sequences, e.g. parallel
+    samples; QB = CS = 0 and one sequence for a multi-token pass)."""
     kh = tl.program_id(0)
     s = tl.program_id(1)
-    p0 = tl.load(POS)
+    bi = tl.program_id(2)
+    Q += bi * QB
+    OUT += bi * QB
+    KCACHE += bi * CS
+    VCACHE += bi * CS
+    COUNTER += bi * KVH
+    part = bi * KVH * N_SPLITS * RPAD
+    PM += part
+    PL += part
+    PACC += part * HD
+    p0 = tl.load(POS + bi)
     n_tiles = (p0 + T - 1) // CHUNK + 1
     per = (n_tiles + N_SPLITS - 1) // N_SPLITS
     t0 = s * per
@@ -131,35 +145,40 @@ class MultiAttention:
     """Scratch buffers and launch for _attn_multi_kernel (up to `max_t` query tokens)."""
     CHUNK, N_SPLITS = 64, 16
 
-    def __init__(self, heads, kv_heads, head_dim, max_ctx, max_t, device):
+    def __init__(self, heads, kv_heads, head_dim, max_ctx, max_t, device, max_b: int = 1):
         self.h, self.kvh, self.hd, self.max_ctx = heads, kv_heads, head_dim, max_ctx
         self.group = heads // kv_heads
         self.rpad = max(16, triton.next_power_of_2(max_t * self.group))
-        n = kv_heads * self.N_SPLITS * self.rpad
+        self.max_b = max_b
+        n = max_b * kv_heads * self.N_SPLITS * self.rpad
         self.pm = torch.empty(n, dtype=torch.float32, device=device)
         self.pl = torch.empty(n, dtype=torch.float32, device=device)
         self.pacc = torch.empty(n * head_dim, dtype=torch.float32, device=device)
-        self.counter = torch.zeros(kv_heads, dtype=torch.int32, device=device)
+        self.counter = torch.zeros(max_b * kv_heads, dtype=torch.int32, device=device)
         self.scale = head_dim ** -0.5
 
-    def __call__(self, q, kc, vc, pos0, T) -> torch.Tensor:
-        """q [T, H, HD] fp16 (RoPE applied), pos0 [1]: position of q[0] -> [T, H, HD]."""
+    def __call__(self, q, kc, vc, pos0, T, B: int = 1, cache_stride: int = 0) -> torch.Tensor:
+        """q [B * T, H, HD] fp16 (RoPE applied); pos0 [B]: position of each sequence's first
+        query; kc/vc: the first sequence's [KVH, max_ctx, HD] cache, the others every
+        cache_stride elements -> [B * T, H, HD]."""
+        assert B <= self.max_b
         out = torch.empty_like(q)
-        rpad = max(16, triton.next_power_of_2(T * self.group))
-        _attn_multi_kernel[(self.kvh, self.N_SPLITS)](
+        rpad = max(16, triton.next_power_of_2(T * self.group))  # <= self.rpad: buffers fit
+        _attn_multi_kernel[(self.kvh, self.N_SPLITS, B)](
             q, kc, vc, self.pm, self.pl, self.pacc, pos0, self.scale, self.max_ctx, self.counter, out,
-            T, H=self.h, GROUP=self.group, RPAD=rpad, HD=self.hd, CHUNK=self.CHUNK,
-            N_SPLITS=self.N_SPLITS, num_warps=4)
+            T, T * self.h * self.hd, cache_stride, H=self.h, GROUP=self.group, RPAD=rpad, HD=self.hd,
+            CHUNK=self.CHUNK, N_SPLITS=self.N_SPLITS, KVH=self.kvh, num_warps=4)
         return out
 
 
 @triton.jit
-def _qkv_post_kernel(QKV, BIAS, COS, SIN, POS, QOUT, KCACHE, VCACHE, max_ctx,
+def _qkv_post_kernel(QKV, BIAS, COS, SIN, POS, QOUT, KCACHE, VCACHE, max_ctx, CS,
                      H: tl.constexpr, KVH: tl.constexpr, HD: tl.constexpr, HAS_BIAS: tl.constexpr):
     """Grid (T, H + 2 * KVH): one token and one head of the QKV output, whose rows are in
     RoPE pair order (row 2j = dim j, row 2j + 1 = dim j + HD/2). Adds the bias, applies
     RoPE to Q and K heads, and writes Q to QOUT [T, H, HD] and K/V to the cache at the
-    token's position, all in the model's dim order."""
+    token's position, all in the model's dim order. Token t's cache is at t * CS
+    (CS = 0: all tokens of one sequence; else one token per parallel sequence)."""
     t = tl.program_id(0)
     h = tl.program_id(1)
     half: tl.constexpr = HD // 2
@@ -179,9 +198,9 @@ def _qkv_post_kernel(QKV, BIAS, COS, SIN, POS, QOUT, KCACHE, VCACHE, max_ctx,
     if h < H:
         o = QOUT + (t * H + h) * HD
     elif h < H + KVH:
-        o = KCACHE + ((h - H) * max_ctx + pos) * HD
+        o = KCACHE + t * CS + ((h - H) * max_ctx + pos) * HD
     else:
-        o = VCACHE + ((h - H - KVH) * max_ctx + pos) * HD
+        o = VCACHE + t * CS + ((h - H - KVH) * max_ctx + pos) * HD
     tl.store(o + j, a.to(tl.float16))
     tl.store(o + half + j, b.to(tl.float16))
 
@@ -257,32 +276,49 @@ def forward_multi(eng, tokens: torch.Tensor, q_pos: torch.Tensor) -> torch.Tenso
     eng.kv_cache and returns the logits of every position, [T, vocab] fp16.
 
     Same math as Qwen2Engine.forward (the prefill path), with the matmuls on the INT8
-    weights through mm_int8 instead of dequantizing whole matrices; attention is written
-    a split-KV Triton kernel masked to kv position <= query position, so the pass has
+    weights through mm_int8 instead of dequantizing whole matrices, and attention by a
+    split-KV Triton kernel masked to kv position <= query position, so the pass has
     fixed shapes and can be captured in a CUDA graph."""
-    cfg, hd = eng.cfg, eng.cfg.head_dim
-    T = tokens.shape[0]
-    nq = cfg.heads * hd
     att = getattr(eng, "multi_attention", None)
     if att is None:
-        att = eng.multi_attention = MultiAttention(cfg.heads, cfg.kv_heads, hd, eng.max_ctx, BLOCK_M, eng.device)
+        cfg = eng.cfg
+        att = eng.multi_attention = MultiAttention(cfg.heads, cfg.kv_heads, cfg.head_dim, eng.max_ctx,
+                                                   BLOCK_M, eng.device)
+    return forward_tokens(eng, tokens, q_pos, eng.kv_cache.unsqueeze(0), att, B=1)
+
+
+def forward_tokens(eng, tokens: torch.Tensor, q_pos: torch.Tensor, kv: torch.Tensor, att: MultiAttention,
+                   B: int) -> torch.Tensor:
+    """Forward of B * T tokens with the multi-token kernels; returns [B * T, vocab] fp16.
+
+    B == 1: T consecutive tokens of one sequence, cache kv[0].
+    B > 1:  one token (T = 1) for each of B independent sequences, sequence b with its
+            own cache kv[b] and position q_pos[b] (parallel sampling).
+    kv: [B, layers, 2, kv_heads, max_ctx, head_dim]."""
+    cfg, hd = eng.cfg, eng.cfg.head_dim
+    n = tokens.shape[0]
+    T = n // B
+    assert B == 1 or T == 1
+    cs = kv.stride(0) if B > 1 else 0
+    nq = cfg.heads * hd
     bias = eng.decode_b_qkv  # in RoPE pair order, like the QKV rows
     x = F.embedding(tokens, eng.embed)
     for i, L in enumerate(eng.layers):
         W = eng.decode_weights[i]
+        kc, vc = kv[0, i, 0], kv[0, i, 1]
         h = eng._rms_norm(x, L["attn_norm"])
         qkv = _lin(h, W["w_qkv"])  # rows in RoPE pair order
-        q = torch.empty(T, cfg.heads, hd, dtype=x.dtype, device=x.device)
-        _qkv_post_kernel[(T, cfg.heads + 2 * cfg.kv_heads)](
+        q = torch.empty(n, cfg.heads, hd, dtype=x.dtype, device=x.device)
+        _qkv_post_kernel[(n, cfg.heads + 2 * cfg.kv_heads)](
             qkv, bias[i] if bias[i] is not None else qkv, eng.cos, eng.sin, q_pos, q,
-            eng.kv_cache[i, 0], eng.kv_cache[i, 1], eng.max_ctx,
+            kc, vc, eng.max_ctx, cs,
             H=cfg.heads, KVH=cfg.kv_heads, HD=hd, HAS_BIAS=bias[i] is not None, num_warps=1)
-        o = att(q, eng.kv_cache[i, 0], eng.kv_cache[i, 1], q_pos[:1], T).view(T, nq)
+        o = att(q, kc, vc, q_pos if B > 1 else q_pos[:1], T, B=B, cache_stride=cs).view(n, nq)
         x = _lin(o, W["w_o"], res=x)
         h = eng._rms_norm(x, L["mlp_norm"])
         gu = _lin(h, W["w_gate_up"])
-        act = torch.empty(T, cfg.intermediate, dtype=x.dtype, device=x.device)
-        _silu_mul_kernel[(T, triton.cdiv(cfg.intermediate, 1024))](gu, act, cfg.intermediate, BLOCK=1024)
+        act = torch.empty(n, cfg.intermediate, dtype=x.dtype, device=x.device)
+        _silu_mul_kernel[(n, triton.cdiv(cfg.intermediate, 1024))](gu, act, cfg.intermediate, BLOCK=1024)
         x = _lin(act, W["w_down"], res=x)
     x = eng._rms_norm(x, eng.final_norm)
     return _lin(x, eng.decode_weights[-1]["lm_head"])

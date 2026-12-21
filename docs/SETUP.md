@@ -64,3 +64,7 @@ use the default cache under the user profile on `C:`.
   `scripts/compare_fp16.ps1` / `scripts/compare_quant.ps1`.
 - Idle, the GPU sits in P5 (memory at 810 MHz) and needs ~1 s of steady load to reach
   full clocks; short benchmarks must warm up first (F17).
+
+Added for F30: `models/Qwen2.5-3B-Instruct` (`hf download Qwen/Qwen2.5-3B-Instruct`,
+two safetensors shards) and `.cache/data/gsm8k_test.parquet` (`openai/gsm8k`, file
+`main/test-00000-of-00001.parquet`, dataset repo).

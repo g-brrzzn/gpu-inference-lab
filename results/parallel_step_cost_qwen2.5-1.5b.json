@@ -1,0 +1,11 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct",
+ "ms_per_step": {
+  "plain_1token_graph": 3.196,
+  "parallel_n1": 3.845,
+  "parallel_n2": 3.908,
+  "parallel_n4": 4.114,
+  "parallel_n8": 4.408,
+  "parallel_n16": 4.824
+ }
+}

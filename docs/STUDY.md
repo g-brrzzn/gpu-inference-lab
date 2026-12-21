@@ -154,6 +154,16 @@ host round trip, with a tensor-core kernel for INT8 weights x a few tokens: 400 
 over 8 chat prompts against 310 for its plain decode, up to 481 on code (F29), with the
 same output up to near-tie flips.
 
+## Using the idle compute for quality: parallel answers
+
+The same headroom can run several independent answers at once: 16 sampled answers per
+decode step cost 1.5x one. Majority vote on GSM8K lifts Qwen2.5-1.5B from 72.7% to 85.3%
+at about twice the time per problem, close to Qwen2.5-3B answering once (87.0% in the
+same time); Qwen2.5-3B itself goes from 87.0% to 91.0% for 1.25x the time (F30). The time
+cost is mostly waiting for the longest answer, not the extra answers.
+
+![GSM8K accuracy against time per problem](figures/votes.svg)
+
 ## Measurement traps on a consumer GPU
 
 Each of these changed a result in this project by 10% to 10x before it was caught.

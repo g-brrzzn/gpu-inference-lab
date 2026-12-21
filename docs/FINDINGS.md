@@ -955,3 +955,49 @@ Bugs found on the way, both silent: Qwen2's QK biases overflowed fp16 attention 
 (NaN logits, every draft "accepted"); a split-K choice that cut the 0.5B's 38 scale
 groups unevenly read past them (wrong KV, low acceptance). `tests/test_speculative.py`
 covers both kernels, the multi-token forward and the loop's output.
+
+## F30. Parallel answers at batch-1 cost: 16 answers per step cost 1.5x one; voting lifts Qwen2.5-1.5B from 72.7% to 85.3% on GSM8K, close to Qwen2.5-3B answering once
+
+`engine/parallel.py` (ParallelSampler), `bench/parallel_votes.py`; first 300 GSM8K test
+problems, Qwen chat template + "Please reason step by step, and put your final answer
+within \boxed{}.", up to 512 new tokens, INT8 engines, answers sampled at temperature
+0.7 on the GPU (Gumbel-max), majority vote over the first N of 16 samples
+(`results/parallel_votes_qwen2.5-1.5b.json`, `results/parallel_votes_qwen2.5-3b.json`,
+`results/parallel_votes_qwen2.5-3b_greedy.json`).
+
+What was built: N sequences that share the prompt decode together, each with its own KV
+cache (the prompt's KV is copied to every sequence after one prefill); one CUDA graph step
+runs the batch through the F29 kernels (`mm_int8` with N activation rows; the attention
+and QKV kernels gained a batch axis with a per-sequence cache stride and position).
+
+Cost of one decode step (1.5B, ms): plain 1-token graph 3.20; N = 1 / 2 / 4 / 8 / 16
+parallel: 3.85 / 3.91 / 4.11 / 4.41 / 4.82. Sixteen answers take 1.5x the time of one.
+(An earlier timing of N = 16 at 7.1 ms included Triton compilation; repeat before
+trusting a first measurement.)
+
+| Model | Method | GSM8K accuracy | Seconds per problem |
+|---|---|---|---|
+| Qwen2.5-1.5B | 1 answer (greedy) | 72.7% | 1.14 (measured) |
+| Qwen2.5-1.5B | vote of 4 | 80.0% | 1.42 |
+| Qwen2.5-1.5B | vote of 8 | 83.3% | 1.62 |
+| Qwen2.5-1.5B | vote of 16 | 85.3% | 1.88 (measured run: 2.20) |
+| Qwen2.5-3B | 1 answer (greedy) | 87.0% | 2.14-2.25 (measured, two runs) |
+| Qwen2.5-3B | vote of 4 | 91.0% | 2.69 |
+| Qwen2.5-3B | vote of 8 | 91.3% | 2.95 |
+| Qwen2.5-3B | vote of 16 | 93.0% | 3.82 (measured run: 3.74) |
+
+Time for a vote of N < 16 = per-step cost at N x the longest of those N answers (one
+must wait for the longest); greedy and the 16-sample runs are timed directly. The 3B
+step costs were noisy (N = 1 timed slower than N = 4); its estimates carry that noise.
+
+Reading: on this GPU the extra answers are almost free per step; the time cost comes
+from waiting for the longest answer. Voting buys +12.6 points for the 1.5B at 1.9x
+time and +4 points for the 3B at 1.25x (vote of 4). It does not beat a model twice the
+size at the same time: 1.5B with 16 votes (85.3%, 2.2 s) is just below 3B answering
+once (87.0%, 2.1-2.3 s), with half the weight memory (1.5B INT8 1.8 GB + 16 KV caches
+0.5 GB vs 3B INT8 3.4 GB). Accuracy gains from voting (self-consistency) are known; the
+measurement here is what they cost in time at batch 1 on a consumer GPU.
+
+Engine change: checkpoints split in several safetensors files load, and INT8 engines
+keep the FP16 matmul weights on the CPU until each one is quantized, so the 3B model
+(6.2 GB in FP16) never sits whole on the 8 GB GPU.

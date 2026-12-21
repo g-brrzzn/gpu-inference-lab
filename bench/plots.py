@@ -198,6 +198,27 @@ def fig_roofline():
     save(fig, "roofline.svg")
 
 
+def fig_votes():
+    """GSM8K accuracy against time per problem: greedy, then majority vote over N
+    parallel samples (F30)."""
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    for f, label, color in [("parallel_votes_qwen2.5-1.5b.json", "Qwen2.5-1.5B", ENGINE),
+                            ("parallel_votes_qwen2.5-3b.json", "Qwen2.5-3B", LLAMA)]:
+        if not (RES / f).exists():
+            continue
+        sm = load(f)["summary"]
+        xs = [sm["greedy"]["mean_wall_s"]] + [sm[f"vote_n{n}"]["est_wall_s"] for n in (4, 8, 16)]
+        ys = [100 * sm["greedy"]["accuracy"]] + [100 * sm[f"vote_n{n}"]["accuracy"] for n in (4, 8, 16)]
+        ax.plot(xs, ys, "-", color=color, linewidth=2, marker="o", markersize=6, label=label)
+        for x, y, t in zip(xs, ys, ["1 answer", "vote of 4", "vote of 8", "vote of 16"]):
+            ax.annotate(t, (x, y), xytext=(5, -12), textcoords="offset points", fontsize=8, color=TEXT2)
+    ax.set_xlabel("seconds per problem (decode, INT8 engine)")
+    ax.set_ylabel("GSM8K accuracy (%), 300 problems")
+    ax.legend(frameon=False, loc="lower right")
+    ax.set_title("Parallel answers at batch-1 cost: accuracy vs time (F30)", fontsize=10, loc="left")
+    save(fig, "votes.svg")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     fig_speedup()
@@ -205,3 +226,4 @@ if __name__ == "__main__":
     fig_breakdown()
     fig_persistent()
     fig_roofline()
+    fig_votes()

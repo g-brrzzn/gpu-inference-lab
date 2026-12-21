@@ -97,6 +97,18 @@ At batch 1, checking 8-16 tokens costs about one weight read (F27). Qwen2.5-0.5B
 
 Same output as plain decoding up to near-tie flips. `bench/spec_decode.py`.
 
+### Parallel answers at batch-1 cost (F30)
+
+Sixteen sampled answers decode together for 1.5x the step time of one; majority vote on
+GSM8K (300 problems):
+
+| Model | 1 answer | vote of 4 | vote of 16 |
+|---|---|---|---|
+| Qwen2.5-1.5B INT8 | 72.7% (1.1 s) | 80.0% (1.4 s) | 85.3% (1.9-2.2 s) |
+| Qwen2.5-3B INT8 | 87.0% (2.1-2.3 s) | 91.0% (2.7 s) | 93.0% (3.7-3.8 s) |
+
+![Accuracy vs time](docs/figures/votes.svg)
+
 ### Why the engine is faster, and how fair the comparison is (F26)
 
 llama.cpp's quantized matvec kernels are as fast as the engine's on large matrices.

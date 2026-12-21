@@ -198,3 +198,6 @@ Short dated entries: what was done, what was learned, what is next.
   400 tok/s vs 310 plain. Pitfalls: attention scores of Qwen2 overflow fp16 (compute in
   fp32); a K split must hold whole scale groups; Triton timings right after a new
   constexpr value can include compilation (repeat the measurement).
+- 2026-12-21: Parallel answers (engine/parallel.py, F30): 16 samples per step for 1.5x
+  one; GSM8K votes 1.5B 72.7 -> 85.3%, 3B 87.0 -> 93.0%. Qwen2.5-3B added (sharded
+  checkpoint; INT8 loads quantize from CPU). GSM8K test split in .cache/data.
