@@ -164,6 +164,11 @@ cost is mostly waiting for the longest answer, not the extra answers.
 
 ![GSM8K accuracy against time per problem](figures/votes.svg)
 
+Stopping once 3 of 8 answers agree removes most of that wait. On fresh problems it takes
+21-22% less time than the full vote with accuracy within 1 point: Qwen2.5-1.5B goes from
+75.2% to 80.8% for 1.30x the time of one answer, Qwen2.5-3B from 84.8% to 89.2% for 1.20x
+(F31; standard errors about 2 points).
+
 ## Measurement traps on a consumer GPU
 
 Each of these changed a result in this project by 10% to 10x before it was caught.

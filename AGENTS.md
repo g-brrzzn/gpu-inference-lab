@@ -201,3 +201,5 @@ Short dated entries: what was done, what was learned, what is next.
 - 2026-12-21: Parallel answers (engine/parallel.py, F30): 16 samples per step for 1.5x
   one; GSM8K votes 1.5B 72.7 -> 85.3%, 3B 87.0 -> 93.0%. Qwen2.5-3B added (sharded
   checkpoint; INT8 loads quantize from CPU). GSM8K test split in .cache/data.
+- 2026-12-21: Early-stopped voting (F31): rule chosen on GSM8K problems 0-299, measured
+  on 300+. Keep that split: pick settings on 0-299 only, report on the rest.

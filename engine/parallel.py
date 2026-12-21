@@ -61,22 +61,30 @@ class ParallelSampler:
             torch.cuda.synchronize()
 
     @torch.inference_mode()
-    def run(self, max_new: int, stop_ids: list[int], check_every: int = 32) -> tuple[list[list[int]], int]:
+    def run(self, max_new: int, stop_ids: list[int], check_every: int = 32,
+            stop_when=None) -> tuple[list[list[int]], int]:
         """Decode until every sequence has produced a stop token or max_new tokens.
-        Returns each sequence's tokens (cut after its stop token) and the steps run."""
+        Returns each sequence's tokens (cut after its stop token) and the steps run.
+
+        stop_when: optional callback, called after a check in which sequences finished,
+        with {sequence index: tokens} of all finished sequences; returning True ends the
+        run, and the unfinished sequences come back as they are (e.g. a decided vote)."""
         L = self.prompt_len
         assert L + max_new + check_every <= self.eng.max_ctx
-        stop = torch.tensor(stop_ids, device=self.eng.device)
+        stops = set(stop_ids)
+        finished: dict[int, list[int]] = {}
         steps = 0
-        while steps < max_new:
+        while steps < max_new and len(finished) < self.n:
             for _ in range(check_every):
                 self.graph.replay()
+            new = self.out[:, L + steps:L + steps + check_every].tolist()  # waits for the GPU
+            before = len(finished)
+            for b, row in enumerate(new):
+                cut = next((j for j, t in enumerate(row) if t in stops), None)
+                if b not in finished and cut is not None:
+                    finished[b] = self.out[b, L:L + steps + cut + 1].tolist()
             steps += check_every
-            done = torch.isin(self.out[:, L:L + steps], stop).any(1)
-            if bool(done.all()):
+            if stop_when is not None and len(finished) > before and stop_when(finished):
                 break
-        seqs = []
-        for row in self.out[:, L:L + steps].tolist():
-            cut = next((i for i, t in enumerate(row) if t in stop_ids), None)
-            seqs.append(row[:cut + 1] if cut is not None else row[:max_new])
-        return seqs, steps
+        rows = self.out[:, L:L + min(steps, max_new)].tolist()
+        return [finished.get(b, rows[b])[:max_new] for b in range(self.n)], steps

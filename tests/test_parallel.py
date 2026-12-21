@@ -48,3 +48,24 @@ def test_sampler_matches_greedy_at_low_temperature():
     for s in seqs:
         n = min(len(s), 24)
         assert s[:n] == greedy[:n]
+
+
+@pytest.mark.skipif(not (MODEL / "model.safetensors").exists(), reason="model not downloaded")
+def test_run_stops_when_told():
+    from engine.parallel import ParallelSampler
+    from engine.qwen2 import Qwen2Engine
+    eng = Qwen2Engine(MODEL, max_ctx=512, backend="triton", weights="int8")
+    prompt = torch.tensor([151644, 872, 198, 3838, 374, 220, 17, 10, 17, 30, 151645, 198, 151644, 77091, 198],
+                          device="cuda")
+    sm = ParallelSampler(eng, 4, temperature=1.0)
+    seen = []
+
+    def one_is_enough(finished):
+        seen.append(dict(finished))
+        return True
+
+    sm.start(prompt)
+    seqs, steps = sm.run(256, [151645], check_every=8, stop_when=one_is_enough)
+    assert len(seen) == 1 and steps < 256
+    for b, s in seen[0].items():
+        assert seqs[b] == s and s[-1] == 151645 and 151645 not in s[:-1]

@@ -99,7 +99,10 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       16), 3B 87.0% -> 93.0%; does not beat the 2x model at equal time (F30)
 - [ ] Shared-prefix attention for parallel answers (every sequence now reads its own
       copy of the prompt's KV)
-- [ ] Stop waiting for the longest answer: vote as soon as a majority agrees
+- [x] Stop waiting for the longest answer: stopping at 3 of 8 agreeing takes 21-22%
+      less time than the full vote, accuracy within 1 point (F31)
+- [ ] Speculative decoding inside parallel sampling (draft and target share the Gumbel
+      noise); estimate the gain before building
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)
 - [ ] Write-up with plots; every claim tied to a script and a results file
 

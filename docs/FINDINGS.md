@@ -1007,3 +1007,45 @@ Cascade, offline on the same data (`bench/cascade_sim.py`, `results/cascade_sim.
 `thr` of them agree. Best points: 87.7% at 2.16 s (23% escalated) and 89.3% at 2.51 s
 (28%), against 3B alone at 87.0% / 2.14 s and 91.0% / 2.69 s. No better than the 3B by
 itself, even with the threshold picked on the test problems, and it holds both models.
+
+Precision of the F30 accuracies: with 300 problems the standard error is about 2 points
+(85%) to 2.6 points (73%), so 85.3% vs 87.0% is not a resolved difference, nor are the
+1-2 point steps between neighbouring vote sizes.
+
+## F31. Stopping the vote when 3 of 8 answers agree: 21-22% less time than the full vote, accuracy within 1 point
+
+F30's extra time is mostly waiting for the longest answer. `ParallelSampler.run` now
+takes a `stop_when` callback that sees each answer as it finishes and can end the run.
+
+Choosing the rule (`bench/early_vote_sim.py`, `results/early_vote_sim.json`; F30 samples,
+GSM8K test problems 0-299): stopping only once the full vote can no longer change saves
+12% at N = 8; stopping at the first 3 agreeing answers saves 20-22% and changed 2 of 300
+votes for each model. With 16 answers, low thresholds do cost accuracy (3 agreeing:
+-2.7 points on the 1.5B).
+
+Measured on problems not used for the choice (`bench/early_vote.py`,
+`results/early_vote_qwen2.5-{1.5b,3b}.json`; problems from 300 on; wall time including
+prefill, a host check every 16 steps and answer extraction; early and full vote share
+the same samples, the early time being the moment the rule fires):
+
+| Model (problems) | Method | Accuracy (std. err.) | Seconds per problem |
+|---|---|---|---|
+| Qwen2.5-1.5B (500) | 1 answer (greedy) | 75.2% (1.9) | 1.06 |
+| | **3 of 8 agree** | **80.8% (1.8)** | **1.38** |
+| | full vote of 8 | 81.6% (1.7) | 1.77 |
+| Qwen2.5-3B (250) | 1 answer (greedy) | 84.8% (2.3) | 2.10 |
+| | **3 of 8 agree** | **89.2% (2.0)** | **2.52** |
+| | full vote of 8 | 90.0% (1.9) | 3.18 |
+
+- Against the full vote: -22% (1.5B) and -21% (3B) time. The early answer was right
+  where the full vote was wrong on 2 and 1 problems, the reverse on 6 and 3: a small
+  loss is likely, too small to resolve here.
+- Against one answer: 1.30x the time for +5.6 points (1.5B; right-only 48 vs 20
+  problems) and 1.20x for +4.4 points (3B; 19 vs 8, borderline at this sample size).
+- On the 250 problems both models ran, the 1.5B with early voting scores 79.2% in 1.40 s
+  and the 3B with one answer 84.8% in 2.10 s: a point between the two models, not a
+  replacement for the larger one.
+
+This works for tasks with a short comparable answer (a number); free text has no vote.
+Stopping self-consistency early is a known idea; what is measured here is its wall time
+when the answers run in parallel at batch-1 cost.

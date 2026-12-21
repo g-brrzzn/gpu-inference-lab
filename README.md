@@ -109,6 +109,10 @@ GSM8K (300 problems):
 
 ![Accuracy vs time](docs/figures/votes.svg)
 
+Stopping as soon as 3 of 8 answers agree, on problems not used to choose the rule (F31):
+Qwen2.5-1.5B 75.2% -> 80.8% for 1.30x the time of one answer, Qwen2.5-3B 84.8% -> 89.2%
+for 1.20x (standard errors about 2 points).
+
 ### Why the engine is faster, and how fair the comparison is (F26)
 
 llama.cpp's quantized matvec kernels are as fast as the engine's on large matrices.
