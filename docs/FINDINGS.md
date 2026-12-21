@@ -1001,3 +1001,9 @@ measurement here is what they cost in time at batch 1 on a consumer GPU.
 Engine change: checkpoints split in several safetensors files load, and INT8 engines
 keep the FP16 matmul weights on the CPU until each one is quantized, so the 3B model
 (6.2 GB in FP16) never sits whole on the 8 GB GPU.
+
+Cascade, offline on the same data (`bench/cascade_sim.py`, `results/cascade_sim.json`):
+1.5B votes over 4 or 8 answers, and the 3B (vote of 4) is called only when fewer than
+`thr` of them agree. Best points: 87.7% at 2.16 s (23% escalated) and 89.3% at 2.51 s
+(28%), against 3B alone at 87.0% / 2.14 s and 91.0% / 2.69 s. No better than the 3B by
+itself, even with the threshold picked on the test problems, and it holds both models.
