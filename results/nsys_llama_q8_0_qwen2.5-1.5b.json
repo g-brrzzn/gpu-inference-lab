@@ -1,0 +1,101 @@
+{
+  "capture": "llama_q8_0_qwen2.5-1.5b_tg.sqlite",
+  "tokens": 32,
+  "graphs_per_token": 2,
+  "kernels_per_token": 425.0,
+  "median_us": {
+    "period": 4214.3,
+    "span": 4063.2,
+    "busy": 3974.4,
+    "gaps": 88.1,
+    "idle": 150.1,
+    "memcpy_in_idle": 31.5
+  },
+  "memcpy_bytes_per_token": 614424.0,
+  "tok_s_at_median_period": 237.3,
+  "families": [
+    {
+      "family": "matvec (weights x activation)",
+      "kernels_per_token": 169.0,
+      "us_per_token": 3406.1,
+      "mean_us": 20.15,
+      "pct_of_busy": 85.2
+    },
+    {
+      "family": "attention (flash)",
+      "kernels_per_token": 56.0,
+      "us_per_token": 242.5,
+      "mean_us": 4.33,
+      "pct_of_busy": 6.1
+    },
+    {
+      "family": "rms_norm",
+      "kernels_per_token": 57.0,
+      "us_per_token": 147.7,
+      "mean_us": 2.59,
+      "pct_of_busy": 3.7
+    },
+    {
+      "family": "quantize activations",
+      "kernels_per_token": 56.0,
+      "us_per_token": 83.3,
+      "mean_us": 1.49,
+      "pct_of_busy": 2.1
+    },
+    {
+      "family": "rope",
+      "kernels_per_token": 56.0,
+      "us_per_token": 75.8,
+      "mean_us": 1.35,
+      "pct_of_busy": 1.9
+    },
+    {
+      "family": "kv cache write",
+      "kernels_per_token": 28.0,
+      "us_per_token": 38.3,
+      "mean_us": 1.37,
+      "pct_of_busy": 1.0
+    },
+    {
+      "family": "get_rows",
+      "kernels_per_token": 2.0,
+      "us_per_token": 3.3,
+      "mean_us": 1.64,
+      "pct_of_busy": 0.1
+    },
+    {
+      "family": "elementwise (add/mul)",
+      "kernels_per_token": 1.0,
+      "us_per_token": 1.4,
+      "mean_us": 1.4,
+      "pct_of_busy": 0.0
+    }
+  ],
+  "matvec_by_grid": [
+    {
+      "gridX": 8960,
+      "per_token": 28.0,
+      "mean_us": 56.04,
+      "us_per_token": 1569.1
+    },
+    {
+      "gridX": 1536,
+      "per_token": 84.0,
+      "mean_us": 13.8,
+      "us_per_token": 1159.2
+    },
+    {
+      "gridX": 151936,
+      "per_token": 1.0,
+      "mean_us": 512.23,
+      "us_per_token": 512.2
+    },
+    {
+      "gridX": 256,
+      "per_token": 56.0,
+      "mean_us": 2.96,
+      "us_per_token": 165.6
+    }
+  ],
+  "matvec_effective_gbps": 481.7
+}

@@ -1,0 +1,957 @@
+# Findings
+
+Measured results, newest last. Every number here comes from a file in `results/` and a
+script in `bench/`; rerun with `scripts/run_baselines.ps1`. Each finding has an id (F1,
+F2, ...) so other documents and code comments can cite it.
+
+Setup for all phase-0 numbers: RTX 3070 Ti 8 GB (GA104, sm_86, 48 SMs, 4 MiB L2),
+Ryzen 5 7600, Windows 11, driver 610.88 (WDDM), PyTorch 2.14.1+cu130, llama.cpp b13554
+(CUDA 12.4 build). Model: Qwen2.5-0.5B-Instruct. Desktop apps were open during the
+runs, so numbers carry a few % of noise.
+
+## F1. Achievable bandwidth is 562 GB/s, 92% of the 608 GB/s datasheet
+
+`bench/membw.py`, 1 GiB buffer: read 562.5 GB/s, copy 537.0 GB/s, write 539.5 GB/s.
+With a 256 MiB buffer read drops to ~530 GB/s. **The roofline uses 562.5 GB/s.**
+
+## F2. Rooflines for batch-1 decode (context 64, mean of a tg128 run)
+
+`bench/roofline.py`. Bytes per token = all weights except the embedding gather, plus
+the KV cache. Qwen2.5-0.5B ties the LM head to the embedding, so the 151936 x 896
+embedding matrix *is* read in full every token (about 28% of the FP16 weights).
+
+| Weights | MiB / token | Roofline tok/s | Roofline ms/token |
+|---|---|---|---|
+| FP16 (GGUF) | 944 | 569 | 1.76 |
+| Q8_0 | 502 | 1070 | 0.93 |
+| Q4_K_M | 375 | 1433 | 0.70 |
+
+Q4_K_M is not 4x smaller than FP16 because this GGUF keeps the tied embedding/LM head
+and some tensors at higher precision.
+
+## F3. llama.cpp reaches 36-52% of the roofline
+
+`bench/run_llama_bench.py` (`-ngl 99 -p 512 -n 128 -r 5`).
+
+| Weights | Flash attn | tg128 tok/s | % roofline | ms/token | ms above roofline |
+|---|---|---|---|---|---|
+| FP16 | off | 275.9 | 48.5 | 3.62 | 1.86 |
+| FP16 | on | 293.5 | 51.6 | 3.41 | 1.65 |
+| Q8_0 | off | 471.1 | 44.0 | 2.12 | 1.19 |
+| Q8_0 | on | 494.5 | 46.2 | 2.02 | 1.09 |
+| Q4_K_M | off | 476.7 | 33.3 | 2.10 | 1.40 |
+| Q4_K_M | on | 511.2 | 35.7 | 1.96 | 1.26 |
+
+Prompt processing (pp512) runs at 20-32k tok/s; it is compute-bound and not the target.
+
+**Key observation:** Q4_K_M reads 25% fewer bytes than Q8_0 but is only 3% faster.
+Decode time is dominated by a cost of about **1.1-1.6 ms per token that does not
+scale with bytes read**. The gap to the roofline is overhead, not bandwidth.
+
+## F4. Eager PyTorch (transformers) reaches 8.9% of the roofline
+
+`bench/hf_decode.py`, FP16, SDPA attention: 50.5 tok/s, 19.8 ms/token, of which 18.0 ms
+is above the roofline. Output is coherent; this path is the correctness reference.
+
+## F5. Kernel launch cost on Windows/WDDM: 8.3 us eager, 1.2 us in a CUDA graph
+
+`bench/launch_overhead.py`, trivial kernels:
+
+| Kernels | Eager us/kernel | CUDA graph us/kernel |
+|---|---|---|
+| 100 | 8.34 | 1.75 |
+| 400 | 8.25 | 1.16 |
+| 1000 | 8.65 | 1.31 |
+
+A Qwen2.5-0.5B forward pass is a few hundred kernels (24 layers x roughly 10-20
+kernels; exact count still to be measured with Nsight Systems). At ~1.2 us of gap per
+kernel *even inside a CUDA graph*, 400-1000 kernels cost 0.5-1.3 ms per token, which
+is the same order as the 1.1-1.6 ms gap in F3.
+
+## Phase-0 hypothesis (superseded by F6-F9)
+
+Phase 0 attributed the gap mostly to per-kernel launch cost. F6-F9 refine this: CUDA
+graphs already hide most launch cost; the gap is inefficient small kernels and CPU
+time between tokens.
+
+---
+
+Phase-1 setup: same machine, Nsight Systems 2026.6.1 (`third_party/nsys-2026.6.1`),
+`scripts/profile_llama.ps1` (Q4_K_M, flash attention on, 64 generated tokens, CUDA
+graph node tracing). Results in `results/nsys_llama_q4_k_m.json`. Profiled runs are
+within ~10% of unprofiled ones (489-537 tok/s profiled vs 511-530 unprofiled);
+the numbers below are from the committed run.
+
+## F6. llama.cpp already uses CUDA graphs; disabling them costs ~1.4 ms/token
+
+`GGML_CUDA_DISABLE_GRAPHS=1` with `llama-bench -p 0 -n 128 -r 5 -fa 1`:
+
+| Weights | Graphs on tok/s | Graphs off tok/s | ms/token added |
+|---|---|---|---|
+| Q4_K_M | 529.6 | 302.1 | 1.42 |
+| Q8_0 | 501.3 | 291.8 | 1.43 |
+| FP16 | 303.8 | 223.4 | 1.18 |
+
+So the launch overhead of F5 is real (~7 us x ~200 eager launches) but llama.cpp
+already removes it. The remaining gap (F3) has other causes.
+
+## F7. One token = 2 CUDA graphs, 365 kernels
+
+llama.cpp b13554 splits the Qwen2.5-0.5B decode graph in two (226 kernels for layers
+0-14, 139 for layers 15-23 plus the LM head), launched back to back. Per token: 145
+matvecs, 48 flash-attention, 49 RMSNorm, 48 activation-quantize, 48 RoPE, 24 KV-cache
+writes, 2 get_rows, 1 add. `bench/dump_graph_launches.py` prints the per-launch view.
+
+## F8. Where the 1863 us of a token go
+
+Median per token (period = first kernel of token N to first kernel of token N+1):
+
+| Part | us | % | What it is |
+|---|---|---|---|
+| matvec kernels | 1233 | 66 | weight streaming; ideal at 562 GB/s is 698 us |
+| small kernels | ~458 | 25 | attention 172, RMSNorm 123, quantize 66, RoPE 63, KV write 31 |
+| gaps inside the token | 78 | 4 | between dependent kernels and between the two graphs |
+| idle between tokens | 197 | 11 | logits to host (598 KiB, 32 us), CPU sampling, next launch |
+
+(Kernel families are means and the other rows medians, so the parts do not sum
+exactly to the period.)
+
+All matvecs together run at 318 GB/s effective, 57% of achievable bandwidth.
+
+## F9. Matvec efficiency collapses with matrix size
+
+Bytes per weight kind from `bench/gguf_layers.py`; time from F8's capture. Rows are
+grouped by the kernel's gridX, which identifies the weight shape:
+
+| Weights (per token) | gridX | Kernels | MB | us | GB/s | % of 562 |
+|---|---|---|---|---|---|---|
+| LM head 151936 x 896 (Q8_0) | 37984 | 1 | 144.6 | 257.5 | 562 | 100 |
+| ffn_down 896 x 4864 (Q4_K/Q6_K) | 896 | 24 | 72.3 | 205.9 | 351 | 62 |
+| ffn_gate + ffn_up, fused (Q5_0) | 1216 | 24 | 143.8 | 428.3 | 336 | 60 |
+| attn_q, attn_output 896 x 896 (Q5_0) | 224 | 48 | 26.5 | 236.2 | 112 | 20 |
+| attn_k, attn_v 128 x 896 (Q5_0/Q8_0) | 32 | 48 | 4.3 | 105.2 | 41 | 7 |
+
+The one large matrix runs at full bandwidth. The 896-row matrices launch 224 blocks
+(under 5 per SM) and the 128-row ones 32 blocks on a 48-SM GPU: they cannot keep
+enough loads in flight, and each kernel pays its ramp-up and tail. Matvecs on
+attention weights move 8% of the bytes and take 28% of the matvec time.
+
+Note: this Q4_K_M file stores `output.weight` separately (Q8_0) from `token_embd`
+(Q5_0), so the LM head is a distinct 138 MiB read; F2 already counts it this way.
+
+## Current hypothesis (phase 2-3 targets)
+
+Per token, at Q4_K_M, recoverable time versus the 698 us roofline:
+
+1. **Small matvecs, ~535 us:** fuse Q/K/V into one matvec (1152 rows), and split the
+   reduction dimension (split-K) so every matvec launches enough blocks to fill 48 SMs.
+2. **Small kernels, ~458 us:** fold RMSNorm and activation quantisation into the
+   following matvec, RoPE and the KV-cache write into the QKV matvec epilogue, and
+   use a decode-specific attention kernel. Ultimately one persistent kernel.
+3. **Between tokens, ~197 us:** greedy argmax on the GPU (4 bytes to host instead of
+   598 KiB) and launch token N+1 before the host reads token N.
+
+Removing all three would give ~1400 tok/s (2.6x llama.cpp). A realistic first goal
+for the custom engine is >700 tok/s (1.3x).
+
+---
+
+Phase-2 setup: custom engine `engine/qwen2.py` (plain PyTorch 2.14.1, FP16, static
+512-token KV cache, Q/K/V and gate/up weights concatenated, greedy argmax on the GPU,
+one decode step captured as one CUDA graph). `bench/engine_decode.py` (prompt of 13
+tokens, 128 generated, median of 7), `scripts/profile_engine.ps1`.
+
+## F10. The engine reproduces transformers' greedy output
+
+- Prefill logits: max |diff| 0.031 vs transformers FP16/SDPA; same argmax.
+- Generated tokens: identical for the first 54 of 128, in all three decode modes
+  (eager, graph, graph with a per-token host read). At token 54 the reference's own
+  top-2 logits are exactly tied in FP16 (gap 0.0000; median gap over the run 1.6),
+  so the split is FP16 rounding order, not a bug.
+- Pitfall: transformers' `generate(do_sample=False)` is *not* plain greedy for this
+  model: it applies `repetition_penalty=1.1` from Qwen2.5's `generation_config.json`.
+  With it as the reference only the first token matched. The reference is now an
+  explicit argmax loop.
+
+## F11. Decode attention: PyTorch's default SDPA pick is the slowest usable one
+
+`bench/attn_decode_variants.py`: 1 query token, 14 query / 2 KV heads, head_dim 64,
+masked static cache, CUDA-graph replayed:
+
+| Variant | ctx 512 us | ctx 2048 us |
+|---|---|---|
+| SDPA mem-efficient (PyTorch's choice) | 43.1 | 144.4 |
+| SDPA math | 59.9 | 146.6 |
+| SDPA cuDNN | 16.4 | 12.6 |
+| manual baddbmm + softmax + bmm | 17.2 | 34.2 |
+| ideal (K+V bytes at 562 GB/s) | 0.47 | 1.87 |
+
+The mem-efficient kernel launches one block per query head (grid 1x14) and walks the
+whole cache serially. `sdpa_kernel([...])` only *allows* backends; PyTorch's own
+priority still picks mem-efficient unless `set_priority=True` is passed. Even cuDNN
+is 20-35x above the bandwidth ideal: a split-KV decode attention kernel is a target.
+
+## F12. Engine matches llama.cpp FP16; its time is now spent differently
+
+Back-to-back runs, FP16, tg128:
+
+| Runtime | tok/s | % of 569 roofline |
+|---|---|---|
+| transformers eager (F4) | 50.5 | 8.9 |
+| engine, eager step | 89.6 | 15.7 |
+| engine, CUDA graph | 301.1 | 52.9 |
+| engine, CUDA graph + per-token host read | 311.4 | 54.7 |
+| llama.cpp b13554, flash attn (two runs) | 304.9 / 303.7 | 53.6 / 53.4 |
+
+The engine ties llama.cpp FP16. The steps that got it there, CUDA-graph tok/s:
+first version 228-240 (1050 kernels/token) -> fused RMSNorm, one-pass RoPE on Q+K,
+one KV write, SDPA: 261 (588 kernels) -> cuDNN attention: 297-301 (540 kernels).
+
+Per-token profile (`results/nsys_engine_fp16.json`, 3083 us/token under the profiler):
+
+| Part | us | Note |
+|---|---|---|
+| gate+up matvec, 9728 x 896 (cuBLAS/CUTLASS) | 851 | 491 GB/s, 87% |
+| o_proj + down_proj (cuBLAS gemv) | 599 | 413 GB/s, 74% |
+| LM head 151936 x 896 (cuBLAS gemv) | 505 | 539 GB/s, 96% |
+| QKV 1152 x 896 (cuBLAS gemv) | 157 | 315 GB/s, 56% |
+| attention (cuDNN) | 232 | ~10 us per layer, ideal ~0.5 |
+| ~406 other kernels (adds, norms, RoPE, copies, SiLU) | 695 | ~1.7 us each |
+| gaps / idle between tokens | 131 / 3 | GPU argmax removed the inter-token idle of F8 |
+
+All weight kernels together: 468 GB/s (83% of achievable). Unlike llama.cpp (F9),
+cuBLAS FP16 handles the small matrices reasonably; the losses are the ~400 small
+kernels (~23%) and attention (~8%).
+
+FP16 targets for custom kernels, per token: small kernels 695 -> ~50 us by fusing them
+into the matvec prologue/epilogue; attention 232 -> ~20 us; weights 2112 -> ~1760 us.
+That is ~1.85 ms, ~540 tok/s FP16 (1.8x llama.cpp FP16).
+
+---
+
+Phase-2 kernel setup: `triton-windows` 3.8.0.post29 (the Triton line PyTorch 2.14.1
+pins on Linux; bundles TinyCC and a minimal CUDA toolchain, so no CUDA Toolkit or
+MSVC is needed). Compiler caches in `.cache/triton` and `.cache/inductor`.
+
+## F13. Run-to-run variance on this machine is large; compare within one run
+
+GPU clocks are not locked (needs admin), and the same cuBLAS GEMV on the LM head
+measured 517, 459, 415 and 449 GB/s across four runs of `bench/gemv_shapes.py` within
+an hour. Comparisons in this file from F14 on come from back-to-back runs in a single
+invocation (`scripts/compare_fp16.ps1`) and are stated as ratios where possible.
+Nsight Systems also inflates Triton kernel durations more than cuBLAS ones (graph node
+tracing): use profiles for *where* time goes, the benchmarks for *how much*.
+
+## F14. torch.compile: +10% over the PyTorch engine, but copies the KV cache
+
+`--backend compile` (TorchInductor, `fullgraph=True`, `dynamic=False`, captured in
+the engine's own CUDA graph): 318 kernels per token instead of 540, same tokens.
+
+The profile shows kernels the eager engine does not have: one-per-step fused
+copies with grids of 3072x128 and 6144x256 threads (0.4-1.6 M elements, the size of
+whole KV-cache slices), 60-105 us each. Most likely the in-place `index_copy_` into a
+view of the cache is functionalised into full-buffer copies. Not investigated further:
+hand-written kernels do not have the problem.
+
+## F15. Hand-written Triton decode: 1.37-1.42x llama.cpp FP16
+
+`engine/triton_kernels.py`, `--backend triton`. Per layer 5 kernel types, 7 launches:
+GEMV with RMSNorm prologue + bias (QKV), RoPE + KV-cache write, split-KV attention
+(64-position chunks, only chunks <= pos run) + combine, GEMV + residual (o_proj),
+GEMV with RMSNorm prologue + SiLU*up epilogue (gate/up), GEMV + residual (down). LM
+head: GEMV with RMSNorm prologue, then `torch.argmax`. 173 kernels per token (540 in
+the PyTorch engine, 365 in llama.cpp). Unit tests: `tests/test_triton_kernels.py`
+(18 cases, each kernel against PyTorch).
+
+Back-to-back, `scripts/compare_fp16.ps1`, 2 rounds, tg128 (`results/compare_fp16.json`):
+
+| Runtime | Round 1 tok/s | Round 2 tok/s | vs llama.cpp | Tokens vs transformers |
+|---|---|---|---|---|
+| llama.cpp b13554 FP16, flash attn | 298.1 | 301.3 | 1.00x | - |
+| engine, PyTorch ops | 291.7 | 291.2 | 0.97-0.98x | 54/128 (FP16 tie) |
+| engine, torch.compile | 323.7 | 321.4 | 1.07-1.09x | 54/128 |
+| **engine, Triton kernels** | **424.2** | **406.7** | **1.35-1.42x** | 54/128 |
+
+A separate run of `bench/engine_decode.py --backend triton` measured 435.3 tok/s
+(graph) and 443.8 (graph + per-token host read): 77-78% of the 569 tok/s roofline.
+
+GEMV per weight shape, isolated, DRAM-streaming (L2 flushed by rotating weight copies),
+CUDA-graph replayed, same run for both columns (`bench/gemv_shapes.py`):
+
+| Shape | MB | Triton us | GB/s | cuBLAS us | GB/s |
+|---|---|---|---|---|---|
+| QKV 1152 x 896, + RMSNorm | 2.06 | 5.75 | 359 | 5.95 | 347 |
+| o_proj 896 x 896 | 1.61 | 4.55 | 353 | 6.63 | 242 |
+| gate+up 2 x 4864 x 896, + RMSNorm + SiLU*up | 17.43 | 33.95 | 514 | 33.88 | 515 |
+| down 896 x 4864 | 8.72 | 17.23 | 506 | 19.37 | 450 |
+| LM head 151936 x 896, + RMSNorm | 272.27 | 478.67 | 569 | 606.57 | 449 |
+
+The Triton GEMV matches or beats cuBLAS on every shape while also doing the fused
+norm/activation work (the cuBLAS column does the plain matvec only). Large matrices
+reach 90-100% of achievable bandwidth; the two 896-row-scale matrices stay at ~63%.
+
+Tried and rejected: a 2D fp32 accumulator reduced once after the K loop (instead of a
+row reduction per K step). Slower relative to cuBLAS in the same run (gate+up 1.04x
+cuBLAS time vs 0.74x), so reverted.
+
+Where the remaining ~0.5 ms per token above the roofline goes (from the GEMV table,
+summed per token): small matrices (QKV, o_proj) ~10.3 us per layer vs ~6.5 ideal,
+attention + RoPE + combine ~7 us per layer, plus the per-kernel ramp/tail of 173
+launches. Next levers, in order of expected gain:
+
+1. Weight-only INT8 (halves bytes; roofline ~1100 tok/s; compare with llama.cpp Q8_0
+   at ~495 tok/s, F3). The GEMV kernel is bandwidth-bound, so this should give most
+   of the 2x.
+2. Fewer launches: fuse RoPE/KV write into the QKV GEMV epilogue and the attention
+   combine into the o_proj prologue; then a persistent kernel per layer.
+
+## F16. Weight-only INT8 (group 128) costs no measurable quality; the official GGUFs are a different checkpoint
+
+`bench/perplexity.py` (`results/perplexity.json`, now holding the F19 rerun): WikiText-2 raw test split, 40 chunks
+of 512 tokens, scored exactly like `llama-perplexity -c 512 --chunks 40` (no BOS, as
+the Qwen2 GGUF sets `add_bos_token = false`; each chunk from position 0; logits at
+positions 256..510 count, 10200 tokens). Tokenization checked identical between
+transformers and `llama-tokenize`. Every engine token goes through the decode path
+(one token per step, teacher forced, in a CUDA graph), so this measures the kernels
+generation uses.
+
+| Runtime | Weights | PPL | vs FP16 | Top-1 = engine FP16 |
+|---|---|---|---|---|
+| transformers (reference script, SDPA) | FP16 | 13.7866 | - | - |
+| transformers | BF16 | 13.8105 | +0.17% | - |
+| engine, Triton | FP16 | 13.7869 | 0.00% | - |
+| engine, PyTorch ops | FP16 | 13.7877 | +0.01% | 99.79% |
+| **engine, Triton** | **INT8, g128** | **13.7864** | **0.00%** | **97.71%** |
+| llama.cpp b13554 (local GGUF) | F16 | 13.7886 | +0.01% | - |
+| llama.cpp b13554 (local GGUF) | Q8_0 | 13.8351 | +0.34% | - |
+| llama.cpp b13554 (local GGUF) | Q4_K_M | 14.0625 | +1.99% | - |
+
+Standard error of each PPL is about +-0.39, so differences below ~0.1% are noise
+between formats but not within one: the engine FP16 and llama.cpp F16 agree to 0.01%.
+
+INT8 format (`engine/triton_kernels.py`, `quantize_int8`): symmetric, one FP16 scale
+per 128 consecutive input columns of each row, values in [-127, 127]; 8.125 bits per
+weight (Q8_0: one scale per 32, 8.5 bits). Applied to every matmul weight including
+the LM head; prefill keeps FP16. Greedy output diverges from FP16 at token 16 of the
+128-token test prompt, at a top-2 logit gap of 0.109 (median gap 1.625): expected
+for any quantization, and why quality is judged by perplexity, not token equality.
+
+The official `Qwen/Qwen2.5-0.5B-Instruct-GGUF` files (repo revision of 2024-09-20)
+score 14.13 (F16), 14.20 (Q8_0), 14.64 (Q4_K_M). Their weights differ from the
+safetensors (repo revision of 2024-09-25): `blk.0.attn_norm` differs by 46% relative,
+and they carry a separate `output.weight` where the safetensors tie the LM head to
+the embedding. Hyperparameters, tokenizer, batch size and flash attention were ruled
+out. Same-weights GGUFs are therefore built locally (`scripts/setup.ps1` step 4:
+`convert_hf_to_gguf.py` from the b13554 source, then `llama-quantize`), and all
+comparisons from F16 on use them. Speed is unaffected (same shapes; F3 stands).
+
+## F17. INT8 engine: 1.11-1.15x llama.cpp Q8_0 and faster than its Q4_K_M; run-time autotune and clock ramp-up were hiding it
+
+Back to back, `scripts/compare_quant.ps1 -Rounds 3`, tg128, same-weights GGUFs
+(`results/compare_quant.json` now holds the later F18 run):
+
+| Runtime | Weights | Round 1 | Round 2 | Round 3 | PPL (F16) |
+|---|---|---|---|---|---|
+| llama.cpp, flash attn | F16 | 328.7 | 331.9 | 328.2 | 13.789 |
+| llama.cpp, flash attn | Q8_0 | 547.8 | 554.4 | 547.7 | 13.835 |
+| llama.cpp, flash attn | Q4_K_M | 563.3 | 577.6 | 532.6 | 14.063 |
+| engine, Triton | FP16 | 473.2 | 464.6 | 477.9 | 13.787 |
+| **engine, Triton** | **INT8 g128** | **632.4** | **623.0** | **609.8** | **13.786** |
+
+Engine INT8 vs llama.cpp Q8_0: 1.11-1.15x, at lower perplexity; vs Q4_K_M (25% fewer
+bytes, +2% PPL): 1.08-1.15x. Engine FP16 vs llama.cpp F16: 1.40-1.46x. Greedy tokens vs
+transformers: 128/128 with this run's configs, 54/128 with F18's; which one depends
+on the GEMV reduction order, because the reference's top-2 logits tie exactly at
+token 54 (F10).
+
+INT8 weight bytes per token: ~502 MB, roofline ~1120 tok/s, so 54-56% of it in this
+benchmark. A longer run (384 tokens, one capture, GPU at full clocks) reaches
+705-731 tok/s, and Nsight Systems measures 1373 us of GPU time per token (728
+tok/s, 173 kernels). Per-shape GEMV, isolated, DRAM-streaming, same run
+(`bench/gemv_shapes.py`):
+
+| Shape | FP16 us | INT8 us | INT8 GB/s | Speed-up |
+|---|---|---|---|---|
+| QKV 1152 x 896, + RMSNorm | 5.86 | 4.62 | 227 | 1.27x |
+| o_proj 896 x 896 | 4.54 | 3.56 | 229 | 1.28x |
+| gate+up 2 x 4864 x 896, + RMSNorm + SiLU*up | 33.38 | 19.55 | 453 | 1.71x |
+| down 896 x 4864 | 16.92 | 11.36 | 390 | 1.49x |
+| LM head 151936 x 896, + RMSNorm | 477.96 | 249.04 | 555 | 1.92x |
+
+Large matrices get close to the 2x byte ratio; the small ones (1 MB) are latency
+bound and gain ~1.3x, so they are now a larger share of the token.
+
+Two measurement problems hid this. The first measured INT8 engine was *slower* than
+FP16 (395 vs 420 tok/s):
+
+1. **`triton.autotune` picked bad configs at run time.** It times each candidate a
+   few times on first call. On this shared desktop GPU (browser, compositor, clock
+   changes) that picked configs up to 2.2x slower than the best: the INT8 gate+up
+   GEMV ran 35 us per call inside the engine vs 19 us isolated. Replaced by an
+   offline sweep, `bench/tune_gemv.py`: every engine problem (shape, norm, GLU, FP16
+   or INT8), 92 configs (BLOCK_N 1-32, BLOCK_K 128-1024, 4/8 warps, 2/3 stages), all
+   compiled and graph-captured first, then timed back to back with no CPU gaps, in
+   two passes (forward and reverse order), best of each. Result:
+   `engine/gemv_configs.json`, read by `gemv()`. A first version that compiled
+   between timings measured gate+up FP16 at 62 us instead of 34: the GPU drops its
+   memory clock (P5, 810 MHz) during each compile.
+2. **Clock ramp-up.** The GPU needs ~1 s of steady load to reach full clocks. A
+   128-token INT8 run takes ~0.2 s, so consecutive short runs climbed from ~350 to
+   ~680 tok/s; FP16 runs, longer, stayed flat at ~405. `bench/engine_decode.py` now
+   runs >= 1.5 s of whole decode runs before timing (llama-bench also does a warm-up
+   run). Remaining effect: `graph_sync` (timed after `graph`) still reads higher,
+   704 vs 610 tok/s in the same INT8 run.
+
+Next levers: the small matrices (QKV, o_proj: 227-229 GB/s), and fewer launches
+(F15 list). INT4 halves bytes again but the small matrices would not follow.
+
+## F18. Single-tile GEMV path: small matrices ~0.5 us faster each, end to end within noise
+
+When a row tile covers all of K (K = 896: QKV, o_proj, gate+up, LM head), the GEMV now
+issues every global load (weights, scales, x, norm weight, bias, residual) before any
+arithmetic, so a program waits for one memory latency instead of three in series (x
+for the RMSNorm sum, then the weights, then the epilogue). `ONE_TILE` constexpr in
+`_gemv_kernel`; the K loop stays for `down` (K = 4864). Unit tests run both paths
+(63 cases). The sweep (`bench/tune_gemv.py`) also gained a refinement round (8 best
+configs, 4 more interleaved passes), after one sweep picked a gate+up INT8 config
+10% slower than the previous one under desktop activity.
+
+`bench/gemv_shapes.py`, same run:
+
+| Shape | FP16 us before -> after | INT8 us before -> after |
+|---|---|---|
+| QKV 1152 x 896, + RMSNorm | 5.86 -> 5.31 | 4.62 -> 4.09 |
+| o_proj 896 x 896 | 4.54 -> 4.30 | 3.56 -> 3.50 |
+| gate+up, LM head, down | unchanged within 2% | unchanged within 2% |
+
+Floor for comparison: a CUDA-graph `copy_` of 1 MB (1 MB read + 1 MB written) takes
+3.49 us, an empty one 1.23 us. The small INT8 GEMVs (0.8-1.05 MB read) at 3.5-4.1 us
+are therefore within ~1 us of a plain copy; the remaining loss is the fixed cost per
+kernel, not the GEMV code.
+
+End to end (`scripts/compare_quant.ps1`, 2 rounds): llama.cpp F16 328.0 / 327.8,
+Q8_0 549.4 / 549.4, Q4_K_M 572.6 / 571.9; engine FP16 478.2 / 479.4, engine INT8
+638.9 / 593.8 tok/s. Same as F17 within noise. Perplexity unchanged (F16 table).
+
+Per-token budget of the INT8 engine (Nsight Systems, F17 profile: 1373 us vs ~893 us
+for its bytes at 562 GB/s), excess over ideal: attention + RoPE + combine ~137 us,
+gate+up ~90, down ~85, QKV ~65, o_proj ~50. With the small GEMVs near the per-kernel
+floor, the next gains come from removing kernels (fusing RoPE/KV write into the QKV
+GEMV, attention split + combine into one launch) and from the large GEMVs' last 15-20%
+of bandwidth.
+
+## F19. Two fusions, 173 -> 125 kernels per token: engine INT8 1.17-1.23x llama.cpp Q8_0, FP16 1.48x F16
+
+1. **RoPE + KV-cache write in the QKV GEMV epilogue** (`gemv(..., rope=...)`). The
+   decode copy of the QKV weight, bias and scales is stored in RoPE pair order
+   (`rope_pair_order`: within each head, dims d and d + 32 on adjacent rows), so
+   every GEMV program holds whole rotation pairs; its epilogue splits the output
+   into pairs (`tl.reshape` + `tl.split`), rotates Q and K, and stores Q to the
+   rotated-Q buffer and K/V straight into the cache at `pos`. Prefill keeps the
+   original weights. The fused GEMV needs an even BLOCK_N (tuned as its own problem,
+   `qkv_rope`): 6.40 us FP16 / 4.72 us INT8, vs 5.55 / 4.03 for the plain QKV GEMV
+   plus a 1.4 us RoPE kernel.
+2. **Attention split + combine in one launch** (`DecodeAttention(fused=True)`).
+   Each active split program increments a per-KV-head counter (`tl.atomic_add`,
+   acq_rel, GPU scope) after writing its partial softmax state; the last to arrive
+   merges the partial states of its KV head's 7 query heads (online max/sum merge,
+   loads with `.cg` because L1 is not coherent) and resets the counter. The split
+   kernel goes from 2.80 to 3.70 us; the 1.41 us combine launch is gone.
+
+Tests: `tests/test_triton_kernels.py`, 81 cases (fused QKV vs GEMV + `rope_kv_write`
+for FP16/INT8 and three configs; fused vs split+combine attention, 3 calls in a row
+with the counter checked back at 0).
+
+Nsight Systems, INT8 (`profile_engine.ps1 -Weights int8`): 125 kernels per token
+(was 173), 1318 us per token (was 1373), intra-token gaps 24.7 us (was 37.0).
+
+Back to back, `scripts/compare_quant.ps1 -Rounds 3` (`results/compare_quant.json`):
+
+| Runtime | Weights | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|---|
+| llama.cpp, flash attn | F16 | 326.4 | 328.4 | 328.2 |
+| llama.cpp, flash attn | Q8_0 | 545.5 | 550.3 | 549.4 |
+| llama.cpp, flash attn | Q4_K_M | 568.7 | 574.0 | 572.8 |
+| engine, Triton | FP16 | 483.3 | 487.0 | 486.3 |
+| **engine, Triton** | **INT8 g128** | **636.8** | **677.9** | **662.4** |
+
+Engine FP16 / llama.cpp F16: 1.48x (85-86% of the 569 tok/s roofline). Engine INT8 /
+Q8_0: 1.17-1.23x; / Q4_K_M: 1.12-1.18x. A separate `engine_decode.py` run: FP16 494.5
+tok/s (86.9% of roofline), INT8 694.5 (62.0% of ~1120).
+
+Perplexity (F16 protocol) after the fusions: engine Triton FP16 13.7854, PyTorch
+FP16 13.7880 (top-1 99.76% equal), INT8 13.7856 (top-1 97.87% equal). Greedy tokens
+vs transformers: FP16 54/128 (the exact tie of F10), INT8 16/128.
+
+What is left per token in INT8 (profile above): gate+up 20.4 us x 24, down 11.5 x 24,
+LM head 261, QKV+RoPE 4.9 x 24, o_proj 3.5 x 24, attention 3.7 x 24. Next: the large
+GEMVs at 390-450 GB/s in INT8 vs 555 for the LM head (gate+up, down), and a
+persistent kernel to remove the remaining per-launch cost (phase 4).
+
+
+## F20. ExLlamaV3 on this model is host-bound (380-450 tok/s); an L2 prefetch would not help the small GEMVs
+
+**ExLlamaV3 baseline.** Official exllamav3 1.7.5 Windows wheel (cu132, torch 2.13) in
+a separate venv (`.venv-exl3`, docs/SETUP.md); the model converted with its own
+`convert_model` at 8.0 bpw (head 8 bits) and 4.0 bpw (head 6 bits).
+`bench/exl3_bench.py`: ExLlamaV3's `Generator`, greedy, 128 new tokens, decode time
+= t(128) - t(1), after a 1.5 s warm-up. Perplexity with the F16 protocol (one forward
+per 512-token chunk; EXL3 has no separate decode format). Tokenization matches
+transformers (298938 tokens).
+
+| Runtime | Weights | tok/s (3 rounds, back to back) | PPL |
+|---|---|---|---|
+| ExLlamaV3 1.7.5 | EXL3 8.0 bpw | 403.9 / 404.9 / 379.3 | 13.7852 |
+| ExLlamaV3 1.7.5 | EXL3 4.0 bpw | 443.8 / 452.0 / 416.0 | 14.0798 |
+| llama.cpp b13554 | Q8_0 | 540.8 / 544.1 / 553.3 | 13.8351 |
+| llama.cpp b13554 | Q4_K_M | 569.7 / 571.0 / 572.3 | 14.0625 |
+| engine, Triton (F19 kernels) | INT8 g128 | 633.4 / 663.0 / 615.9 | 13.7856 |
+
+(`scripts/compare_quant.ps1` now includes ExLlamaV3; this run's file was later
+overwritten by F21's.) 4.0 bpw is only ~10% faster than 8.0 bpw while reading half
+the weight bytes, so for a 0.5B model ExLlamaV3's time per token is dominated by fixed
+per-token cost (host-side generator and launches), not by weight traffic. This is an
+inference from the scaling, not a profile. ExLlamaV3's reputation (faster than
+llama.cpp on NVIDIA, docs/RELATED_WORK.md) comes from 7B+ models, where weight traffic
+dominates; it does not transfer to a 0.5B model. EXL3 quality at 8 bpw equals FP16,
+like the engine's INT8; at 4 bpw it matches Q4_K_M.
+
+A standalone first run of the 4.0 bpw model read 256 tok/s (`results/exl3_bench.json`
+keeps it); inside the back-to-back runs it read 416-452. Unexplained; the back-to-back
+numbers are the ones compared.
+
+**L2 prefetch hypothesis, rejected.** docs/RELATED_WORK.md [4] attributes megakernel
+gains to overlapping the next operation's loads. Upper bound measured here: the INT8
+o_proj GEMV takes 3.32 us with its weights in DRAM and 2.96 us with them already in
+L2 (down: 10.55 vs 10.18). An explicit `prefetch.global.L2` kernel before o_proj gives
+the same ~3.0 us. Prefetching small-GEMV weights during attention would therefore save
+at most ~0.36 us x 24 layers, under 1% of a token: the small GEMVs are bound by the
+per-kernel fixed cost (an empty graph-launched kernel is 1.23 us, F18), not by DRAM.
+
+## F21. Scaling INT8 products once per group: engine INT8 1.35x llama.cpp Q8_0, 1.8x ExLlamaV3
+
+The INT8 GEMV multiplied every weight by its group scale (a gathered load and a
+multiply per weight). Now, when BLOCK_K is a multiple of the group (128), the products
+of each group are summed first and scaled once (`_group_dot`: reshape the tile to
+[BLOCK_N, BLOCK_K/128, 128], sum, multiply by the [BLOCK_N, BLOCK_K/128] scales, sum).
+One scale load and multiply per 128 weights instead of per weight; the GEMV becomes
+closer to a pure stream of bytes. Tests: 81 pass (both paths, all configs).
+
+`bench/gemv_shapes.py` after re-tuning, INT8 (before = F18 run):
+
+| Shape | INT8 us before -> after | GB/s after | vs FP16 |
+|---|---|---|---|
+| QKV 1152 x 896, + RMSNorm | 4.09 -> 3.88 | 270 | 1.36x |
+| o_proj 896 x 896 | 3.50 -> 3.17 | 257 | 1.36x |
+| gate+up 2 x 4864 x 896, + RMSNorm + SiLU*up | 19.54 -> 17.97 | 493 | 1.82x |
+| down 896 x 4864 | 11.47 -> 9.98 | 443 | 1.69x |
+| LM head 151936 x 896, + RMSNorm | 249.04 -> 244.94 | 564 | 1.94x |
+
+Nsight Systems, INT8 engine: 1318 -> 1224 us per token (817 tok/s at the median
+period), 125 kernels.
+
+Back to back, `scripts/compare_quant.ps1 -Rounds 3` (`results/compare_quant.json`):
+
+| Runtime | Weights | Round 1 | Round 2 | Round 3 | PPL |
+|---|---|---|---|---|---|
+| llama.cpp b13554 | F16 | 328.9 | 335.5 | 335.4 | 13.789 |
+| llama.cpp b13554 | Q8_0 | 554.4 | 562.4 | 561.0 | 13.835 |
+| llama.cpp b13554 | Q4_K_M | 574.7 | 586.7 | 584.7 | 14.063 |
+| ExLlamaV3 1.7.5 | EXL3 8.0 bpw | 418.1 | 418.8 | 417.5 | 13.785 |
+| ExLlamaV3 1.7.5 | EXL3 4.0 bpw | 467.4 | 465.1 | 412.7 | 14.080 |
+| engine, Triton | FP16 | 499.1 | 494.7 | 499.0 | 13.785 |
+| **engine, Triton** | **INT8 g128** | **756.1** | **754.9** | **756.1** | **13.785** |
+
+Engine INT8 vs llama.cpp Q8_0: 1.34-1.36x; vs Q4_K_M: 1.29-1.32x; vs ExLlamaV3 8.0
+bpw: 1.80-1.81x; at the lowest perplexity of the quantized formats (equal to FP16).
+Engine FP16 vs llama.cpp F16: 1.47-1.52x. INT8 at 67% of its ~1120 tok/s roofline.
+Perplexity rerun after the change (`results/perplexity.json`): Triton FP16 13.7854,
+PyTorch FP16 13.7858, INT8 13.7851 (top-1 97.85% equal to FP16).
+
+The INT8 engine's speed in this comparison jumped more (616-663 -> 755) than the 94 us
+saved per token predicts (~7%); part of the earlier spread was run-to-run variance
+(F13), and this run's rounds agree within 0.2%.
+
+Remaining per token (profile): gate+up 17.8 us x 24, LM head 244, down 10.0 x 24,
+QKV+RoPE 4.5 x 24, attention 3.7 x 24, o_proj 3.2 x 24, ~25 us of gaps. Ideal for the
+bytes at 562 GB/s: ~893 us. The gap (~330 us) is now spread over per-kernel fixed
+costs (125 kernels) and the last 10-20% of bandwidth in gate+up and down.
+
+## F22. A grid barrier costs 0.57 us, a CUDA-graph kernel boundary 0.68 us: a megakernel's barriers alone would save ~1%
+
+Question for phase 4: a persistent megakernel replaces kernel boundaries with grid-wide
+barriers. `bench/grid_sync.py` measures both with no work in between: a CUDA graph of N
+empty Triton kernels vs one persistent Triton kernel crossing N barriers (atomic
+counter, acquire/release; Triton has no cooperative `grid.sync`), N = 64-256, cost per
+step from the slope (`results/grid_sync.json`):
+
+| Blocks | Graph boundary us/step | Grid barrier us/step |
+|---|---|---|
+| 48 (one per SM) | 0.675-0.699 | 0.558-0.589 |
+| 96 | 0.649-0.699 | 0.577-0.584 |
+
+The empty-kernel boundary here (0.68 us) is below F5's 1.2 us, which used PyTorch
+kernels with more blocks and arguments. A barrier saves ~0.11 us per step: replacing
+the engine's 125 kernels per token with barriers would save ~14 us of ~1224 us (~1%).
+An independent CUDA measurement on an RTX 3090 (MegaQwen, see RELATED_WORK) is
+consistent: 0.73 us per cooperative `grid.sync()` vs 0.83 us per kernel in a CUDA graph.
+
+Consequence: on Ampere, with CUDA graphs already in place, a megakernel pays only
+through what the barrier lets it overlap (loading the next weights while waiting),
+not through removing launches. F20 bounds prefetch into L2 at < 1%; prefetch into
+registers/shared memory before the barrier is the remaining untested form.
+
+## F23. Second model (Qwen2.5-1.5B): INT8 lead holds (1.32-1.49x Q8_0), FP16 lead shrinks (1.11-1.27x); Q4_K_M now ahead of INT8
+
+Same architecture, 3x the weights (hidden 1536, 28 layers, head_dim 128, 3.1 GB FP16).
+No engine change was needed: the scripts take `--model` (`engine/models.py`), the GEMV
+sweep ran for the new shapes (`results/tune_gemv_qwen2.5-1.5b.json`; large matrices
+550-574 GB/s, at the 562 GB/s of F1), GGUFs and EXL3 files were made from the same
+safetensors. FP16 decode matches transformers 128/128 tokens.
+
+Back to back, `scripts/compare_quant.ps1 -Rounds 3 -Model Qwen2.5-1.5B-Instruct`
+(`results/compare_quant_qwen2.5-1.5b.json`), tok/s; perplexity from
+`results/perplexity_qwen2.5-1.5b.json`, `results/llama_perplexity_qwen2.5-1.5b.json`,
+`results/exl3_bench.json` (same protocol as F16):
+
+| Runtime | Weights | Round 1 | Round 2 | Round 3 | Roofline | PPL |
+|---|---|---|---|---|---|---|
+| llama.cpp b13554 | F16 | 131.9 | 124.3 | 125.3 | 182 | 9.0263 |
+| llama.cpp b13554 | Q8_0 | 215.6 | 198.5 | 196.8 | ~341 | 9.0343 |
+| llama.cpp b13554 | Q4_K_M | 331.9 | 314.6 | 311.5 | ~570 | 9.4820 |
+| ExLlamaV3 1.7.5 | EXL3 8.0 bpw | 178.1 | 178.0 | 117.6 | - | 9.0169 |
+| ExLlamaV3 1.7.5 | EXL3 4.0 bpw | 224.0 | 231.1 | 258.3 | - | 9.1430 |
+| engine, Triton | FP16 | 146.8 | 157.7 | 157.3 | 182 | 9.0218 |
+| **engine, Triton** | **INT8 g128** | **284.5** | **285.5** | **293.0** | 359 | **9.0278** |
+
+Per round: engine FP16 vs llama.cpp F16 1.11 / 1.27 / 1.26x (81-87% vs 68-73% of
+roofline); engine INT8 vs Q8_0 1.32 / 1.44 / 1.49x (79-82% vs 58-63%); engine INT8 vs
+Q4_K_M 0.86 / 0.91 / 0.94x. Rooflines are weight bytes (GGUF file size for llama.cpp)
+at 562 GB/s. ExLlamaV3 is noisy here (round 3 of 8.0 bpw; 112 / 158 tok/s when run
+alone in `exl3_bench.py`), still host-bound as at 0.5B (F20).
+
+What this says:
+- As RELATED_WORK predicted, the FP16 lead shrinks with model size (1.47-1.52x at
+  0.5B, 1.11-1.27x here): llama.cpp's FP16 is already at ~70% of roofline at 1.5B and
+  its fixed costs weigh less. The engine's INT8 share of roofline rises (67% at 0.5B
+  -> 79-82%) and FP16 stays at 81-87% (87-88% at 0.5B): the fixed per-token costs
+  are a similar number of kernels spread over 3x the bytes.
+- The INT8 lead does not shrink: llama.cpp Q8_0 stays at ~60% of its roofline at both
+  sizes, so its gap is in the Q8_0 kernels, not in fixed costs.
+- At 1.5B, Q4_K_M (0.99 GB) is 6-14% faster than engine INT8 (1.78 GB with scales),
+  at clearly worse perplexity (9.48 vs 9.03). An INT4 path is now the way to lead in
+  speed at equal or better quality (ROADMAP phase 3).
+- Engine INT8 costs +0.006 PPL over FP16 here (llama.cpp Q8_0: +0.008), top-1 98.1%
+  equal to FP16. The perplexity run of INT8 took 946 s vs 128 s for FP16: it was the
+  third engine in one process, the earlier ones were not freed and the driver spilled
+  GPU memory to system RAM (see F25). Perplexity values are unaffected; decode timings
+  above run one engine per process at 79-87% of roofline, so they did not spill.
+
+**Rerun after F25's memory fixes** (the engine's load peak had exceeded the free GPU
+memory for this model, so the engine rows above are low). `compare_quant.ps1 -Rounds 3
+-Model Qwen2.5-1.5B-Instruct`, tok/s per round:
+
+| Runtime | Weights | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|---|
+| llama.cpp b13554 | F16 | 139.2 | 138.6 | 138.1 |
+| llama.cpp b13554 | Q8_0 | 249.2 | 216.0 | 214.6 |
+| llama.cpp b13554 | Q4_K_M | 346.8 | 344.6 | 344.2 |
+| ExLlamaV3 1.7.5 | EXL3 8.0 bpw | 172.2 | 162.1 | 136.7 |
+| ExLlamaV3 1.7.5 | EXL3 4.0 bpw | 236.6 | 260.5 | 239.3 |
+| engine, Triton | FP16 | 172.7 | 172.6 | 172.6 |
+| **engine, Triton** | **INT8 g128** | **311.8** | **311.6** | **311.7** |
+
+Engine FP16 1.24-1.25x llama.cpp F16 at 95% of roofline; INT8 1.25-1.45x Q8_0 at 87%
+of roofline; Q4_K_M 1.10-1.11x engine INT8. The conclusions above stand; the engine is
+~10% faster than first measured. The same rerun for 0.5B (`results/compare_quant.json`):
+engine FP16 1.49-1.50x llama.cpp F16, INT8 1.41-1.42x Q8_0 and 1.35-1.37x Q4_K_M.
+
+## F24. Loading the next weights before the barrier: ~0.4-0.7 us per op over the same kernel unpersisted, ~0 over the tuned GEMV
+
+F22 leaves overlap as the only way a persistent kernel can pay on sm_86 (no PDL).
+`bench/persistent_chain.py` measures the known form of it (RELATED_WORK: ThunderKittens,
+Cohere, AutoMegaKernel): a chain of 96 dependent square FP16 GEMVs (distinct weights,
+streamed from DRAM), same tiling (BLOCK_N rows x all K in registers per block) three
+ways: separate kernels in a CUDA graph; one persistent kernel with a grid barrier per
+step; the same with the next step's weight tile loaded before the barrier. All three
+match a reference chain (max rel. error 1.7e-3 / 3.4e-3). The tuned engine GEMV
+(`tk.gemv`, separate kernels) is timed in the same run. Best BLOCK_N per variant,
+us per step (`results/persistent_chain_n{896,1536}.json`; n=896 is o_proj of the 0.5B
+model, 1536 that of the 1.5B):
+
+| n | Graph, same code | Persistent | Persistent + prefetch | Engine GEMV (tuned) |
+|---|---|---|---|---|
+| 896 (1.6 MB) | 4.87 (BLOCK_N 8) | 4.57 | **4.14** | 4.27 |
+| 1536 (4.7 MB) | 10.68 (16) | 11.05 | 10.27 | **9.75** |
+
+- Over the same code as separate kernels, prefetching saves 0.73 us (896) and 0.41 us
+  (1536) per op; without prefetch the persistent form saves 0.30 us at 896 and loses
+  0.37 us at 1536 (BLOCK_N 16: 96 blocks, two per SM share the barrier).
+- Against the tuned separate GEMV it gains 0.13 us at 896 and loses 0.52 us at 1536.
+  One persistent kernel needs one block shape for every op; the tuned kernels each get
+  their own (F17), and that is worth as much as the overlap.
+- Residency limits the design: every block must be resident or the barrier deadlocks.
+  BLOCK_N 8 at n=1536 (192 blocks, 166 registers/thread with prefetch, 3 blocks/SM)
+  does; BLOCK_N 32 with prefetch spills registers (135 us/step). The script now checks
+  residency from the compiled kernel before launching.
+
+Upper bound for a hand-written megakernel on this GPU: ~0.4-0.7 us x ~125 ops =
+50-90 us per token for the 0.5B INT8 engine (4-7% of 1224 us), less on larger models
+where the same ops are longer, and only if each op keeps its tuned tiling. Phase 4
+(CUDA C++ megakernel) is deprioritised against that cost.
+
+## F25. Long context: the engine's lead had collapsed past 8k tokens (attention merge); fixed, it holds to 32k. Two memory traps fixed
+
+Earlier comparisons decoded after a prompt of < 200 tokens. `bench/long_context.py`
+fills the KV cache with D tokens of WikiText-2 and times 128 decoded tokens, engine
+and `llama-bench -d D` alternating per depth (one engine per process, see below).
+
+**Before** (`results/long_context_before_f25.json`, Qwen2.5-0.5B), engine / llama.cpp:
+
+| D | FP16 | INT8 vs Q8_0 |
+|---|---|---|
+| 512 | 1.45x | 1.46x |
+| 2048 | 1.38x | 1.33x |
+| 8192 | 1.14x | 1.01x |
+| 16384 | 0.88x | 0.79x |
+| 32768 | 0.55x | 0.43x |
+
+At 32k the engine spent ~5.8 ms more per token than at 512 to read ~0.4 GB of KV
+cache (~7% of bandwidth). Cause: the decode attention (F15, F19) used one split per 64
+cached positions, so at 32k each KV head had 512 partial states, merged serially by
+the one program that arrived last.
+
+**Fix** (`engine/triton_kernels.py`, flash-decoding with a run-time split length):
+the grid stays fixed at `MAX_SPLITS` splits per KV head (one CUDA graph for every
+position); each split loops over ceil(n_tiles / MAX_SPLITS) tiles of 64 positions with
+an online softmax, so there are never more than MAX_SPLITS states to merge. Short
+contexts (<= MAX_SPLITS tiles) run exactly as before. Split-cap sweep, FP16 0.5B,
+tok/s (`results/attn_splits_sweep.json`):
+
+| D | 8 | 16 | 24 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|---|
+| 2048 | 470.9 | **472.7** | 464.0 | 464.3 | 444.1 | | |
+| 8192 | 425.4 | **439.7** | 432.4 | 427.4 | 402.2 | 387.3 | 328.1 |
+| 32768 | 286.4 | **348.8** | 343.2 | 338.8 | 312.0 | 271.2 | 238.6 |
+
+MAX_SPLITS = 16 (tuned with 2 KV heads; models with more KV heads get more programs
+per split count and may prefer fewer). Tests: 8 new long-context cases (online softmax
+over several tiles, full cache, non-power-of-2 split count, fused and separate merge).
+
+**After**, engine / llama.cpp, tok/s (`results/long_context.json`,
+`results/long_context_qwen2.5-1.5b.json`):
+
+| D | 0.5B FP16 | 0.5B INT8 vs Q8_0 | 1.5B FP16 | 1.5B INT8 vs Q8_0 |
+|---|---|---|---|---|
+| 512 | 472.8 / 320.3 = 1.48x | 805.8 / 546.9 = 1.47x | 171.9 / 127.4 = 1.35x | 271.1 / 172.7 = 1.57x |
+| 2048 | 470.3 / 324.9 = 1.45x | 766.6 / 533.7 = 1.44x | 169.4 / 125.8 = 1.35x | 272.0 / 223.6 = 1.22x |
+| 8192 | 439.8 / 303.7 = 1.45x | 687.3 / 480.9 = 1.43x | 160.2 / 120.9 = 1.33x | 245.7 / 205.9 = 1.19x |
+| 16384 | 406.5 / 282.3 = 1.44x | 609.2 / 437.6 = 1.39x | 150.0 / 113.7 = 1.32x | 221.1 / 185.3 = 1.19x |
+| 32768 | 348.1 / 254.9 = 1.37x | 468.3 / 373.0 = 1.26x | 134.0 / 74.1 = 1.81x | 181.8 / 142.5 = 1.28x |
+
+The 1.5B INT8 rows are a second run (llama.cpp Q8_0 itself varied 173-224 tok/s
+between depths there); compare within a row only. llama.cpp's memory use at 32k was
+not checked; its 1.5B F16 drop at 32k (114 -> 74 tok/s) is unexplained.
+
+**Memory trap 1: silent spill to system RAM.** The first long-context run created
+engines one after another in one process; they were not freed (graphs and caches keep
+them alive), allocations reached 13 GB on the 8 GB card, and the Windows driver's
+sysmem fallback put the excess in system RAM with no error: decode ran up to 10x
+slow. Every engine run now has its own process, reports its peak reservation and is
+flagged `spilled` above the memory free at its start (~6.9 GB here; the desktop uses
+~1 GB). The INT8 perplexity run of F23 (946 s) was the same effect.
+
+**Memory trap 2: load and quantization peaks.** The engine loaded the BF16 checkpoint
+to the GPU and converted it there (both copies at once: 6.2 GB for 1.5B), and the INT8
+engine kept the FP16 weights for prefill (3.1 + 1.8 GB) and quantized each matrix in
+one piece (the LM head's FP32 temporaries alone ~2 GB). Now: conversion on the CPU;
+INT8 drops the FP16 matmul weights as it quantizes (prefill dequantizes one matrix at
+a time, so the prompt's KV cache now comes from the INT8 weights too; exactness of
+that path: `tests/test_engine_int8.py`); quantization in 64 MB row slices. Peak for
+1.5B INT8: 7.66 -> 5.14 GB. The 1.5B engine numbers in F23 were measured with the
+load peak above the free memory and were low: see F23's rerun below.
+
+## F26. Where llama.cpp Q8_0 loses: not in its matvec kernels, but in the work around them; llama-bench is its best case
+
+Hypothesis checked: Q8_0 blocks are 34 bytes (32 int8 + an fp16 scale), so llama.cpp's
+MMVQ reads weights with 2-byte loads (`get_int_b2`), while the engine stores INT8 rows
+contiguously with separate scales. Nsight Systems, `scripts/profile_llama.ps1 -Quant
+q8_0 -Model ...` and `scripts/profile_engine.ps1 -Backend triton -Weights int8 -Model ...`
+(now with a 1.5 s warm-up; without it the engine profile showed half its speed, F17),
+`results/nsys_llama_q8_0_<model>.json`, `results/nsys_engine_int8_<model>.json`.
+
+On large matrices llama.cpp's Q8_0 kernels are about as fast as the engine's (0.5B):
+LM head 257 us for 145 MB (~562 GB/s; engine 564 GB/s), gate+up 19.1 us (~484 GB/s;
+engine 493), down 10.8 us (~431 GB/s; engine 443). The 2-byte loads do not limit them.
+The aggregate Q8_0 matvec bandwidth is 418 GB/s at 0.5B, 482 at 1.5B and 515 for
+Llama-3.2-1B because small matrices weigh more at small hidden sizes.
+
+Per token, llama.cpp Q8_0 (median, us):
+
+| Model | Period | Matvec | Norm + act. quant + RoPE + KV write | Attention | Gaps | GPU idle (host) | Kernels |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-0.5B | 2122 | 1255 | 286 | 174 | 77 | 283 | 365 |
+| Qwen2.5-1.5B | 4214 | 3406 | 345 | 243 | 88 | 150 | 425 |
+| Llama-3.2-1B | 3041 | 2548 | 206 | 107 | 42 | 144 | 245 |
+
+Engine INT8 (same captures; Nsight inflates Triton kernels, F13 pitfalls): period
+1431 / 3470 / 2602 us, 125 / 145 / 85 kernels, gaps 44 / 36 / 15 us, GPU idle 3 us;
+norm, RoPE and KV write are inside the GEMVs and there is no activation quantization.
+
+So the engine's lead is structural: (1) no host round trip per token (llama.cpp copies
+~600 KB of logits and samples on the CPU: 144-283 us of idle GPU per token), (2) the
+small per-layer kernels fused into the GEMVs (206-345 us), (3) fewer launch gaps. Its
+matvec kernels are not the problem, so a faster Q8_0 kernel would not be the useful
+upstream contribution.
+
+Baseline fairness: llama-bench decodes without sampling. Real generation with
+`llama-completion` (greedy, 1500 tokens) runs 440-482 tok/s vs llama-bench 507 (tg1500)
+and 555-559 (tg128) on the same 0.5B Q8_0 GGUF; llama.cpp's backend sampling
+(`--backend-sampling`, experimental since late 2025) made no difference here
+(`results/llama_generation_sampling.json`). Comparisons against llama-bench are
+therefore llama.cpp's best case.
+
+Llama-3.2-1B (third model, second family; `--model Llama-3.2-1B-Instruct`: no QKV
+bias, Llama 3 RoPE scaling, GQA 32/8, head_dim 64). FP16 decode matches transformers up
+to token 25, where the reference's top-2 logits differ by 0.0156 (one FP16 step at
+that magnitude; median gap 1.61). `compare_quant.ps1 -Rounds 3`, tok/s
+(`results/compare_quant_llama-3.2-1b.json`), perplexity (`results/perplexity_llama-3.2-1b.json`,
+`results/llama_perplexity_llama-3.2-1b.json`; `bench/perplexity.py` now puts BOS at each
+chunk start like llama-perplexity when the tokenizer adds one):
+
+| Runtime | Weights | Round 1 | Round 2 | Round 3 | Roofline | PPL |
+|---|---|---|---|---|---|---|
+| llama.cpp | F16 | 197.4 | 169.4 | 174.1 | 227 | 14.1717 |
+| llama.cpp | Q8_0 | 328.5 | 335.1 | 339.0 | ~425 | 14.1768 |
+| llama.cpp | Q4_K_M | 472.8 | 455.7 | 480.5 | ~696 | 14.6737 |
+| engine | FP16 | 200.5 | 204.7 | 210.9 | 228 | 14.1617 |
+| **engine** | **INT8 g128** | **404.5** | **398.8** | **386.4** | 448 | 14.1866 |
+
+Engine FP16 1.02-1.21x llama.cpp F16, INT8 1.14-1.23x Q8_0 (86-90% of roofline vs
+llama.cpp Q8_0's 77-80%). The lead is smaller than on Qwen: llama.cpp runs this model
+as one graph per token with fewer kernels (245), and its matvecs are efficient at
+hidden size 2048. Here INT8 g128 costs more perplexity than Q8_0 (+0.025 vs +0.005 over
+each one's FP16): group 128 is coarser than Q8_0's 32. Open item: in the GEMV sweep the
+fused-RoPE QKV problem in FP16 times at a flat ~45.5 us for every config (277 GB/s, vs
+24.3 us without RoPE; INT8 with RoPE 15.1 us; `results/tune_gemv_llama-3.2-1b.json`).
+A flat time across configs points at the sweep's setup rather than the kernel, and the
+FP16 engine runs at 88-92% of roofline, which leaves no room for a 340 us/token loss;
+not yet explained.
+
+## F27. Up to 8-16 tokens cost the same weight read as one: the headroom for multi-token decoding
+
+`bench/multi_token_cost.py`: every weight matrix of the model (real shapes, all layers +
+LM head, random FP16 values) multiplied by k activation rows with cuBLAS inside one CUDA
+graph, after a 1.5 s warm-up; time per step relative to k = 1
+(`results/multi_token_cost.json`, `results/multi_token_cost_qwen2.5-1.5b.json`):
+
+| k tokens | 1 | 2 | 4 | 8 | 12 | 16 | 24 | 32 | 64 |
+|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-0.5B (988 MB) | 1.00 | 1.02 | 1.02 | 1.04 | 1.18 | 1.18 | 1.29 | 1.21 | 1.41 |
+| Qwen2.5-1.5B (3087 MB) | 1.00 | 1.06 | 0.99 | 1.00 | 1.01 | 1.02 | 1.09 | 1.23 | 1.16 |
+
+At batch 1 the GPU can check 8 (0.5B) to 16 (1.5B) candidate tokens for the price of
+one: a step stays bound by streaming the weights. Any scheme that proposes tokens which
+are often right (speculative decoding with a draft model, n-gram lookup, Jacobi /
+lookahead decoding) can convert this into tokens per second; the open question is
+where the proposals come from and what they cost. cuBLAS reaches 446-481 GB/s here, so
+the absolute times are above the engine's; the ratios are the result.
+
+## F28. Speculative decoding: Qwen2.5-0.5B predicts Qwen2.5-1.5B well, but llama.cpp's speculative mode is slower here; the engine's costs leave a ~1.45x estimate
+
+**Acceptance, offline** (`bench/spec_sim.py`, 8 chat prompts: explanation, advice, code
+writing, code fixing, summary, rewrite, arithmetic, list; target Qwen2.5-1.5B INT8
+greedy, up to 256 tokens each; `results/spec_sim_qwen2.5-1.5b.json`). Greedy speculative
+decoding returns exactly the target's greedy text, so the simulation replays that text:
+each step accepts the longest correct prefix of k proposed tokens plus the target's own
+next token. Tokens per target pass, all prompts:
+
+| Proposer | k = 2 | k = 4 | k = 6 | k = 8 |
+|---|---|---|---|---|
+| n-gram lookup in prompt + output (no model) | 1.31 | 1.38 | 1.40 | 1.41 |
+| Qwen2.5-0.5B INT8 draft | 2.58 | 3.81 | 4.68 | 5.15 |
+| n-gram if a >= 2-token match, else draft | 2.46 | 3.50 | 4.24 | 4.81 |
+
+The 0.5B model agrees with the 1.5B on most tokens (k = 4: 2.8 of 4 drafts accepted).
+n-gram lookup only pays on copy-heavy tasks (rewrite 4.1, summary 3.0 tokens per step
+at k = 4; open chat 1.1).
+
+**llama.cpp's speculative mode** (`bench/llama_spec.py`: llama-server, Q8_0 target and
+draft, flash attention, greedy, one fresh server per prompt; `results/llama_spec_qwen2.5-1.5b.json`):
+
+| llama.cpp b13554 | tok/s, all prompts |
+|---|---|
+| no speculation | 201.9 |
+| draft 0.5B, `--spec-draft-n-max 4` | 139.2 |
+| draft 0.5B, `--spec-draft-n-max 8` | 113.1 |
+| `--spec-type ngram-simple` | 208.4 (rewrite prompt 354) |
+
+With a draft model llama.cpp is 31-44% *slower* on this GPU: 56% of its drafts are
+accepted (1096 of 1968 at n-max 4), each draft token costs ~40% of a target token, and
+its multi-token verify is not free. Two outputs differ slightly from the non-speculative
+run (231 and 128 tokens instead of 256 and 143).
+
+**Estimate for the engine** (`results/spec_estimate_qwen2.5-1.5b.json`): target pass
+3.21 ms (311.7 tok/s INT8), verify of k + 1 <= 9 tokens at 1.05x one token (F27 measured
+~1.00x with cuBLAS), draft step 1.27 ms (788 tok/s): draft k = 4 gives ~451 tok/s, 1.45x
+the engine and ~2.2x llama.cpp without speculation. The estimate holds only if a k-token
+INT8 kernel keeps the GEMV's bandwidth and the whole loop (draft, verify, accept) stays on
+the GPU without a host round trip per step, which is what this engine already does for one
+token. Not built yet.
+
+**Measurement trap:** one long-lived llama-server process fell from ~215 to ~120 tok/s
+after a few requests, mid-generation, while a 40 s engine run on the same GPU held a steady
+rate (power-capped at ~287 W, no thermal slowdown). Each prompt now gets a fresh server.
+
+## F29. On-GPU speculative decoding: 1.29x the engine's own decode (up to 1.55x), ~2x llama.cpp on the same prompts
+
+`engine/speculative.py`, `bench/spec_decode.py`; target Qwen2.5-1.5B INT8, draft
+Qwen2.5-0.5B INT8, the 8 prompts of F28, 256 tokens each, decode only (prefill
+excluded for every method), 1.5 s warm-up per method and prompt
+(`results/spec_decode_qwen2.5-1.5b.json`).
+
+What was built:
+
+- `mm_int8`: INT8 group-128 weights x up to 16 activation rows on tensor cores (tl.dot;
+  weights dequantized in registers), optional split-K and a residual-add epilogue.
+  `bench/tune_mm_int8.py` sweeps its launch configs per shape (`engine/mm_int8_configs.json`):
+  520-546 GB/s on the large matrices, 166-309 GB/s on the small ones
+  (`results/tune_mm_int8*.json`).
+- `forward_multi`: a T-token forward over the KV cache with `mm_int8`, a split-KV
+  attention kernel for T query positions (each row masked to its own position), one
+  kernel for bias + RoPE + KV write from the pair-ordered QKV rows, one for SiLU x up.
+  Cost relative to the 1-token decode graph: 1.5B 3.9 / 4.0 / 4.3 ms for T = 2 / 5 / 9
+  vs 3.2 ms; 0.5B 1.7 / 1.8 / 1.9 ms vs 1.2 ms. (First version, with PyTorch ops and
+  fp32 attention over the whole cache: 4.6-5.4 ms for the 1.5B.)
+- `SpecDecoder`: one CUDA graph per round. The draft runs a 2-token pass over the last
+  two committed tokens (this also covers the KV entry of a fully accepted round's last
+  draft), then k - 1 single steps; the target verifies [last token, k drafts] in one
+  pass; the matching prefix and the target's next token are committed on the GPU. The
+  host reads the position every 8 rounds.
+
+| Prompt | Plain engine | Speculative, k = 4 | Speedup | Tokens per round |
+|---|---|---|---|---|
+| chat_explain | 311.8 | 340.2 | 1.09x | 3.19 |
+| chat_advice | 310.8 | 360.2 | 1.16x | 3.39 |
+| code_write | 310.6 | 481.4 | 1.55x | 4.55 |
+| code_fix | 309.5 | 414.8 | 1.34x | 3.93 |
+| summarize | 308.1 | 392.7 | 1.27x | 3.75 |
+| rewrite | 308.2 | 461.0 | 1.50x | 4.42 |
+| math | 309.3 | 462.5 | 1.50x | 4.42 |
+| list | 309.4 | 342.6 | 1.11x | 3.25 |
+| **all (time-weighted)** | **309.7** | **400.0** | **1.29x** | |
+
+k = 3: 390.8, k = 5: 379.7, k = 6: 379.9 tok/s overall. Output: identical to the plain
+engine except where the target's top-2 logits differ by <= 0.078 (3 prompts, the same
+positions for every k): the k-token and 1-token kernels round differently, which flips
+near-ties (same rule as F10). On the same prompts llama-server measured 201.9 tok/s
+without speculation and 113-139 with this draft model (F28); its numbers are the server's
+own decode timings, ours are timed around the decode, so the ~2x is indicative.
+
+Remaining round cost, k = 4: draft 2-token pass 1.7 ms + 3 draft steps 3.6 ms + verify
+4.0 ms = 9.3 ms for 3.2-4.5 tokens. The draft is now the largest share.
+
+Bugs found on the way, both silent: Qwen2's QK biases overflowed fp16 attention scores
+(NaN logits, every draft "accepted"); a split-K choice that cut the 0.5B's 38 scale
+groups unevenly read past them (wrong KV, low acceptance). `tests/test_speculative.py`
+covers both kernels, the multi-token forward and the loop's output.

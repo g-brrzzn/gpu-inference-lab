@@ -1,0 +1,120 @@
+{
+  "achievable_gbps": 562.5,
+  "shapes": {
+    "qkv 1152x896 (+norm)": {
+      "MB": 2.06,
+      "triton_us": 5.3,
+      "triton_gbps": 390,
+      "cublas_us": 6.14,
+      "cublas_gbps": 336,
+      "triton_config": {
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "int8_MB": 1.05,
+      "int8_us": 3.88,
+      "int8_gbps": 270,
+      "int8_speedup_vs_triton_fp16": 1.36,
+      "int8_config": {
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      }
+    },
+    "o_proj 896x896": {
+      "MB": 1.61,
+      "triton_us": 4.3,
+      "triton_gbps": 373,
+      "cublas_us": 5.42,
+      "cublas_gbps": 296,
+      "triton_config": {
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "int8_MB": 0.82,
+      "int8_us": 3.17,
+      "int8_gbps": 257,
+      "int8_speedup_vs_triton_fp16": 1.36,
+      "int8_config": {
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      }
+    },
+    "gate_up 2x4864x896 (+norm, glu)": {
+      "MB": 17.43,
+      "triton_us": 32.72,
+      "triton_gbps": 533,
+      "cublas_us": 34.3,
+      "cublas_gbps": 508,
+      "triton_config": {
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "int8_MB": 8.85,
+      "int8_us": 17.97,
+      "int8_gbps": 493,
+      "int8_speedup_vs_triton_fp16": 1.82,
+      "int8_config": {
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      }
+    },
+    "down 896x4864": {
+      "MB": 8.72,
+      "triton_us": 16.91,
+      "triton_gbps": 515,
+      "cublas_us": 18.89,
+      "cublas_gbps": 461,
+      "triton_config": {
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "int8_MB": 4.43,
+      "int8_us": 9.98,
+      "int8_gbps": 443,
+      "int8_speedup_vs_triton_fp16": 1.69,
+      "int8_config": {
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      }
+    },
+    "lm_head 151936x896 (+norm)": {
+      "MB": 272.27,
+      "triton_us": 476.32,
+      "triton_gbps": 572,
+      "cublas_us": 478.21,
+      "cublas_gbps": 569,
+      "triton_config": {
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "int8_MB": 138.26,
+      "int8_us": 244.94,
+      "int8_gbps": 564,
+      "int8_speedup_vs_triton_fp16": 1.94,
+      "int8_config": {
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      }
+    }
+  }
+}

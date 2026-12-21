@@ -1,0 +1,25 @@
+{
+  "model": "Llama-3.2-1B-Instruct",
+  "dataset": "wikitext-2-raw-v1 test",
+  "ctx": 512,
+  "chunks": 40,
+  "bos_per_chunk": true,
+  "configs": {
+    "triton_fp16": {
+      "backend": "triton",
+      "weights": "fp16",
+      "ppl": 14.1617,
+      "ppl_pm": 0.3981,
+      "scored_tokens": 10200,
+      "seconds": 101.0
+    },
+    "triton_int8_g128": {
+      "backend": "triton",
+      "weights": "int8",
+      "ppl": 14.1866,
+      "ppl_pm": 0.3989,
+      "scored_tokens": 10200,
+      "seconds": 56.5
+    }
+  }
+}

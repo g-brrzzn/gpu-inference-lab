@@ -1,0 +1,82 @@
+{
+  "Qwen2.5-0.5B-Instruct-exl3-8.0bpw": {
+    "model_dir": "Qwen2.5-0.5B-Instruct-exl3-8.0bpw",
+    "torch": "2.13.0+cu132",
+    "prompt_tokens": 39,
+    "decode_tok_s_median": 413.9,
+    "decode_tok_s_all": [
+      400.1,
+      396.4,
+      415.4,
+      418.6,
+      411.9,
+      413.9,
+      417.6
+    ],
+    "prefill_plus_1_token_s": 0.0034,
+    "tokens_total": 298938,
+    "chunks": 40,
+    "ppl": 13.7852,
+    "ppl_pm": 0.3912
+  },
+  "Qwen2.5-0.5B-Instruct-exl3-4.0bpw": {
+    "model_dir": "Qwen2.5-0.5B-Instruct-exl3-4.0bpw",
+    "torch": "2.13.0+cu132",
+    "prompt_tokens": 39,
+    "decode_tok_s_median": 451.0,
+    "decode_tok_s_all": [
+      453.2,
+      446.9,
+      456.1,
+      446.8,
+      455.3,
+      451.0,
+      448.9
+    ],
+    "prefill_plus_1_token_s": 0.0034,
+    "tokens_total": 298938,
+    "chunks": 40,
+    "ppl": 14.0798,
+    "ppl_pm": 0.3986
+  },
+  "Qwen2.5-1.5B-Instruct-exl3-8.0bpw": {
+    "model_dir": "Qwen2.5-1.5B-Instruct-exl3-8.0bpw",
+    "torch": "2.13.0+cu132",
+    "prompt_tokens": 39,
+    "decode_tok_s_median": 136.7,
+    "decode_tok_s_all": [
+      126.2,
+      128.7,
+      130.2,
+      136.7,
+      195.9,
+      156.7,
+      168.5
+    ],
+    "prefill_plus_1_token_s": 0.009,
+    "tokens_total": 298938,
+    "chunks": 40,
+    "ppl": 9.0169,
+    "ppl_pm": 0.2345
+  },
+  "Qwen2.5-1.5B-Instruct-exl3-4.0bpw": {
+    "model_dir": "Qwen2.5-1.5B-Instruct-exl3-4.0bpw",
+    "torch": "2.13.0+cu132",
+    "prompt_tokens": 39,
+    "decode_tok_s_median": 239.3,
+    "decode_tok_s_all": [
+      268.8,
+      255.3,
+      251.7,
+      239.3,
+      230.0,
+      227.4,
+      224.1
+    ],
+    "prefill_plus_1_token_s": 0.0048,
+    "tokens_total": 298938,
+    "chunks": 40,
+    "ppl": 9.143,
+    "ppl_pm": 0.2387
+  }
+}

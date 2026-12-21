@@ -1,0 +1,14 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "sm_count": 48,
+  "vram_mib": 8191,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "os": "Windows-11-10.0.26300-SP0",
+  "buffer_mib": 1024,
+  "gbps": {
+    "read": 562.5,
+    "copy": 537.0,
+    "write": 539.5
+  }
+}

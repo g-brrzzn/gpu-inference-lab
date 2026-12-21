@@ -1,0 +1,10 @@
+{
+  "what": "Engine decode tok/s (Triton, FP16, Qwen2.5-0.5B) vs DecodeAttention.MAX_SPLITS, one process per run, long_context.engine_one with DecodeAttention.MAX_SPLITS set before the engine is built",
+  "note": "One sweep run per depth; compare within a depth only (F13).",
+  "tok_s": {
+    "2048":  {"8": 470.9, "16": 472.7, "24": 464.0, "32": 464.3, "64": 444.1},
+    "8192":  {"8": 425.4, "16": 439.7, "24": 432.4, "32": 427.4, "64": 402.2, "128": 387.3, "256": 328.1},
+    "32768": {"8": 286.4, "16": 348.8, "24": 343.2, "32": 338.8, "64": 312.0, "128": 271.2, "256": 238.6}
+  },
+  "before_change_one_split_per_64_tokens": {"8192": 318.4, "16384": 225.4, "32768": 127.7, "source": "results/long_context_before_f25.json (different run)"}
+}

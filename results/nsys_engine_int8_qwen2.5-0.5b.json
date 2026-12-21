@@ -1,0 +1,61 @@
+{
+  "capture": "engine_int8_qwen2.5-0.5b.sqlite",
+  "tokens": 60,
+  "graphs_per_token": 1,
+  "kernels_per_token": 125.0,
+  "median_us": {
+    "period": 1430.8,
+    "span": 1426.2,
+    "busy": 1381.5,
+    "gaps": 43.8,
+    "idle": 3.2,
+    "memcpy_in_idle": 0.0
+  },
+  "memcpy_bytes_per_token": 0.0,
+  "tok_s_at_median_period": 698.9,
+  "families": [
+    {
+      "family": "_gemv_kernel",
+      "kernels_per_token": 97.0,
+      "us_per_token": 1359.1,
+      "mean_us": 14.01,
+      "pct_of_busy": 90.6
+    },
+    {
+      "family": "_attn_split_kernel",
+      "kernels_per_token": 24.0,
+      "us_per_token": 123.7,
+      "mean_us": 5.16,
+      "pct_of_busy": 8.3
+    },
+    {
+      "family": "reduce_kernel",
+      "kernels_per_token": 1.0,
+      "us_per_token": 10.3,
+      "mean_us": 10.26,
+      "pct_of_busy": 0.7
+    },
+    {
+      "family": "indexSelectSmallIndex",
+      "kernels_per_token": 1.0,
+      "us_per_token": 2.4,
+      "mean_us": 2.43,
+      "pct_of_busy": 0.2
+    },
+    {
+      "family": "index_elementwise_kernel",
+      "kernels_per_token": 1.0,
+      "us_per_token": 2.1,
+      "mean_us": 2.11,
+      "pct_of_busy": 0.1
+    },
+    {
+      "family": "vectorized_elementwise_kernel",
+      "kernels_per_token": 1.0,
+      "us_per_token": 1.8,
+      "mean_us": 1.81,
+      "pct_of_busy": 0.1
+    }
+  ],
+  "matvec_by_grid": []
+}

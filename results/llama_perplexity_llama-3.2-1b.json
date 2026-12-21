@@ -1,0 +1,10 @@
+{
+  "command": "llama-perplexity -m <gguf> -f .cache/data/wiki.test.raw -c 512 --chunks 40 -ngl 99 -fa 1",
+  "llama_cpp": "b13554",
+  "model": "models/Llama-3.2-1B-Instruct-GGUF-local (converted from the same safetensors)",
+  "ppl": {
+    "f16": {"ppl": 14.1717, "pm": 0.39859},
+    "q8_0": {"ppl": 14.1768, "pm": 0.39862},
+    "q4_k_m": {"ppl": 14.6737, "pm": 0.41167}
+  }
+}

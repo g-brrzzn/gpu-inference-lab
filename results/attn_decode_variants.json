@@ -1,0 +1,38 @@
+{
+  "512": {
+    "sdpa_mem_efficient": {
+      "us": 43.09,
+      "max_abs_diff_vs_manual": 0.00024
+    },
+    "sdpa_math": {
+      "us": 59.92,
+      "max_abs_diff_vs_manual": 0.00024
+    },
+    "sdpa_cudnn": {
+      "us": 16.39,
+      "max_abs_diff_vs_manual": 0.00024
+    },
+    "manual_bmm": {
+      "us": 17.22,
+      "max_abs_diff_vs_manual": 0.0
+    }
+  },
+  "2048": {
+    "sdpa_mem_efficient": {
+      "us": 144.39,
+      "max_abs_diff_vs_manual": 0.00024
+    },
+    "sdpa_math": {
+      "us": 146.64,
+      "max_abs_diff_vs_manual": 0.00024
+    },
+    "sdpa_cudnn": {
+      "us": 12.6,
+      "max_abs_diff_vs_manual": 0.00024
+    },
+    "manual_bmm": {
+      "us": 34.2,
+      "max_abs_diff_vs_manual": 0.0
+    }
+  }
+}

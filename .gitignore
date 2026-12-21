@@ -1,0 +1,16 @@
+# Large or machine-local artifacts: recreated by scripts/setup.ps1
+.venv/
+.venv-exl3/
+.cache/
+third_party/
+models/
+
+# Profiler captures (can be hundreds of MB)
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/

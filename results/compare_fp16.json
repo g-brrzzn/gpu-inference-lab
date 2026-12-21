@@ -1,0 +1,50 @@
+﻿[
+    {
+        "round":  1,
+        "runtime":  "llama.cpp fp16 fa",
+        "tok_s":  298.1,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "engine torch (graph)",
+        "tok_s":  291.7,
+        "match":  "54/128"
+    },
+    {
+        "round":  1,
+        "runtime":  "engine compile (graph)",
+        "tok_s":  323.7,
+        "match":  "54/128"
+    },
+    {
+        "round":  1,
+        "runtime":  "engine triton (graph)",
+        "tok_s":  424.2,
+        "match":  "54/128"
+    },
+    {
+        "round":  2,
+        "runtime":  "llama.cpp fp16 fa",
+        "tok_s":  301.3,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "engine torch (graph)",
+        "tok_s":  291.2,
+        "match":  "54/128"
+    },
+    {
+        "round":  2,
+        "runtime":  "engine compile (graph)",
+        "tok_s":  321.4,
+        "match":  "54/128"
+    },
+    {
+        "round":  2,
+        "runtime":  "engine triton (graph)",
+        "tok_s":  406.7,
+        "match":  "54/128"
+    }
+]

@@ -1,0 +1,106 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct",
+  "n_gen": 128,
+  "rows": [
+    {
+      "depth": 512,
+      "engine_weights": "fp16",
+      "engine_tok_s": 472.8,
+      "llama_cpp": "f16",
+      "llama_tok_s": 320.3,
+      "ratio": 1.476,
+      "engine_peak_alloc_gb": 1.86,
+      "engine_spilled": false
+    },
+    {
+      "depth": 512,
+      "engine_weights": "int8",
+      "engine_tok_s": 805.8,
+      "llama_cpp": "q8_0",
+      "llama_tok_s": 546.9,
+      "ratio": 1.474,
+      "engine_peak_alloc_gb": 2.84,
+      "engine_spilled": false
+    },
+    {
+      "depth": 2048,
+      "engine_weights": "fp16",
+      "engine_tok_s": 470.3,
+      "llama_cpp": "f16",
+      "llama_tok_s": 324.9,
+      "ratio": 1.448,
+      "engine_peak_alloc_gb": 1.86,
+      "engine_spilled": false
+    },
+    {
+      "depth": 2048,
+      "engine_weights": "int8",
+      "engine_tok_s": 766.6,
+      "llama_cpp": "q8_0",
+      "llama_tok_s": 533.7,
+      "ratio": 1.436,
+      "engine_peak_alloc_gb": 2.86,
+      "engine_spilled": false
+    },
+    {
+      "depth": 8192,
+      "engine_weights": "fp16",
+      "engine_tok_s": 439.8,
+      "llama_cpp": "f16",
+      "llama_tok_s": 303.7,
+      "ratio": 1.448,
+      "engine_peak_alloc_gb": 1.86,
+      "engine_spilled": false
+    },
+    {
+      "depth": 8192,
+      "engine_weights": "int8",
+      "engine_tok_s": 687.3,
+      "llama_cpp": "q8_0",
+      "llama_tok_s": 480.9,
+      "ratio": 1.429,
+      "engine_peak_alloc_gb": 2.94,
+      "engine_spilled": false
+    },
+    {
+      "depth": 16384,
+      "engine_weights": "fp16",
+      "engine_tok_s": 406.5,
+      "llama_cpp": "f16",
+      "llama_tok_s": 282.3,
+      "ratio": 1.44,
+      "engine_peak_alloc_gb": 1.86,
+      "engine_spilled": false
+    },
+    {
+      "depth": 16384,
+      "engine_weights": "int8",
+      "engine_tok_s": 609.2,
+      "llama_cpp": "q8_0",
+      "llama_tok_s": 437.6,
+      "ratio": 1.392,
+      "engine_peak_alloc_gb": 3.03,
+      "engine_spilled": false
+    },
+    {
+      "depth": 32768,
+      "engine_weights": "fp16",
+      "engine_tok_s": 348.1,
+      "llama_cpp": "f16",
+      "llama_tok_s": 254.9,
+      "ratio": 1.366,
+      "engine_peak_alloc_gb": 1.86,
+      "engine_spilled": false
+    },
+    {
+      "depth": 32768,
+      "engine_weights": "int8",
+      "engine_tok_s": 468.3,
+      "llama_cpp": "q8_0",
+      "llama_tok_s": 373.0,
+      "ratio": 1.256,
+      "engine_peak_alloc_gb": 3.24,
+      "engine_spilled": false
+    }
+  ]
+}

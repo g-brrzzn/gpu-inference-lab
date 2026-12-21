@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch-1 LLM decode on Ampere</title>
+<meta name="claude:search" content="A measured study of single-stream LLM token generation on an RTX 3070 Ti: a small PyTorch and Triton engine against llama.cpp and ExLlamaV3 on three small models. Charts of speed, bandwidth use, per-token time breakdown, long context and a megakernel test, set as a one-column journal article with figures. Also: GPU inference benchmark, LLM decode performance report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--soft:light-dark(#5b5a63,#a9a8b6);--acc:light-dark(#1d2bd8,#8f99ff);--line:light-dark(#e3e3ea,#262838);--band:light-dark(#1d2bd8,#151a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin:56px 0 14px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--acc)}
+.top{background:var(--band);color:#fff;padding:56px 16px 48px}
+.top .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.top p{color:#dfe2ff;font-size:17px}
+.top figure{margin:0;background:#fff;border-radius:6px;padding:10px}
+.w{max-width:1160px;margin:0 auto}
+main{padding:8px 16px 72px}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+.nav a{color:var(--soft);text-decoration:none}.nav a:hover{color:var(--acc)}
+.figs{display:grid;gap:12px}
+figure{margin:20px 0}
+figure img{width:100%;height:auto;display:block;background:#fff;border-radius:6px;padding:8px}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px;max-width:70ch}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:36px 0 8px}
+.keys b{display:block;font-family:Spectral,serif;font-size:40px;line-height:1;color:var(--acc)}
+.keys span{font-size:14px;color:var(--soft)}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:20px 0;max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 20px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13.5px}
+.scroll{overflow-x:auto}
+code{font-size:14px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:light-dark(#f3f3f7,#171a2a);padding:14px;border-radius:6px;font-size:13.5px}
+@media(max-width:820px){.top .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="w">
+  <div>
+   <h1>On a consumer Ampere GPU, single-stream LLM decode is won around the matrix kernels, not inside them</h1>
+   <p style="margin-top:20px">A small PyTorch + Triton engine decodes 1.14–1.50× faster than llama.cpp on three small models (RTX 3070 Ti, Windows), at the same quality. llama.cpp's quantized kernels are as fast as the engine's on large matrices; the gap is the work around them.</p>
+   <p>No technique here is new. This is a measurement of which known ideas matter at batch 1 on this hardware, and which traps distort such measurements.</p>
+  </div>
+  <figure><img src="figures/speedup.svg" alt="Bar chart: engine speed relative to llama.cpp. Qwen2.5-0.5B FP16 1.49-1.50x, INT8 1.41-1.42x; Qwen2.5-1.5B FP16 1.24-1.25x, INT8 1.25-1.45x; Llama-3.2-1B FP16 1.02-1.21x, INT8 1.14-1.23x."></figure>
+ </div>
+</header>
+<nav class="nav"><a href="#results">Results</a><a href="#engine">What the engine does</a><a href="#breakdown">Where time goes</a><a href="#context">Long context</a><a href="#megakernel">Megakernel</a><a href="#speculative">Speculative</a><a href="#traps">Traps</a><a href="#limits">Limitations</a></nav>
+<main><div class="w">
+
+<div class="keys">
+ <div><b>87–95%</b><span>of the memory-bandwidth roofline in FP16 (llama.cpp: 59–77%)</span></div>
+ <div><b>to 32k</b><span>tokens of context, lead holds after an attention fix</span></div>
+ <div><b>0.57 µs</b><span>grid barrier vs 0.68 µs kernel boundary: a megakernel saves ~1% here</span></div>
+ <div><b>144–283 µs</b><span>per token llama.cpp's GPU sits idle while the CPU samples</span></div>
+</div>
+
+<h2 id="results">Results</h2>
+<p>RTX 3070 Ti 8 GB (48 SMs, 562 GB/s measured), Windows 11, PyTorch 2.14, triton-windows 3.8; llama.cpp b13554 with flash attention (<code>llama-bench</code>), ExLlamaV3 1.7.5. Baselines are converted from the same safetensors the engine loads. Batch 1, 128 tokens, all runtimes back to back in one script, three rounds.</p>
+<figure><img src="figures/roofline.svg" alt="Bar chart of percent of roofline. Qwen2.5-0.5B: llama.cpp F16 59, engine FP16 88, llama.cpp Q8_0 53, engine INT8 70. Qwen2.5-1.5B: 76, 95, 63, 87. Llama-3.2-1B: 77, 90, 79, 89."><figcaption>Roofline = weight bytes per token ÷ 562 GB/s. At batch 1 every weight is read once per token; arithmetic is negligible.</figcaption></figure>
+<div class="scroll"><table>
+<thead><tr><th>Model</th><th>Engine FP16 / llama.cpp F16</th><th>Engine INT8 / llama.cpp Q8_0</th><th>Engine INT8 / ExLlamaV3 8 bpw</th></tr></thead>
+<tbody>
+<tr><td>Qwen2.5-0.5B</td><td>1.49–1.50×</td><td>1.41–1.42×</td><td>~1.9×</td></tr>
+<tr><td>Qwen2.5-1.5B</td><td>1.24–1.25×</td><td>1.25–1.45×</td><td>1.8–2.3×</td></tr>
+<tr><td>Llama-3.2-1B</td><td>1.02–1.21×</td><td>1.14–1.23×</td><td>not measured</td></tr>
+</tbody></table></div>
+<p>WikiText-2 perplexity: engine INT8 (group 128) is within 0.006 of FP16 on both Qwen models; on Llama-3.2-1B it costs +0.025, more than Q8_0's +0.005 (group 32). llama.cpp's Q4_K_M is 10–20% faster than the engine's INT8 on the two larger models, at clearly worse perplexity.</p>
+
+<h2 id="engine">What the engine does</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Idea</th><th>What it removes</th></tr></thead>
+<tbody>
+<tr><td>Whole decode step in one CUDA graph; position, token and greedy argmax stay on the GPU</td><td>The per-token logits copy and host sampling</td></tr>
+<tr><td>RMSNorm as the GEMV prologue; bias, residual, SiLU×up, RoPE and KV write as its epilogue; fused QKV and gate/up</td><td>Small kernels: 85–145 per token vs llama.cpp's 245–425</td></tr>
+<tr><td>INT8 rows contiguous, fp16 scale per 128 weights in its own array, scaled once per group</td><td>Per-element dequantization work</td></tr>
+<tr><td>Launch configurations swept offline per matrix shape, timed in CUDA graphs</td><td>Run-time autotune picks up to 2.2× slower on a desktop GPU</td></tr>
+<tr><td>Flash-decoding attention, at most 16 splits per KV head</td><td>The long-context collapse below</td></tr>
+</tbody></table></div>
+
+<h2 id="breakdown">Where a token's time goes</h2>
+<figure><img src="figures/breakdown.svg" alt="Stacked bars per token for Qwen2.5-0.5B. llama.cpp Q8_0 2067 us: matvec about 1250, small kernels about 290, attention about 175, gaps 77, idle 283. Engine INT8 1428 us: matvec about 1250, attention about 120, gaps 44, idle 3."><figcaption>Nsight Systems, median token. Kernel times scaled to each profile's measured busy time.</figcaption></figure>
+<p>On large matrices llama.cpp's Q8_0 kernels match the engine (LM head ~562 vs 564 GB/s, gate+up 484 vs 493, down 431 vs 443), despite the 34-byte Q8_0 blocks that force 2-byte loads. The difference is around them:</p>
+<div class="scroll"><table>
+<thead><tr><th>Per token, µs</th><th>Qwen2.5-0.5B</th><th>Qwen2.5-1.5B</th><th>Llama-3.2-1B</th></tr></thead>
+<tbody>
+<tr><td>llama.cpp: GPU idle while the host samples</td><td>283</td><td>150</td><td>144</td></tr>
+<tr><td>llama.cpp: norm, activation quant, RoPE, KV write</td><td>286</td><td>345</td><td>206</td></tr>
+<tr><td>llama.cpp: launch gaps</td><td>77</td><td>88</td><td>42</td></tr>
+<tr><td>engine: GPU idle / gaps</td><td>3 / 44</td><td>3 / 36</td><td>3 / 15</td></tr>
+</tbody></table></div>
+<p class="note">The baseline is llama.cpp's best case. <code>llama-bench</code> does no sampling; real greedy generation with <code>llama-completion</code> runs at 440–482 tok/s against 507–559 on the same file, with or without its experimental backend sampling.</p>
+
+<h2 id="context">Long context</h2>
+<figure><img src="figures/long_context.svg" alt="Line chart of engine to llama.cpp ratio against context from 512 to 32k tokens. Before the fix INT8 falls from 1.46 to 0.43. After the fix all four lines stay between 1.19 and 1.81."></figure>
+<p>The first run lost the lead past 8k tokens (0.43× at 32k): attention split the cache into 64-token chunks and one program merged all partial results serially, 512 merges per KV head at 32k. Now at most 16 splits loop over their share with an online softmax, the split length computed from the position at run time so one CUDA graph serves every position. At 32k this is 2.7× faster.</p>
+
+<h2 id="megakernel">What did not pay: a megakernel</h2>
+<figure><img src="figures/persistent.svg" alt="Left: kernel boundary in a CUDA graph 0.68 us, grid barrier 0.57 us. Right: dependent GEMV chain in us per step; n=896: separate 4.87, persistent 4.57, persistent plus prefetch 4.14, tuned GEMV 4.27; n=1536: 10.68, 11.05, 10.27, 9.75."></figure>
+<p>Persistent megakernels report large gains on H100, B200 and RTX 3090. Here, with CUDA graphs and fusion already in place, a grid barrier is barely cheaper than a kernel boundary, and loading the next weights before the barrier gains about what a separately tuned GEMV gains anyway. Upper bound: 4–7% on the 0.5B INT8 engine, less on larger models. Hopper's programmatic dependent launch does not exist on sm_86.</p>
+
+<h2 id="speculative">Using the idle compute: speculative decoding</h2>
+<p>At batch 1, pushing 8–16 tokens through the weights costs about the same as one. A 0.5B model drafts 4 tokens, the 1.5B checks them in one pass, and the whole round (draft, verify, accept) stays in one CUDA graph. llama.cpp's speculative mode with the same pair is 31–44% slower than without it on this GPU.</p>
+<div class="scroll"><table>
+<thead><tr><th>Qwen2.5-1.5B, 8 chat prompts</th><th>tok/s</th></tr></thead>
+<tbody>
+<tr><td>llama.cpp, no speculation</td><td>202</td></tr>
+<tr><td>llama.cpp, same draft model</td><td>113–139</td></tr>
+<tr><td>engine, plain decode</td><td>310</td></tr>
+<tr><td><b>engine, speculative (k = 4)</b></td><td><b>400</b> (code, math, rewrite: 415–481)</td></tr>
+</tbody></table></div>
+<p>Same output as plain decoding, except where the target's top two choices differ by under 0.08 (rounding differences between kernels).</p>
+
+<h2 id="traps">Measurement traps on a consumer GPU</h2>
+<p>Each changed a result in this project by 10% to 10× before it was caught.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Trap</th><th>Effect</th><th>Guard</th></tr></thead>
+<tbody>
+<tr><td>GPU clock ramp-up</td><td>A fast decode ends before clocks rise; ~2× slow, profiles too</td><td>≥ 1.5 s warm-up</td></tr>
+<tr><td>Drift between runs</td><td>10–20%</td><td>Compare within one back-to-back run</td></tr>
+<tr><td>Run-time autotuning</td><td>Configs up to 2.2× slower</td><td>Offline sweep inside CUDA graphs</td></tr>
+<tr><td>Different checkpoints</td><td>Official GGUF was an earlier revision</td><td>Convert baselines from the same safetensors</td></tr>
+<tr><td>Silent spill to system RAM</td><td>Windows driver moves allocations to RAM, no error; up to 10× slow</td><td>One engine per process; peak vs free memory check</td></tr>
+<tr><td>Load-time memory peaks</td><td>Two weight copies on the GPU; −10%</td><td>Convert on CPU, quantize in slices</td></tr>
+<tr><td>Benchmark without sampling</td><td>llama-bench 5–15% above real generation</td><td>Treat it as the baseline's best case</td></tr>
+</tbody></table></div>
+
+<h2 id="limits">Limitations</h2>
+<p>One GPU and one OS (Windows, WDDM); launch costs on Linux differ. Batch 1 and 0.5–1.5B models only: larger models make fixed costs a smaller share and should shrink the lead. The engine covers Qwen2 and Llama architectures, greedy decoding and a static KV cache: a measurement tool, not a general runtime.</p>
+<p style="color:var(--soft);font-size:14px">Every number comes from a script in <code>bench/</code> or <code>scripts/</code> and a file in <code>results/</code> of the gpu-inference-lab repository; findings F1–F26 hold the details.</p>
+</div></main>
+</body>
+</html>

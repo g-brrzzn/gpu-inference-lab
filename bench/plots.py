@@ -1,0 +1,207 @@
+"""Figures for docs/STUDY.md, drawn from the results/*.json files (no numbers typed in).
+
+Writes docs/figures/*.svg. Static images, light surface; categorical slots and text
+inks from the reference palette of the dataviz method (validated adjacent pairs).
+Usage: python bench/plots.py
+"""
+
+from __future__ import annotations
+
+import json
+import statistics as st
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+RES, OUT = ROOT / "results", ROOT / "docs" / "figures"
+ENGINE, LLAMA, THIRD, FOURTH, FIFTH = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
+TEXT, TEXT2, GRID = "#191919", "#666666", "#e5e5e5"
+MODELS = [("", "Qwen2.5-0.5B"), ("_qwen2.5-1.5b", "Qwen2.5-1.5B"), ("_llama-3.2-1b", "Llama-3.2-1B")]
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 10, "text.color": TEXT, "axes.labelcolor": TEXT2,
+    "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.edgecolor": GRID, "axes.spines.top": False,
+    "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
+    "axes.axisbelow": True, "svg.fonttype": "path", "figure.dpi": 100,
+})
+
+
+def load(name):
+    return json.loads((RES / name).read_text(encoding="utf-8-sig"))
+
+
+def save(fig, name):
+    fig.savefig(OUT / name, bbox_inches="tight")
+    plt.close(fig)
+    print("wrote", (OUT / name).relative_to(ROOT))
+
+
+def fig_speedup():
+    """Engine / llama.cpp per model, FP16 vs F16 and INT8 vs Q8_0, back-to-back rounds."""
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    w = 0.36
+    for j, (suffix, _label) in enumerate(MODELS):
+        rows = defaultdict(list)
+        for x in load(f"compare_quant{suffix}.json"):
+            rows[(x["round"], x["runtime"])] = x["tok_s"]
+        rounds = sorted({r for r, _ in rows})
+        for k, (eng, ref, color, name) in enumerate([
+                ("engine triton fp16", "llama.cpp f16", ENGINE, "FP16 vs llama.cpp F16"),
+                ("engine triton int8", "llama.cpp q8_0", LLAMA, "INT8 vs llama.cpp Q8_0")]):
+            ratios = [rows[(r, eng)] / rows[(r, ref)] for r in rounds]
+            x = j + (k - 0.5) * w
+            med = st.median(ratios)
+            ax.bar(x, med - 1, bottom=1, width=w - 0.04, color=color, label=name if j == 0 else None)
+            ax.vlines(x, min(ratios), max(ratios), color=TEXT2, linewidth=1.2)
+            ax.text(x, max(ratios) + 0.02, f"{min(ratios):.2f}-{max(ratios):.2f}x", ha="center", va="bottom",
+                    fontsize=8.5, color=TEXT)
+    ax.axhline(1, color=TEXT2, linewidth=1)
+    ax.set_xticks(range(len(MODELS)), [m for _, m in MODELS])
+    ax.set_ylabel("speed vs llama.cpp (x)")
+    ax.set_ylim(0.9, 1.75)
+    ax.grid(axis="x", visible=False)
+    ax.legend(frameon=False, loc="upper right", fontsize=9)
+    ax.set_title("Decode speed, batch 1, back to back (bar: median round; line: range)", fontsize=10, loc="left")
+    save(fig, "speedup.svg")
+
+
+def fig_long_context():
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    series = [
+        ("long_context_before_f25.json", "int8", "0.5B INT8, before F25 fix", TEXT2, "--"),
+        ("long_context.json", "int8", "0.5B INT8", ENGINE, "-"),
+        ("long_context.json", "fp16", "0.5B FP16", THIRD, "-"),
+        ("long_context_qwen2.5-1.5b.json", "int8", "1.5B INT8", LLAMA, "-"),
+        ("long_context_qwen2.5-1.5b.json", "fp16", "1.5B FP16", FOURTH, "-"),
+    ]
+    for f, w, label, color, ls in series:
+        rows = [r for r in load(f)["rows"] if r["engine_weights"] == w]
+        d = [r["depth"] for r in rows]
+        y = [r["ratio"] for r in rows]
+        ax.plot(d, y, ls, color=color, linewidth=2, marker="o", markersize=5, label=label)
+        dy = {"0.5B FP16": 8, "1.5B INT8": -2, "0.5B INT8": -11}.get(label, 0)  # ends within 0.1x
+        ax.annotate(label, (d[-1], y[-1]), xytext=(6, dy), textcoords="offset points", va="center",
+                    fontsize=8.5, color=TEXT)
+    ax.axhline(1, color=TEXT2, linewidth=1)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([512, 2048, 8192, 16384, 32768], ["512", "2k", "8k", "16k", "32k"])
+    ax.set_xlabel("tokens already in the KV cache")
+    ax.set_ylabel("engine / llama.cpp (x)")
+    ax.set_xlim(400, 90000)
+    ax.set_title("Lead vs context length (F25)", fontsize=10, loc="left")
+    save(fig, "long_context.svg")
+
+
+def fig_breakdown():
+    """Per-token time, 0.5B Q8_0 vs engine INT8, from Nsight captures (scaled to busy)."""
+    groups = {
+        "matvec": ["matvec (weights x activation)", "_gemv_kernel"],
+        "norm, act. quant, RoPE, KV write": ["rms_norm", "quantize activations", "rope", "kv cache write",
+                                              "get_rows", "elementwise (add/mul)", "reduce_kernel",
+                                              "indexSelectSmallIndex", "index_elementwise_kernel",
+                                              "vectorized_elementwise_kernel"],
+        "attention": ["attention (flash)", "_attn_split_kernel"],
+    }
+    colors = [ENGINE, THIRD, FOURTH, FIFTH, TEXT2]
+    runs = [("llama.cpp Q8_0", load("nsys_llama_q8_0_qwen2.5-0.5b.json")),
+            ("engine INT8", load("nsys_engine_int8_qwen2.5-0.5b.json"))]
+    fig, ax = plt.subplots(figsize=(7.2, 2.6))
+    for i, (_name, r) in enumerate(runs):
+        fam = {x["family"]: x["us_per_token"] for x in r["families"]}
+        parts = {g: sum(fam.get(k, 0) for k in ks) for g, ks in groups.items()}
+        scale = r["median_us"]["busy"] / sum(parts.values())
+        parts = {g: v * scale for g, v in parts.items()}
+        parts["launch gaps"] = r["median_us"]["gaps"]
+        parts["GPU idle (host sampling)"] = r["median_us"]["idle"]
+        left = 0
+        for (g, v), c in zip(parts.items(), colors):
+            ax.barh(i, v, left=left, color=c, height=0.55, edgecolor="white", linewidth=2,
+                    label=g if i == 0 else None)
+            left += v
+        ax.text(left + 20, i, f"{left:.0f} us", va="center", fontsize=9, color=TEXT)
+    ax.set_yticks([0, 1], [n for n, _ in runs])
+    ax.invert_yaxis()
+    ax.set_xlabel("us per token (Nsight Systems, median)")
+    ax.grid(axis="y", visible=False)
+    ax.legend(frameon=False, ncol=3, fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.32))
+    ax.set_title("Where a token's time goes, Qwen2.5-0.5B (F26; engine fuses the small kernels)",
+                 fontsize=10, loc="left")
+    save(fig, "breakdown.svg")
+
+
+def fig_persistent():
+    g = load("grid_sync.json")["runs"]
+    b = load("persistent_chain_best.json")["us_per_step"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 2.8), gridspec_kw={"width_ratios": [1, 1.6]})
+    vals = [st.mean(g["graph_G48"]["us_per_step"]), st.mean(g["barrier_G48"]["us_per_step"])]
+    a1.bar([0, 1], vals, color=[LLAMA, ENGINE], width=0.6)
+    for i, v in enumerate(vals):
+        a1.text(i, v + 0.01, f"{v:.2f} us", ha="center", va="bottom", fontsize=9)
+    a1.set_xticks([0, 1], ["kernel boundary\nin CUDA graph", "grid barrier\n(persistent)"])
+    a1.set_ylabel("us per step")
+    a1.set_ylim(0, 0.85)
+    a1.set_title("Barrier vs launch (F22)", fontsize=10, loc="left")
+    a1.grid(axis="x", visible=False)
+    keys = [("graph", "separate\nkernels"), ("persist", "persistent"), ("prefetch", "persistent\n+ prefetch"),
+            ("engine_gemv", "tuned engine\nGEMV")]
+    w = 0.38
+    for j, (n, color) in enumerate([("896", ENGINE), ("1536", LLAMA)]):
+        xs = [i + (j - 0.5) * w for i in range(len(keys))]
+        ys = [b[n][k] for k, _ in keys]
+        a2.bar(xs, ys, width=w - 0.04, color=color, label=f"n={n} ({float(n) ** 2 * 2 / 1e6:.1f} MB/step)")
+        for x, y in zip(xs, ys):
+            a2.text(x, y + 0.15, f"{y:.2f}", ha="center", va="bottom", fontsize=7.5)
+    a2.set_xticks(range(len(keys)), [lab for _, lab in keys], fontsize=8.5)
+    a2.set_ylim(0, 13.5)
+    a2.set_ylabel("us per GEMV step")
+    a2.set_title("Dependent GEMV chain, best tiling each (F24)", fontsize=10, loc="left")
+    a2.legend(frameon=False, fontsize=8.5, loc="upper left", ncol=2)
+    a2.grid(axis="x", visible=False)
+    fig.tight_layout()
+    save(fig, "persistent.svg")
+
+
+def fig_roofline():
+    """Share of the weight-bytes roofline per runtime and model (last back-to-back run)."""
+    fig, ax = plt.subplots(figsize=(7.2, 3.3))
+    entries = [("llama.cpp f16", "f16", "llama.cpp F16", LLAMA), ("engine triton fp16", None, "engine FP16", ENGINE),
+               ("llama.cpp q8_0", "q8_0", "llama.cpp Q8_0", FOURTH), ("engine triton int8", None, "engine INT8", THIRD)]
+    w = 0.2
+    for j, (suffix, _label) in enumerate(MODELS):
+        rows = defaultdict(list)
+        for x in load(f"compare_quant{suffix}.json"):
+            rows[x["runtime"]].append(x["tok_s"])
+        for k, (rt, q, name, color) in enumerate(entries):
+            if q is None:
+                wf = "_triton" + ("_int8" if "int8" in rt else "")
+                roof = load(f"engine_decode{wf}{suffix}.json")["roofline_tok_s"]
+            else:
+                gdir = {"": "Qwen2.5-0.5B-Instruct", "_qwen2.5-1.5b": "Qwen2.5-1.5B-Instruct",
+                        "_llama-3.2-1b": "Llama-3.2-1B-Instruct"}[suffix]
+                size = (ROOT / "models" / f"{gdir}-GGUF-local" / f"{gdir.lower()}-{q}.gguf").stat().st_size
+                roof = 562e9 / size
+            pct = 100 * st.median(rows[rt]) / roof
+            x = j + (k - 1.5) * w
+            ax.bar(x, pct, width=w - 0.03, color=color, label=name if j == 0 else None)
+            ax.text(x, pct + 1, f"{pct:.0f}", ha="center", va="bottom", fontsize=8)
+    ax.set_xticks(range(len(MODELS)), [m for _, m in MODELS])
+    ax.set_ylabel("% of roofline (562 GB/s)")
+    ax.set_ylim(0, 110)
+    ax.grid(axis="x", visible=False)
+    ax.legend(frameon=False, ncol=4, fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.1))
+    ax.set_title("How close each runtime gets to the memory-bandwidth limit", fontsize=10, loc="left")
+    save(fig, "roofline.svg")
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig_speedup()
+    fig_long_context()
+    fig_breakdown()
+    fig_persistent()
+    fig_roofline()

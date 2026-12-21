@@ -1,0 +1,37 @@
+{
+  "model": "Llama-3.2-1B-Instruct",
+  "dtype": "float16",
+  "torch": "2.14.1+cu130",
+  "backend": "triton",
+  "weights": "fp16",
+  "max_ctx": 512,
+  "n_gen": 128,
+  "prompt_tokens": 14,
+  "prefill_logits_max_abs_diff": 0.0176,
+  "prefill_argmax_agrees": true,
+  "modes": {
+    "eager": {
+      "tokens_matching_reference": 25,
+      "tok_s": 201.7,
+      "pct_of_roofline": 88.6
+    },
+    "graph": {
+      "tokens_matching_reference": 25,
+      "tok_s": 210.9,
+      "pct_of_roofline": 92.7
+    },
+    "graph_sync": {
+      "tokens_matching_reference": 25,
+      "tok_s": 202.2,
+      "pct_of_roofline": 88.8
+    }
+  },
+  "divergence": {
+    "at_token": 25,
+    "reference_top2_logit_gap": 0.0156,
+    "median_top2_gap": 1.6094
+  },
+  "sample_output": " GPUs are fast at matrix multiplication because they are designed to perform matrix operations in parallel, which allows them to take advantage of the many cores on the GPU. Each core can perform a different part of the matrix multiplication, and the results are combined to produce the final product. This parallel processing allows GPUs to perform matrix multiplication much faster than CPUs, which are typically used for general-purpose computing and are not designed to handle matrix operations. Additionally, GPUs have a large number of registers, which can be used to store and manipulate the matrix elements, allowing for even faster processing.<|eot_id|><|start_header_id|>assistant |\n\nHere's a one-paragraph explanation of why GPUs are",
+  "weight_bytes_per_token": 2471628800,
+  "roofline_tok_s": 228
+}

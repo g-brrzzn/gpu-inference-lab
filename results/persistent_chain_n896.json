@@ -1,0 +1,19 @@
+{
+  "n": 896,
+  "steps": 96,
+  "block_n": 32,
+  "blocks": 28,
+  "sms": 48,
+  "MB_per_step": 1.606,
+  "max_rel_error": {
+    "graph": 0.00172,
+    "persist": 0.00172,
+    "prefetch": 0.00172
+  },
+  "us_per_step": {
+    "graph": 7.127,
+    "persist": 6.055,
+    "prefetch": 5.203,
+    "engine_gemv": 4.271
+  }
+}

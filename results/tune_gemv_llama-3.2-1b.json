@@ -1,0 +1,578 @@
+{
+  "qkv_fp16": {
+    "key": "N3072_K2048_norm1_glu0_fp16",
+    "MB": 12.58,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 24.3,
+        "gbps": 518,
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 24.42,
+        "gbps": 515,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 24.43,
+        "gbps": 515,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 24.44,
+        "gbps": 515,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "us": 24.46,
+        "gbps": 515,
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    ],
+    "worst_us": 130.63
+  },
+  "qkv_int8": {
+    "key": "N3072_K2048_norm1_glu0_int8",
+    "MB": 6.39,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 13.72,
+        "gbps": 466,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 13.74,
+        "gbps": 465,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 13.83,
+        "gbps": 462,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 13.85,
+        "gbps": 461,
+        "BLOCK_N": 16,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 13.87,
+        "gbps": 461,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      }
+    ],
+    "worst_us": 145.85
+  },
+  "qkv_rope_fp16": {
+    "key": "N3072_K2048_norm1_glu0_fp16_rope",
+    "MB": 12.58,
+    "configs_tried": 76,
+    "top5": [
+      {
+        "us": 45.5,
+        "gbps": 277,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "us": 45.55,
+        "gbps": 276,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 45.69,
+        "gbps": 275,
+        "BLOCK_N": 8,
+        "BLOCK_K": 256,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 45.84,
+        "gbps": 274,
+        "BLOCK_N": 16,
+        "BLOCK_K": 512,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 45.89,
+        "gbps": 274,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    ],
+    "worst_us": 130.01
+  },
+  "qkv_rope_int8": {
+    "key": "N3072_K2048_norm1_glu0_int8_rope",
+    "MB": 6.39,
+    "configs_tried": 76,
+    "top5": [
+      {
+        "us": 15.06,
+        "gbps": 424,
+        "BLOCK_N": 16,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 15.18,
+        "gbps": 421,
+        "BLOCK_N": 16,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 15.43,
+        "gbps": 414,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 15.71,
+        "gbps": 407,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 15.72,
+        "gbps": 406,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      }
+    ],
+    "worst_us": 122.99
+  },
+  "o_proj_fp16": {
+    "key": "N2048_K2048_norm0_glu0_fp16",
+    "MB": 8.39,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 16.94,
+        "gbps": 495,
+        "BLOCK_N": 4,
+        "BLOCK_K": 256,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 17.04,
+        "gbps": 492,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 17.08,
+        "gbps": 491,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 17.12,
+        "gbps": 490,
+        "BLOCK_N": 16,
+        "BLOCK_K": 128,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 17.12,
+        "gbps": 490,
+        "BLOCK_N": 16,
+        "BLOCK_K": 256,
+        "num_warps": 8,
+        "num_stages": 3
+      }
+    ],
+    "worst_us": 122.04
+  },
+  "o_proj_int8": {
+    "key": "N2048_K2048_norm0_glu0_int8",
+    "MB": 4.26,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 9.3,
+        "gbps": 458,
+        "BLOCK_N": 4,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 9.31,
+        "gbps": 458,
+        "BLOCK_N": 4,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 9.69,
+        "gbps": 439,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 9.71,
+        "gbps": 439,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "us": 9.77,
+        "gbps": 436,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      }
+    ],
+    "worst_us": 114.19
+  },
+  "gate_up_fp16": {
+    "key": "N8192_K2048_norm1_glu1_fp16",
+    "MB": 67.11,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 120.01,
+        "gbps": 559,
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 120.36,
+        "gbps": 558,
+        "BLOCK_N": 1,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 120.36,
+        "gbps": 558,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 120.37,
+        "gbps": 558,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 120.37,
+        "gbps": 558,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      }
+    ],
+    "worst_us": 860.88
+  },
+  "gate_up_int8": {
+    "key": "N8192_K2048_norm1_glu1_int8",
+    "MB": 34.08,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 65.02,
+        "gbps": 524,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 65.28,
+        "gbps": 522,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 65.33,
+        "gbps": 522,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 66.04,
+        "gbps": 516,
+        "BLOCK_N": 16,
+        "BLOCK_K": 512,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "us": 70.45,
+        "gbps": 484,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    ],
+    "worst_us": 989.69
+  },
+  "down_fp16": {
+    "key": "N2048_K8192_norm0_glu0_fp16",
+    "MB": 33.55,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 60.42,
+        "gbps": 555,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 60.42,
+        "gbps": 555,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 60.52,
+        "gbps": 554,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 60.55,
+        "gbps": 554,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 60.69,
+        "gbps": 553,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    ],
+    "worst_us": 324.27
+  },
+  "down_int8": {
+    "key": "N2048_K8192_norm0_glu0_int8",
+    "MB": 17.04,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 32.29,
+        "gbps": 528,
+        "BLOCK_N": 4,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 32.3,
+        "gbps": 528,
+        "BLOCK_N": 4,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 32.36,
+        "gbps": 527,
+        "BLOCK_N": 8,
+        "BLOCK_K": 512,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 32.36,
+        "gbps": 527,
+        "BLOCK_N": 8,
+        "BLOCK_K": 512,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "us": 32.54,
+        "gbps": 524,
+        "BLOCK_N": 16,
+        "BLOCK_K": 512,
+        "num_warps": 8,
+        "num_stages": 3
+      }
+    ],
+    "worst_us": 309.91
+  },
+  "lm_head_fp16": {
+    "key": "N128256_K2048_norm1_glu0_fp16",
+    "MB": 525.34,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 915.66,
+        "gbps": 574,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "us": 916.38,
+        "gbps": 573,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 916.48,
+        "gbps": 573,
+        "BLOCK_N": 32,
+        "BLOCK_K": 512,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "us": 916.83,
+        "gbps": 573,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 916.89,
+        "gbps": 573,
+        "BLOCK_N": 8,
+        "BLOCK_K": 256,
+        "num_warps": 8,
+        "num_stages": 3
+      }
+    ],
+    "worst_us": 5358.93
+  },
+  "lm_head_int8": {
+    "key": "N128256_K2048_norm1_glu0_int8",
+    "MB": 266.77,
+    "configs_tried": 92,
+    "top5": [
+      {
+        "us": 467.3,
+        "gbps": 571,
+        "BLOCK_N": 8,
+        "BLOCK_K": 1024,
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      {
+        "us": 467.76,
+        "gbps": 570,
+        "BLOCK_N": 8,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 467.97,
+        "gbps": 570,
+        "BLOCK_N": 2,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "us": 468.17,
+        "gbps": 570,
+        "BLOCK_N": 4,
+        "BLOCK_K": 512,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "us": 468.19,
+        "gbps": 570,
+        "BLOCK_N": 4,
+        "BLOCK_K": 1024,
+        "num_warps": 4,
+        "num_stages": 2
+      }
+    ],
+    "worst_us": 5784.78
+  }
+}

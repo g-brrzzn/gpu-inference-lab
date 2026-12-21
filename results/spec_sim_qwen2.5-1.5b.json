@@ -1,0 +1,718 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct",
+  "draft": "Qwen2.5-0.5B-Instruct",
+  "n_gen": 256,
+  "weights": "int8 g128 (both)",
+  "prompts": {
+    "chat_explain": {
+      "tokens": 113,
+      "ngram_k2": {
+        "steps": 104,
+        "tokens": 113,
+        "tokens_per_step": 1.087,
+        "accepted": 9,
+        "proposed": 104
+      },
+      "draft_k2": {
+        "steps": 49,
+        "tokens": 113,
+        "tokens_per_step": 2.306,
+        "accepted": 65,
+        "proposed": 98
+      },
+      "hybrid_k2": {
+        "steps": 51,
+        "tokens": 113,
+        "tokens_per_step": 2.216,
+        "accepted": 62,
+        "proposed": 102
+      },
+      "ngram_k4": {
+        "steps": 103,
+        "tokens": 113,
+        "tokens_per_step": 1.097,
+        "accepted": 10,
+        "proposed": 202
+      },
+      "draft_k4": {
+        "steps": 40,
+        "tokens": 113,
+        "tokens_per_step": 2.825,
+        "accepted": 74,
+        "proposed": 160
+      },
+      "hybrid_k4": {
+        "steps": 41,
+        "tokens": 113,
+        "tokens_per_step": 2.756,
+        "accepted": 72,
+        "proposed": 164
+      },
+      "ngram_k6": {
+        "steps": 103,
+        "tokens": 113,
+        "tokens_per_step": 1.097,
+        "accepted": 10,
+        "proposed": 297
+      },
+      "draft_k6": {
+        "steps": 34,
+        "tokens": 113,
+        "tokens_per_step": 3.324,
+        "accepted": 80,
+        "proposed": 204
+      },
+      "hybrid_k6": {
+        "steps": 36,
+        "tokens": 113,
+        "tokens_per_step": 3.139,
+        "accepted": 77,
+        "proposed": 215
+      },
+      "ngram_k8": {
+        "steps": 103,
+        "tokens": 113,
+        "tokens_per_step": 1.097,
+        "accepted": 10,
+        "proposed": 387
+      },
+      "draft_k8": {
+        "steps": 34,
+        "tokens": 113,
+        "tokens_per_step": 3.324,
+        "accepted": 80,
+        "proposed": 272
+      },
+      "hybrid_k8": {
+        "steps": 36,
+        "tokens": 113,
+        "tokens_per_step": 3.139,
+        "accepted": 77,
+        "proposed": 288
+      }
+    },
+    "chat_advice": {
+      "tokens": 256,
+      "ngram_k2": {
+        "steps": 217,
+        "tokens": 256,
+        "tokens_per_step": 1.18,
+        "accepted": 39,
+        "proposed": 200
+      },
+      "draft_k2": {
+        "steps": 105,
+        "tokens": 256,
+        "tokens_per_step": 2.438,
+        "accepted": 151,
+        "proposed": 210
+      },
+      "hybrid_k2": {
+        "steps": 111,
+        "tokens": 256,
+        "tokens_per_step": 2.306,
+        "accepted": 145,
+        "proposed": 222
+      },
+      "ngram_k4": {
+        "steps": 215,
+        "tokens": 256,
+        "tokens_per_step": 1.191,
+        "accepted": 41,
+        "proposed": 387
+      },
+      "draft_k4": {
+        "steps": 76,
+        "tokens": 256,
+        "tokens_per_step": 3.368,
+        "accepted": 180,
+        "proposed": 304
+      },
+      "hybrid_k4": {
+        "steps": 84,
+        "tokens": 256,
+        "tokens_per_step": 3.048,
+        "accepted": 172,
+        "proposed": 336
+      },
+      "ngram_k6": {
+        "steps": 215,
+        "tokens": 256,
+        "tokens_per_step": 1.191,
+        "accepted": 41,
+        "proposed": 573
+      },
+      "draft_k6": {
+        "steps": 66,
+        "tokens": 256,
+        "tokens_per_step": 3.879,
+        "accepted": 190,
+        "proposed": 396
+      },
+      "hybrid_k6": {
+        "steps": 72,
+        "tokens": 256,
+        "tokens_per_step": 3.556,
+        "accepted": 184,
+        "proposed": 432
+      },
+      "ngram_k8": {
+        "steps": 214,
+        "tokens": 256,
+        "tokens_per_step": 1.196,
+        "accepted": 42,
+        "proposed": 748
+      },
+      "draft_k8": {
+        "steps": 62,
+        "tokens": 256,
+        "tokens_per_step": 4.129,
+        "accepted": 194,
+        "proposed": 496
+      },
+      "hybrid_k8": {
+        "steps": 66,
+        "tokens": 256,
+        "tokens_per_step": 3.879,
+        "accepted": 190,
+        "proposed": 528
+      }
+    },
+    "code_write": {
+      "tokens": 256,
+      "ngram_k2": {
+        "steps": 222,
+        "tokens": 256,
+        "tokens_per_step": 1.153,
+        "accepted": 34,
+        "proposed": 234
+      },
+      "draft_k2": {
+        "steps": 93,
+        "tokens": 256,
+        "tokens_per_step": 2.753,
+        "accepted": 164,
+        "proposed": 186
+      },
+      "hybrid_k2": {
+        "steps": 99,
+        "tokens": 256,
+        "tokens_per_step": 2.586,
+        "accepted": 157,
+        "proposed": 198
+      },
+      "ngram_k4": {
+        "steps": 216,
+        "tokens": 256,
+        "tokens_per_step": 1.185,
+        "accepted": 40,
+        "proposed": 435
+      },
+      "draft_k4": {
+        "steps": 57,
+        "tokens": 256,
+        "tokens_per_step": 4.491,
+        "accepted": 200,
+        "proposed": 228
+      },
+      "hybrid_k4": {
+        "steps": 63,
+        "tokens": 256,
+        "tokens_per_step": 4.063,
+        "accepted": 194,
+        "proposed": 252
+      },
+      "ngram_k6": {
+        "steps": 216,
+        "tokens": 256,
+        "tokens_per_step": 1.185,
+        "accepted": 40,
+        "proposed": 641
+      },
+      "draft_k6": {
+        "steps": 46,
+        "tokens": 256,
+        "tokens_per_step": 5.565,
+        "accepted": 211,
+        "proposed": 276
+      },
+      "hybrid_k6": {
+        "steps": 53,
+        "tokens": 256,
+        "tokens_per_step": 4.83,
+        "accepted": 204,
+        "proposed": 317
+      },
+      "ngram_k8": {
+        "steps": 215,
+        "tokens": 256,
+        "tokens_per_step": 1.191,
+        "accepted": 41,
+        "proposed": 829
+      },
+      "draft_k8": {
+        "steps": 39,
+        "tokens": 256,
+        "tokens_per_step": 6.564,
+        "accepted": 218,
+        "proposed": 312
+      },
+      "hybrid_k8": {
+        "steps": 44,
+        "tokens": 256,
+        "tokens_per_step": 5.818,
+        "accepted": 213,
+        "proposed": 351
+      }
+    },
+    "code_fix": {
+      "tokens": 174,
+      "ngram_k2": {
+        "steps": 134,
+        "tokens": 174,
+        "tokens_per_step": 1.299,
+        "accepted": 40,
+        "proposed": 144
+      },
+      "draft_k2": {
+        "steps": 69,
+        "tokens": 174,
+        "tokens_per_step": 2.522,
+        "accepted": 106,
+        "proposed": 138
+      },
+      "hybrid_k2": {
+        "steps": 69,
+        "tokens": 174,
+        "tokens_per_step": 2.522,
+        "accepted": 106,
+        "proposed": 138
+      },
+      "ngram_k4": {
+        "steps": 127,
+        "tokens": 174,
+        "tokens_per_step": 1.37,
+        "accepted": 47,
+        "proposed": 258
+      },
+      "draft_k4": {
+        "steps": 45,
+        "tokens": 174,
+        "tokens_per_step": 3.867,
+        "accepted": 130,
+        "proposed": 180
+      },
+      "hybrid_k4": {
+        "steps": 47,
+        "tokens": 174,
+        "tokens_per_step": 3.702,
+        "accepted": 128,
+        "proposed": 188
+      },
+      "ngram_k6": {
+        "steps": 125,
+        "tokens": 174,
+        "tokens_per_step": 1.392,
+        "accepted": 49,
+        "proposed": 369
+      },
+      "draft_k6": {
+        "steps": 39,
+        "tokens": 174,
+        "tokens_per_step": 4.462,
+        "accepted": 136,
+        "proposed": 234
+      },
+      "hybrid_k6": {
+        "steps": 41,
+        "tokens": 174,
+        "tokens_per_step": 4.244,
+        "accepted": 134,
+        "proposed": 246
+      },
+      "ngram_k8": {
+        "steps": 122,
+        "tokens": 174,
+        "tokens_per_step": 1.426,
+        "accepted": 52,
+        "proposed": 462
+      },
+      "draft_k8": {
+        "steps": 34,
+        "tokens": 174,
+        "tokens_per_step": 5.118,
+        "accepted": 141,
+        "proposed": 272
+      },
+      "hybrid_k8": {
+        "steps": 36,
+        "tokens": 174,
+        "tokens_per_step": 4.833,
+        "accepted": 139,
+        "proposed": 288
+      }
+    },
+    "summarize": {
+      "tokens": 112,
+      "ngram_k2": {
+        "steps": 49,
+        "tokens": 112,
+        "tokens_per_step": 2.286,
+        "accepted": 64,
+        "proposed": 90
+      },
+      "draft_k2": {
+        "steps": 41,
+        "tokens": 112,
+        "tokens_per_step": 2.732,
+        "accepted": 72,
+        "proposed": 82
+      },
+      "hybrid_k2": {
+        "steps": 41,
+        "tokens": 112,
+        "tokens_per_step": 2.732,
+        "accepted": 72,
+        "proposed": 82
+      },
+      "ngram_k4": {
+        "steps": 37,
+        "tokens": 112,
+        "tokens_per_step": 3.027,
+        "accepted": 76,
+        "proposed": 131
+      },
+      "draft_k4": {
+        "steps": 26,
+        "tokens": 112,
+        "tokens_per_step": 4.308,
+        "accepted": 87,
+        "proposed": 104
+      },
+      "hybrid_k4": {
+        "steps": 28,
+        "tokens": 112,
+        "tokens_per_step": 4.0,
+        "accepted": 85,
+        "proposed": 112
+      },
+      "ngram_k6": {
+        "steps": 32,
+        "tokens": 112,
+        "tokens_per_step": 3.5,
+        "accepted": 81,
+        "proposed": 161
+      },
+      "draft_k6": {
+        "steps": 19,
+        "tokens": 112,
+        "tokens_per_step": 5.895,
+        "accepted": 94,
+        "proposed": 114
+      },
+      "hybrid_k6": {
+        "steps": 20,
+        "tokens": 112,
+        "tokens_per_step": 5.6,
+        "accepted": 93,
+        "proposed": 120
+      },
+      "ngram_k8": {
+        "steps": 29,
+        "tokens": 112,
+        "tokens_per_step": 3.862,
+        "accepted": 84,
+        "proposed": 185
+      },
+      "draft_k8": {
+        "steps": 16,
+        "tokens": 112,
+        "tokens_per_step": 7.0,
+        "accepted": 97,
+        "proposed": 128
+      },
+      "hybrid_k8": {
+        "steps": 15,
+        "tokens": 112,
+        "tokens_per_step": 7.467,
+        "accepted": 98,
+        "proposed": 120
+      }
+    },
+    "rewrite": {
+      "tokens": 103,
+      "ngram_k2": {
+        "steps": 38,
+        "tokens": 103,
+        "tokens_per_step": 2.711,
+        "accepted": 65,
+        "proposed": 74
+      },
+      "draft_k2": {
+        "steps": 35,
+        "tokens": 103,
+        "tokens_per_step": 2.943,
+        "accepted": 69,
+        "proposed": 70
+      },
+      "hybrid_k2": {
+        "steps": 35,
+        "tokens": 103,
+        "tokens_per_step": 2.943,
+        "accepted": 68,
+        "proposed": 70
+      },
+      "ngram_k4": {
+        "steps": 25,
+        "tokens": 103,
+        "tokens_per_step": 4.12,
+        "accepted": 79,
+        "proposed": 95
+      },
+      "draft_k4": {
+        "steps": 22,
+        "tokens": 103,
+        "tokens_per_step": 4.682,
+        "accepted": 82,
+        "proposed": 88
+      },
+      "hybrid_k4": {
+        "steps": 22,
+        "tokens": 103,
+        "tokens_per_step": 4.682,
+        "accepted": 82,
+        "proposed": 88
+      },
+      "ngram_k6": {
+        "steps": 20,
+        "tokens": 103,
+        "tokens_per_step": 5.15,
+        "accepted": 84,
+        "proposed": 111
+      },
+      "draft_k6": {
+        "steps": 15,
+        "tokens": 103,
+        "tokens_per_step": 6.867,
+        "accepted": 88,
+        "proposed": 90
+      },
+      "hybrid_k6": {
+        "steps": 15,
+        "tokens": 103,
+        "tokens_per_step": 6.867,
+        "accepted": 88,
+        "proposed": 90
+      },
+      "ngram_k8": {
+        "steps": 17,
+        "tokens": 103,
+        "tokens_per_step": 6.059,
+        "accepted": 87,
+        "proposed": 123
+      },
+      "draft_k8": {
+        "steps": 13,
+        "tokens": 103,
+        "tokens_per_step": 7.923,
+        "accepted": 91,
+        "proposed": 104
+      },
+      "hybrid_k8": {
+        "steps": 13,
+        "tokens": 103,
+        "tokens_per_step": 7.923,
+        "accepted": 91,
+        "proposed": 104
+      }
+    },
+    "math": {
+      "tokens": 256,
+      "ngram_k2": {
+        "steps": 184,
+        "tokens": 256,
+        "tokens_per_step": 1.391,
+        "accepted": 72,
+        "proposed": 240
+      },
+      "draft_k2": {
+        "steps": 92,
+        "tokens": 256,
+        "tokens_per_step": 2.783,
+        "accepted": 165,
+        "proposed": 184
+      },
+      "hybrid_k2": {
+        "steps": 104,
+        "tokens": 256,
+        "tokens_per_step": 2.462,
+        "accepted": 152,
+        "proposed": 208
+      },
+      "ngram_k4": {
+        "steps": 173,
+        "tokens": 256,
+        "tokens_per_step": 1.48,
+        "accepted": 83,
+        "proposed": 432
+      },
+      "draft_k4": {
+        "steps": 59,
+        "tokens": 256,
+        "tokens_per_step": 4.339,
+        "accepted": 198,
+        "proposed": 236
+      },
+      "hybrid_k4": {
+        "steps": 70,
+        "tokens": 256,
+        "tokens_per_step": 3.657,
+        "accepted": 186,
+        "proposed": 280
+      },
+      "ngram_k6": {
+        "steps": 170,
+        "tokens": 256,
+        "tokens_per_step": 1.506,
+        "accepted": 86,
+        "proposed": 615
+      },
+      "draft_k6": {
+        "steps": 43,
+        "tokens": 256,
+        "tokens_per_step": 5.953,
+        "accepted": 214,
+        "proposed": 258
+      },
+      "hybrid_k6": {
+        "steps": 55,
+        "tokens": 256,
+        "tokens_per_step": 4.655,
+        "accepted": 201,
+        "proposed": 328
+      },
+      "ngram_k8": {
+        "steps": 170,
+        "tokens": 256,
+        "tokens_per_step": 1.506,
+        "accepted": 86,
+        "proposed": 792
+      },
+      "draft_k8": {
+        "steps": 38,
+        "tokens": 256,
+        "tokens_per_step": 6.737,
+        "accepted": 219,
+        "proposed": 304
+      },
+      "hybrid_k8": {
+        "steps": 43,
+        "tokens": 256,
+        "tokens_per_step": 5.953,
+        "accepted": 213,
+        "proposed": 344
+      }
+    },
+    "list": {
+      "tokens": 120,
+      "ngram_k2": {
+        "steps": 113,
+        "tokens": 120,
+        "tokens_per_step": 1.062,
+        "accepted": 7,
+        "proposed": 90
+      },
+      "draft_k2": {
+        "steps": 54,
+        "tokens": 120,
+        "tokens_per_step": 2.222,
+        "accepted": 67,
+        "proposed": 108
+      },
+      "hybrid_k2": {
+        "steps": 56,
+        "tokens": 120,
+        "tokens_per_step": 2.143,
+        "accepted": 65,
+        "proposed": 112
+      },
+      "ngram_k4": {
+        "steps": 113,
+        "tokens": 120,
+        "tokens_per_step": 1.062,
+        "accepted": 7,
+        "proposed": 179
+      },
+      "draft_k4": {
+        "steps": 40,
+        "tokens": 120,
+        "tokens_per_step": 3.0,
+        "accepted": 80,
+        "proposed": 160
+      },
+      "hybrid_k4": {
+        "steps": 42,
+        "tokens": 120,
+        "tokens_per_step": 2.857,
+        "accepted": 78,
+        "proposed": 168
+      },
+      "ngram_k6": {
+        "steps": 113,
+        "tokens": 120,
+        "tokens_per_step": 1.062,
+        "accepted": 7,
+        "proposed": 265
+      },
+      "draft_k6": {
+        "steps": 35,
+        "tokens": 120,
+        "tokens_per_step": 3.429,
+        "accepted": 86,
+        "proposed": 210
+      },
+      "hybrid_k6": {
+        "steps": 36,
+        "tokens": 120,
+        "tokens_per_step": 3.333,
+        "accepted": 85,
+        "proposed": 216
+      },
+      "ngram_k8": {
+        "steps": 113,
+        "tokens": 120,
+        "tokens_per_step": 1.062,
+        "accepted": 7,
+        "proposed": 347
+      },
+      "draft_k8": {
+        "steps": 34,
+        "tokens": 120,
+        "tokens_per_step": 3.529,
+        "accepted": 87,
+        "proposed": 272
+      },
+      "hybrid_k8": {
+        "steps": 36,
+        "tokens": 120,
+        "tokens_per_step": 3.333,
+        "accepted": 85,
+        "proposed": 288
+      }
+    }
+  },
+  "tokens_per_step_all": {
+    "ngram_k2": 1.31,
+    "draft_k2": 2.584,
+    "hybrid_k2": 2.456,
+    "ngram_k4": 1.378,
+    "draft_k4": 3.808,
+    "hybrid_k4": 3.501,
+    "ngram_k6": 1.398,
+    "draft_k6": 4.68,
+    "hybrid_k6": 4.238,
+    "ngram_k8": 1.414,
+    "draft_k8": 5.148,
+    "hybrid_k8": 4.81
+  }
+}

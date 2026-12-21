@@ -1,0 +1,92 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct",
+  "dtype": "fp16",
+  "kernel": "cuBLAS via torch.matmul, CUDA graph",
+  "weight_mb": 3087.1,
+  "rows": [
+    {
+      "k": 1,
+      "us_per_step": 6485.3,
+      "gbps": 476.0,
+      "time_vs_k1": 1.0,
+      "tokens_per_weight_time": 1.0
+    },
+    {
+      "k": 2,
+      "us_per_step": 6873.7,
+      "gbps": 449.1,
+      "time_vs_k1": 1.06,
+      "tokens_per_weight_time": 1.89
+    },
+    {
+      "k": 3,
+      "us_per_step": 6416.1,
+      "gbps": 481.2,
+      "time_vs_k1": 0.989,
+      "tokens_per_weight_time": 3.03
+    },
+    {
+      "k": 4,
+      "us_per_step": 6421.2,
+      "gbps": 480.8,
+      "time_vs_k1": 0.99,
+      "tokens_per_weight_time": 4.04
+    },
+    {
+      "k": 6,
+      "us_per_step": 6436.9,
+      "gbps": 479.6,
+      "time_vs_k1": 0.993,
+      "tokens_per_weight_time": 6.04
+    },
+    {
+      "k": 8,
+      "us_per_step": 6509.6,
+      "gbps": 474.2,
+      "time_vs_k1": 1.004,
+      "tokens_per_weight_time": 7.97
+    },
+    {
+      "k": 12,
+      "us_per_step": 6562.9,
+      "gbps": 470.4,
+      "time_vs_k1": 1.012,
+      "tokens_per_weight_time": 11.86
+    },
+    {
+      "k": 16,
+      "us_per_step": 6629.4,
+      "gbps": 465.7,
+      "time_vs_k1": 1.022,
+      "tokens_per_weight_time": 15.66
+    },
+    {
+      "k": 24,
+      "us_per_step": 7084.1,
+      "gbps": 435.8,
+      "time_vs_k1": 1.092,
+      "tokens_per_weight_time": 21.98
+    },
+    {
+      "k": 32,
+      "us_per_step": 7954.6,
+      "gbps": 388.1,
+      "time_vs_k1": 1.227,
+      "tokens_per_weight_time": 26.08
+    },
+    {
+      "k": 48,
+      "us_per_step": 7958.7,
+      "gbps": 387.9,
+      "time_vs_k1": 1.227,
+      "tokens_per_weight_time": 39.12
+    },
+    {
+      "k": 64,
+      "us_per_step": 7510.8,
+      "gbps": 411.0,
+      "time_vs_k1": 1.158,
+      "tokens_per_weight_time": 55.27
+    }
+  ]
+}

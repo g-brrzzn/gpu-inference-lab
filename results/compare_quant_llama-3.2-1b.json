@@ -1,0 +1,92 @@
+﻿[
+    {
+        "round":  1,
+        "runtime":  "llama.cpp f16",
+        "tok_s":  197.4,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "llama.cpp q8_0",
+        "tok_s":  328.5,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "llama.cpp q4_k_m",
+        "tok_s":  472.8,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "engine triton fp16",
+        "tok_s":  200.5,
+        "match":  "25/128"
+    },
+    {
+        "round":  1,
+        "runtime":  "engine triton int8",
+        "tok_s":  404.5,
+        "match":  "25/128"
+    },
+    {
+        "round":  2,
+        "runtime":  "llama.cpp f16",
+        "tok_s":  169.4,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "llama.cpp q8_0",
+        "tok_s":  335.1,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "llama.cpp q4_k_m",
+        "tok_s":  455.7,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "engine triton fp16",
+        "tok_s":  204.7,
+        "match":  "25/128"
+    },
+    {
+        "round":  2,
+        "runtime":  "engine triton int8",
+        "tok_s":  398.8,
+        "match":  "25/128"
+    },
+    {
+        "round":  3,
+        "runtime":  "llama.cpp f16",
+        "tok_s":  174.1,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "llama.cpp q8_0",
+        "tok_s":  339.0,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "llama.cpp q4_k_m",
+        "tok_s":  480.5,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "engine triton fp16",
+        "tok_s":  210.9,
+        "match":  "25/128"
+    },
+    {
+        "round":  3,
+        "runtime":  "engine triton int8",
+        "tok_s":  386.4,
+        "match":  "25/128"
+    }
+]

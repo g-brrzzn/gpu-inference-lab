@@ -1,0 +1,200 @@
+# Agent guide
+
+Read this first if you are an AI agent (or a new contributor) picking up this project.
+
+## What the project is
+
+Research on batch-1 LLM decode efficiency on a consumer GPU (RTX 3070 Ti 8 GB, Windows).
+The method: measure the memory-bandwidth roofline, measure existing runtimes against
+it, find where the gap comes from, and build a minimal engine that closes it. One
+model first (Qwen2.5-0.5B-Instruct), Llama-family architectures later.
+
+## Where things are
+
+1. `docs/ROADMAP.md`: phases with checkboxes, and the decisions taken so far. **The
+   first unchecked item is the next task.**
+2. `docs/FINDINGS.md`: every measured result, numbered F1, F2, ... Cite these ids.
+3. `docs/SETUP.md`: hardware, what is installed and where, environment variables.
+   `docs/RELATED_WORK.md`: prior work (megakernels, Marlin, ExLlama, ...) and how
+   this project compares; read before claiming anything is new.
+4. `engine/qwen2.py`: the custom engine (design notes in its module docstring);
+   `engine/triton_kernels.py`: the decode kernels; `tests/`: kernel unit tests
+   (`.venv\Scripts\python.exe -m pytest tests -q`, run after any kernel change).
+   `bench/engine_decode.py` is its correctness gate and benchmark; run it after
+   every engine change and check `tokens_matching_reference` before reading tok/s.
+5. `bench/`: one script per question; each writes `results/<name>.json`.
+6. `scripts/`: `setup.ps1` (environment), `run_baselines.ps1` (all measurements),
+   `compare_fp16.ps1` / `compare_quant.ps1` (runtimes back to back),
+   `profile_llama.ps1` / `profile_engine.ps1` (Nsight Systems captures + breakdown).
+
+## Rules for working here
+
+- **Everything installs inside the repo folder on `E:`** (venv, caches, binaries,
+  models). Do not install to `C:` unless a tool cannot be relocated; if so, record it
+  in `docs/SETUP.md`.
+- Use the venv interpreter: `.venv\Scripts\python.exe`. Dependencies go through
+  `uv add` so `pyproject.toml` and `uv.lock` stay in sync. Set
+  `UV_CACHE_DIR=<repo>\.cache\uv` and `HF_HOME=<repo>\.cache\hf` first.
+- **Every claim needs a script and a results file.** A new measurement gets a script in
+  `bench/`, a JSON in `results/`, and a numbered entry in `docs/FINDINGS.md` with the
+  setup it ran under.
+- **Compare against the best baseline** (llama.cpp with flash attention on, currently
+  F3), never against an unoptimised one.
+- Correctness before speed: a custom engine must produce the same greedy tokens as
+  `bench/hf_decode.py` (FP16) before its speed is reported.
+- Update `docs/ROADMAP.md` checkboxes and decisions as work lands; keep the README
+  results table in sync with FINDINGS.
+- Never commit `models/`, `third_party/`, `.venv/`, `.cache/` or profiler captures
+  (`.gitignore` covers them).
+- Language: code, comments, docs and commits in English.
+
+## Known pitfalls
+
+- `torch.sum(x, dtype=..., out=...)` without `dim` fails in PyTorch 2.14; drop `out=`.
+- `hf download` ignores `--include` when filenames are also given positionally.
+- llama.cpp CUDA 13.5 builds need a driver newer than 610.88; use the CUDA 12.4 build.
+- Results are noisy by a few % when other GPU apps are open (see SETUP.md); profiled
+  runs vary up to ~10% between captures.
+- llama.cpp runs one token as 2 CUDA graph launches (F7). Any per-launch analysis must
+  group launches into tokens; `bench/analyze_nsys.py` does this by graphId cycle.
+- Extracting an NVIDIA MSI into a deep folder fails with error 1304 (path > 260 chars):
+  extract to a short path first.
+- PowerShell `python -c "..."` with nested quotes breaks easily; write a script file.
+- transformers `generate(do_sample=False)` applies Qwen2.5's `repetition_penalty=1.1`;
+  use an explicit argmax loop as the greedy reference (F10).
+- `torch.nn.attention.sdpa_kernel([backends])` does not set the order; pass
+  `set_priority=True` or PyTorch still picks mem-efficient attention (F11).
+- A divergence from the reference is acceptable only where the reference's top-2
+  logits tie; `engine_decode.py` prints that gap. Any other divergence is a bug.
+- Profiled tok/s (`analyze_nsys.py`) for the engine uses a 6-token prompt and runs
+  faster than `engine_decode.py`; compare runtimes with the same script.
+- GPU clocks drift 10-20% between runs (F13). Never compare numbers from different
+  runs; use `scripts/compare_fp16.ps1` (back to back) or a ratio to cuBLAS measured
+  in the same run.
+- Nsight Systems inflates Triton kernel durations more than cuBLAS ones; profiles
+  say where time goes, benchmarks say how much.
+- In Windows PowerShell 5.1 scripts, `$ErrorActionPreference = 'Stop'` turns native
+  programs' stderr into terminating errors; use 'Continue' around native calls.
+- `triton-windows` must match PyTorch's Triton line (torch 2.14 -> 3.8). Check with
+  `requires_dist` of the torch release on PyPI before upgrading either.
+- Triton kernels compile on first call, which must happen before CUDA-graph capture;
+  `Qwen2Engine.capture()` warms up on a side stream first. The GEMV has no
+  `triton.autotune`: its launch configs are read from `engine/gemv_configs.json`
+  (offline sweep, `bench/tune_gemv.py`). Rerun the sweep after changing the GEMV
+  kernel or adding a model/shape; a missing key falls back to a default config.
+- Do not trust run-time autotuning or short timings on this GPU: compiling between
+  timings drops the clocks (P5), and a fast decode finishes 128 tokens before the
+  clocks ramp up (~1 s). Warm up for >= 1 s, time back to back (F17).
+- The official `Qwen/Qwen2.5-0.5B-Instruct-GGUF` files are an earlier checkpoint than
+  the safetensors; compare against `models/Qwen2.5-0.5B-Instruct-GGUF-local/` (F16).
+- `third_party/` holds both `llama.cpp-b13554` (binaries) and `llama.cpp-src-b13554`
+  (source); scripts locate the binaries with the `llama.cpp-b*` pattern.
+- The triton backend's decode QKV weights are in RoPE pair order (not the
+  checkpoint order); anything reading `decode_weights[i]["w_qkv"]` must account for
+  it. `DecodeAttention(fused=True)` relies on its counter returning to 0 after each
+  call; a crashed or aborted launch leaves it non-zero (recreate the object).
+- ExLlamaV3 lives in `.venv-exl3` (torch 2.13), not the main venv; run
+  `bench/exl3_bench.py` with `.venv-exl3\Scripts\python.exe`. Recreate with
+  `uv venv .venv-exl3 --python 3.12`, `uv pip install torch==2.13.0 --index-url
+  https://download.pytorch.org/whl/cu132`, the exllamav3 release wheel for
+  cu132/torch2.13/cp312, and `tokenizers<0.23`.
+- Quantized weights change greedy tokens (INT8 diverges at token 16 of the test
+  prompt); `engine_decode.py`'s token match is a gate for FP16 only. Judge
+  quantization with `bench/perplexity.py` (F16).
+- Engine backends: `torch`, `compile`, `triton` (`Qwen2Engine(backend=...)`,
+  `bench/engine_decode.py --backend ...`). Prefill always runs the PyTorch path.
+  Weights: `weights="fp16"|"int8"` (`--weights`), INT8 only with `triton`.
+- Bench scripts take `--model <folder under models/>` (default Qwen2.5-0.5B-Instruct;
+  `engine/models.py`); results for another model get a suffix such as
+  `_qwen2.5-1.5b`. `tune_gemv.py --model` merges into `engine/gemv_configs.json`
+  (keys are per shape). GGUFs for a new model: `scripts\convert_gguf.ps1 -Model ...`;
+  back to back: `scripts\compare_quant.ps1 -Model ...`.
+- A first GEMV sweep for new shapes spends minutes compiling (the INT8 fused-RoPE
+  problem alone ~90 s) with the GPU idle and no output; it is not hung. Reruns use
+  Triton's cache and take ~4 min.
+- **GPU memory spill on Windows.** When allocations exceed the 8 GB, the driver's
+  sysmem fallback silently puts them in system RAM: no out-of-memory error, decode
+  up to 10x slower. Engines created one after another in one process are not freed
+  (CUDA graphs and caches keep them alive). One engine per process for timings
+  (`bench/long_context.py` spawns one per run and flags `spilled`); check
+  `torch.cuda.max_memory_allocated()` against the card when numbers look odd.
+- The INT8 engine keeps the FP16 weights too (prefill runs the PyTorch path): 1.5B
+  INT8 holds 3.1 + 1.8 GB.
+
+## Session log
+
+Short dated entries: what was done, what was learned, what is next.
+
+- 2026-12-20: Phase 0 done. Environment on E:, Qwen2.5-0.5B baselines. llama.cpp at
+  36-52% of roofline, ~1.1-1.6 ms/token fixed overhead (F3); kernel launch 8.3 us
+  eager / 1.2 us CUDA graph (F5). Next: Nsight Systems profile of llama.cpp decode
+  (ROADMAP phase 1).
+- 2026-12-20: Phase 1 done. Nsight Systems on E:. llama.cpp already uses CUDA graphs
+  (F6), 365 kernels in 2 graphs per token (F7). Per token: matvec 66%, small kernels
+  25%, intra-token gaps 4%, inter-token CPU idle 11% (F8). The LM head matvec runs at
+  100% of bandwidth, 896-row matvecs at 20%, 128-row at 7% (F9). Launch cost is not
+  the main problem; small-kernel efficiency is. Next: phase 2, minimal engine in
+  PyTorch with GPU argmax and one CUDA graph per token, then the kernel toolchain.
+- 2026-12-20: Phase 2 first half. `engine/qwen2.py` matches transformers greedy
+  output up to an FP16 tie (F10) and ties llama.cpp FP16 (~301-311 vs ~304 tok/s,
+  F12) after cutting 1050 -> 540 kernels/token and switching to cuDNN attention
+  (F11). Remaining FP16 losses: ~400 small kernels (695 us) and attention (232 us).
+  Next: pick and set up the custom-kernel toolchain (ROADMAP phase 2), then the
+  split-KV decode attention kernel.
+- 2026-12-21: Phase 2 done. triton-windows 3.8 installed (no CUDA Toolkit needed).
+  torch.compile backend 1.07-1.09x llama.cpp FP16 but copies KV-cache slices (F14).
+  Hand-written Triton backend (`engine/triton_kernels.py`, 18 unit tests): 173
+  kernels/token, 1.35-1.42x llama.cpp FP16 back to back, 77-78% of roofline, same
+  tokens (F15). Triton GEMV matches/beats cuBLAS on every shape. Next: phase 3,
+  weight-only INT8 GEMV and a back-to-back comparison with llama.cpp Q8_0.
+- 2026-12-21: Phase 3, INT8. Weight-only INT8 GEMV (group-128 FP16 scales,
+  `quantize_int8`), `Qwen2Engine(weights="int8")`, 25 unit tests. Quality: WikiText-2
+  perplexity through the decode path (`bench/perplexity.py`) 13.786 vs 13.787 FP16
+  (F16). The official GGUFs turned out to be a different checkpoint; same-weights
+  GGUFs are now converted locally. Speed: engine INT8 1.11-1.15x llama.cpp Q8_0 and
+  ahead of Q4_K_M; engine FP16 1.40-1.46x llama.cpp F16 (F17). Two measurement traps
+  fixed on the way: run-time autotune picking slow configs (now an offline sweep,
+  `engine/gemv_configs.json`) and clock ramp-up (warm-up in `engine_decode.py`).
+  Next: small-matrix GEMVs (QKV/o_proj at ~230 GB/s in INT8), then fused RoPE/KV
+  write and attention combine, then INT4.
+- 2026-12-21: Small GEMVs. Single-tile path (all loads issued first when BLOCK_K >= K)
+  takes ~0.5 us off QKV, end to end within noise (F18); small GEMVs are now ~1 us from
+  a plain copy of their bytes. Sweep made sturdier (refinement round). Next: remove
+  kernels: RoPE/KV write into the QKV GEMV epilogue, attention split + combine in one
+  launch.
+- 2026-12-21: Fusions. QKV GEMV now applies RoPE and writes the KV cache (decode
+  QKV weights stored in RoPE pair order, `rope_pair_order`); attention split +
+  combine in one launch via an atomic counter (last block merges). 173 -> 125
+  kernels/token; engine INT8 1.17-1.23x llama.cpp Q8_0, FP16 1.48x F16; perplexity
+  unchanged; 81 tests (F19). Next: large INT8 GEMVs, INT4, persistent kernel.
+- 2026-12-21: Related work and stronger baselines. docs/RELATED_WORK.md (megakernels:
+  Hazy, MPK, AutoMegaKernel; residency paper; Marlin; a near-identical RTX 4060 Triton
+  study at parity with llama.cpp). ExLlamaV3 measured on the same model: 418 tok/s at
+  8 bpw, host-bound at this size (F20). L2-prefetch idea rejected by an upper-bound
+  measurement (F20). INT8 GEMV now scales once per group: engine INT8 755 tok/s,
+  1.35x llama.cpp Q8_0, 1.8x ExLlamaV3, PPL equal to FP16 (F21). Next: INT4 vs
+  Marlin/Q4_K_M, a second model (generality), persistent kernel.
+- 2026-12-21: Generality and phase 4 cost. Scripts take `--model` (engine/models.py);
+  Qwen2.5-1.5B runs unchanged (128/128 tokens): engine INT8 1.32-1.49x llama.cpp
+  Q8_0, FP16 1.11-1.27x F16, Q4_K_M 6-14% ahead of INT8 at worse PPL (F23). Grid
+  barrier 0.57 us vs graphed kernel boundary 0.68 us (F22); persistent GEMV chain with
+  next-weight prefetch: 0.4-0.7 us/op over the same code unpersisted, ~0 over the
+  tuned GEMV (F24). Megakernel deprioritised. Next: INT4 GEMV (group 128) vs Q4_K_M
+  and Marlin, on both models.
+- 2026-12-21: Robustness checks. Long context: the engine's lead collapsed past 8k
+  tokens (0.43x at 32k) because decode attention merged one state per 64 positions
+  serially; now bounded splits (16) with an online softmax: lead holds to 32k (F25).
+  Memory: engines in one process were not freed and Windows spilled GPU memory to RAM
+  silently; load/quantization peaks cut (1.5B INT8 7.66 -> 5.14 GB), INT8 keeps one
+  weight copy; 1.5B results rerun (F23). Llama-3.2-1B runs (FP16 1.02-1.21x, INT8
+  1.14-1.23x llama.cpp). llama.cpp's Q8_0 matvecs equal ours on large matrices; its
+  loss is host round trip + unfused kernels; llama-bench is its best case (F26).
+  Next: write-up; INT8 group size; INT4 for speed.
+- 2026-12-21: Write-up (docs/STUDY.md, figures from bench/plots.py). Multi-token headroom
+  (F27) and speculative decoding (F28): 0.5B drafts accepted at high rate; llama.cpp's
+  speculative mode slower than plain on this GPU; a long-lived llama-server slows down
+  after a few requests (fresh process per prompt). Next: on-GPU speculative loop.
+- 2026-12-21: On-GPU speculative decoding (engine/speculative.py, F29): 1.5B + 0.5B draft
+  400 tok/s vs 310 plain. Pitfalls: attention scores of Qwen2 overflow fp16 (compute in
+  fp32); a K split must hold whole scale groups; Triton timings right after a new
+  constexpr value can include compilation (repeat the measurement).

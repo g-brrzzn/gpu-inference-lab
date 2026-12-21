@@ -1,0 +1,7 @@
+{
+  "what": "Best BLOCK_N per variant from the bench/persistent_chain.py runs of F24 (BLOCK_N 8, 16, 32; 96 steps). The per-n files hold only the last run.",
+  "us_per_step": {
+    "896":  {"graph": 4.87, "persist": 4.57, "prefetch": 4.14, "engine_gemv": 4.27, "block_n": {"graph": 8, "persist": 8, "prefetch": 8}},
+    "1536": {"graph": 10.68, "persist": 11.05, "prefetch": 10.27, "engine_gemv": 9.75, "block_n": {"graph": 16, "persist": 16, "prefetch": 16}}
+  }
+}

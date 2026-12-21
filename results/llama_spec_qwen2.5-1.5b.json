@@ -1,0 +1,245 @@
+{
+  "target": "Qwen2.5-1.5B-Instruct",
+  "draft": "Qwen2.5-0.5B-Instruct",
+  "quant": "q8_0",
+  "llama_cpp": "b13554",
+  "configs": {
+    "none": {
+      "cmd_extra": [],
+      "prompts": {
+        "chat_explain": {
+          "tokens": 256,
+          "tok_s": 204.5,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "chat_advice": {
+          "tokens": 256,
+          "tok_s": 189.9,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "code_write": {
+          "tokens": 256,
+          "tok_s": 204.1,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "code_fix": {
+          "tokens": 256,
+          "tok_s": 203.5,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "summarize": {
+          "tokens": 113,
+          "tok_s": 208.4,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "rewrite": {
+          "tokens": 103,
+          "tok_s": 194.4,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "math": {
+          "tokens": 256,
+          "tok_s": 206.6,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "list": {
+          "tokens": 143,
+          "tok_s": 205.7,
+          "draft_n": null,
+          "draft_accepted": null
+        }
+      },
+      "tok_s_all": 201.9
+    },
+    "draft_n4": {
+      "cmd_extra": [
+        "--spec-type",
+        "draft-simple",
+        "-md",
+        "E:\\Dev\\gpu-inference-lab\\models\\Qwen2.5-0.5B-Instruct-GGUF-local\\qwen2.5-0.5b-instruct-q8_0.gguf",
+        "-ngld",
+        "99",
+        "--spec-draft-n-max",
+        "4"
+      ],
+      "prompts": {
+        "chat_explain": {
+          "tokens": 231,
+          "tok_s": 110.2,
+          "draft_n": 368,
+          "draft_accepted": 138
+        },
+        "chat_advice": {
+          "tokens": 256,
+          "tok_s": 120.0,
+          "draft_n": 360,
+          "draft_accepted": 164
+        },
+        "code_write": {
+          "tokens": 256,
+          "tok_s": 165.4,
+          "draft_n": 256,
+          "draft_accepted": 190
+        },
+        "code_fix": {
+          "tokens": 256,
+          "tok_s": 138.8,
+          "draft_n": 318,
+          "draft_accepted": 175
+        },
+        "summarize": {
+          "tokens": 113,
+          "tok_s": 160.3,
+          "draft_n": 120,
+          "draft_accepted": 82
+        },
+        "rewrite": {
+          "tokens": 102,
+          "tok_s": 182.3,
+          "draft_n": 96,
+          "draft_accepted": 78
+        },
+        "math": {
+          "tokens": 256,
+          "tok_s": 166.6,
+          "draft_n": 262,
+          "draft_accepted": 189
+        },
+        "list": {
+          "tokens": 128,
+          "tok_s": 120.7,
+          "draft_n": 188,
+          "draft_accepted": 80
+        }
+      },
+      "tok_s_all": 139.2
+    },
+    "draft_n8": {
+      "cmd_extra": [
+        "--spec-type",
+        "draft-simple",
+        "-md",
+        "E:\\Dev\\gpu-inference-lab\\models\\Qwen2.5-0.5B-Instruct-GGUF-local\\qwen2.5-0.5b-instruct-q8_0.gguf",
+        "-ngld",
+        "99",
+        "--spec-draft-n-max",
+        "8"
+      ],
+      "prompts": {
+        "chat_explain": {
+          "tokens": 256,
+          "tok_s": 73.2,
+          "draft_n": 820,
+          "draft_accepted": 151
+        },
+        "chat_advice": {
+          "tokens": 256,
+          "tok_s": 95.0,
+          "draft_n": 630,
+          "draft_accepted": 176
+        },
+        "code_write": {
+          "tokens": 256,
+          "tok_s": 152.5,
+          "draft_n": 365,
+          "draft_accepted": 209
+        },
+        "code_fix": {
+          "tokens": 256,
+          "tok_s": 108.8,
+          "draft_n": 525,
+          "draft_accepted": 189
+        },
+        "summarize": {
+          "tokens": 113,
+          "tok_s": 139.1,
+          "draft_n": 176,
+          "draft_accepted": 90
+        },
+        "rewrite": {
+          "tokens": 103,
+          "tok_s": 180.2,
+          "draft_n": 112,
+          "draft_accepted": 88
+        },
+        "math": {
+          "tokens": 256,
+          "tok_s": 183.9,
+          "draft_n": 308,
+          "draft_accepted": 216
+        },
+        "list": {
+          "tokens": 128,
+          "tok_s": 94.5,
+          "draft_n": 320,
+          "draft_accepted": 87
+        }
+      },
+      "tok_s_all": 113.1
+    },
+    "ngram_simple": {
+      "cmd_extra": [
+        "--spec-type",
+        "ngram-simple"
+      ],
+      "prompts": {
+        "chat_explain": {
+          "tokens": 256,
+          "tok_s": 202.6,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "chat_advice": {
+          "tokens": 256,
+          "tok_s": 200.0,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "code_write": {
+          "tokens": 256,
+          "tok_s": 205.7,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "code_fix": {
+          "tokens": 256,
+          "tok_s": 191.8,
+          "draft_n": 48,
+          "draft_accepted": 0
+        },
+        "summarize": {
+          "tokens": 113,
+          "tok_s": 223.3,
+          "draft_n": 96,
+          "draft_accepted": 17
+        },
+        "rewrite": {
+          "tokens": 103,
+          "tok_s": 353.8,
+          "draft_n": 96,
+          "draft_accepted": 53
+        },
+        "math": {
+          "tokens": 256,
+          "tok_s": 206.4,
+          "draft_n": null,
+          "draft_accepted": null
+        },
+        "list": {
+          "tokens": 143,
+          "tok_s": 202.5,
+          "draft_n": null,
+          "draft_accepted": null
+        }
+      },
+      "tok_s_all": 208.4
+    }
+  }
+}

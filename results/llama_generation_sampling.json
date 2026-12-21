@@ -1,0 +1,8 @@
+{
+  "what": "llama.cpp real generation (llama-completion, greedy, --ignore-eos) with and without backend sampling, vs llama-bench, Qwen2.5-0.5B Q8_0 same-weights GGUF, flash attention on",
+  "llama_cpp": "b13554",
+  "llama_completion_n1500_c2048": {"default": [473.31, 482.31], "backend_sampling_-bs": [476.03, 440.32]},
+  "llama_completion_n256": {"default": [461.83, 480.07], "backend_sampling_-bs": [478.07, 474.33]},
+  "llama_bench_tg1500": 507.53,
+  "llama_bench_tg128_same_session_range": "555-559 (results/compare_quant.json)"
+}

@@ -1,0 +1,34 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct",
+  "dataset": "wikitext-2-raw-v1 test",
+  "ctx": 512,
+  "chunks": 40,
+  "configs": {
+    "triton_fp16": {
+      "backend": "triton",
+      "weights": "fp16",
+      "ppl": 9.0218,
+      "ppl_pm": 0.2347,
+      "scored_tokens": 10200,
+      "seconds": 127.9
+    },
+    "torch_fp16": {
+      "backend": "torch",
+      "weights": "fp16",
+      "ppl": 9.0218,
+      "ppl_pm": 0.2347,
+      "scored_tokens": 10200,
+      "seconds": 159.5,
+      "top1_agreement_vs_triton_fp16": 0.9976
+    },
+    "triton_int8_g128": {
+      "backend": "triton",
+      "weights": "int8",
+      "ppl": 9.0278,
+      "ppl_pm": 0.2348,
+      "scored_tokens": 10200,
+      "seconds": 945.8,
+      "top1_agreement_vs_triton_fp16": 0.9813
+    }
+  }
+}

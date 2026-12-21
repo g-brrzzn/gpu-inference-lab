@@ -1,0 +1,22 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch": "2.14.1+cu130",
+  "runs": [
+    {
+      "kernels": 100,
+      "eager_us_per_kernel": 8.34,
+      "graph_us_per_kernel": 1.75
+    },
+    {
+      "kernels": 400,
+      "eager_us_per_kernel": 8.25,
+      "graph_us_per_kernel": 1.16
+    },
+    {
+      "kernels": 1000,
+      "eager_us_per_kernel": 8.65,
+      "graph_us_per_kernel": 1.31
+    }
+  ]
+}

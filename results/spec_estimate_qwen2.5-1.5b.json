@@ -1,0 +1,94 @@
+{
+  "assumptions": {
+    "engine_int8_1.5b_tok_s": 311.7,
+    "engine_int8_0.5b_tok_s": 788.0,
+    "verify_cost_vs_one_token": 1.05,
+    "draft_cost": "k draft decode steps per verify step"
+  },
+  "rows": [
+    {
+      "source": "ngram",
+      "k": 2,
+      "tokens_per_step": 1.31,
+      "ms_per_step": 3.37,
+      "est_tok_s": 389
+    },
+    {
+      "source": "draft",
+      "k": 2,
+      "tokens_per_step": 2.584,
+      "ms_per_step": 5.91,
+      "est_tok_s": 437
+    },
+    {
+      "source": "hybrid",
+      "k": 2,
+      "tokens_per_step": 2.456,
+      "ms_per_step": 5.91,
+      "est_tok_s": 416
+    },
+    {
+      "source": "ngram",
+      "k": 4,
+      "tokens_per_step": 1.378,
+      "ms_per_step": 3.37,
+      "est_tok_s": 409
+    },
+    {
+      "source": "draft",
+      "k": 4,
+      "tokens_per_step": 3.808,
+      "ms_per_step": 8.44,
+      "est_tok_s": 451
+    },
+    {
+      "source": "hybrid",
+      "k": 4,
+      "tokens_per_step": 3.501,
+      "ms_per_step": 8.44,
+      "est_tok_s": 415
+    },
+    {
+      "source": "ngram",
+      "k": 6,
+      "tokens_per_step": 1.398,
+      "ms_per_step": 3.37,
+      "est_tok_s": 415
+    },
+    {
+      "source": "draft",
+      "k": 6,
+      "tokens_per_step": 4.68,
+      "ms_per_step": 10.98,
+      "est_tok_s": 426
+    },
+    {
+      "source": "hybrid",
+      "k": 6,
+      "tokens_per_step": 4.238,
+      "ms_per_step": 10.98,
+      "est_tok_s": 386
+    },
+    {
+      "source": "ngram",
+      "k": 8,
+      "tokens_per_step": 1.414,
+      "ms_per_step": 3.37,
+      "est_tok_s": 420
+    },
+    {
+      "source": "draft",
+      "k": 8,
+      "tokens_per_step": 5.148,
+      "ms_per_step": 13.52,
+      "est_tok_s": 381
+    },
+    {
+      "source": "hybrid",
+      "k": 8,
+      "tokens_per_step": 4.81,
+      "ms_per_step": 13.52,
+      "est_tok_s": 356
+    }
+  ]
+}

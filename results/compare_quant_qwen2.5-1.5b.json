@@ -1,0 +1,128 @@
+﻿[
+    {
+        "round":  1,
+        "runtime":  "llama.cpp f16",
+        "tok_s":  139.2,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "llama.cpp q8_0",
+        "tok_s":  249.2,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "llama.cpp q4_k_m",
+        "tok_s":  346.8,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "engine triton fp16",
+        "tok_s":  172.7,
+        "match":  "128/128"
+    },
+    {
+        "round":  1,
+        "runtime":  "engine triton int8",
+        "tok_s":  311.8,
+        "match":  "0/128"
+    },
+    {
+        "round":  1,
+        "runtime":  "exllamav3 8.0bpw",
+        "tok_s":  172.2,
+        "match":  "-"
+    },
+    {
+        "round":  1,
+        "runtime":  "exllamav3 4.0bpw",
+        "tok_s":  236.6,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "llama.cpp f16",
+        "tok_s":  138.6,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "llama.cpp q8_0",
+        "tok_s":  216.0,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "llama.cpp q4_k_m",
+        "tok_s":  344.6,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "engine triton fp16",
+        "tok_s":  172.6,
+        "match":  "128/128"
+    },
+    {
+        "round":  2,
+        "runtime":  "engine triton int8",
+        "tok_s":  311.6,
+        "match":  "0/128"
+    },
+    {
+        "round":  2,
+        "runtime":  "exllamav3 8.0bpw",
+        "tok_s":  162.1,
+        "match":  "-"
+    },
+    {
+        "round":  2,
+        "runtime":  "exllamav3 4.0bpw",
+        "tok_s":  260.5,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "llama.cpp f16",
+        "tok_s":  138.1,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "llama.cpp q8_0",
+        "tok_s":  214.6,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "llama.cpp q4_k_m",
+        "tok_s":  344.2,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "engine triton fp16",
+        "tok_s":  172.6,
+        "match":  "128/128"
+    },
+    {
+        "round":  3,
+        "runtime":  "engine triton int8",
+        "tok_s":  311.7,
+        "match":  "0/128"
+    },
+    {
+        "round":  3,
+        "runtime":  "exllamav3 8.0bpw",
+        "tok_s":  136.7,
+        "match":  "-"
+    },
+    {
+        "round":  3,
+        "runtime":  "exllamav3 4.0bpw",
+        "tok_s":  239.3,
+        "match":  "-"
+    }
+]

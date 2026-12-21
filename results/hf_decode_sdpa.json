@@ -1,0 +1,15 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct",
+  "dtype": "float16",
+  "attn": "sdpa",
+  "torch": "2.14.1+cu130",
+  "n_gen": 128,
+  "tok_s": 50.5,
+  "ms_per_token": 19.784,
+  "weight_bytes_per_token": 988065536,
+  "roofline_tok_s": 569,
+  "roofline_ms_per_token": 1.757,
+  "pct_of_roofline": 8.9,
+  "overhead_ms_per_token": 18.027,
+  "sample_output": " GPUs are fast at matrix multiplication for several reasons:\n\n1. Parallel processing: GPUs are designed to perform multiple operations simultaneously, which allows them to process multiple matrix multiplications at the same time. This is because GPUs have a large number of processing units, each capable of performing a single matrix multiplication operation.\n\n2. Vectorization: GPUs are optimized for vectorization, which is the process of processing data in parallel. Matrix multiplication is a vectorized operation, meaning that it can be performed on a single vector of data, rather than on individual matrix elements. This allows GPUs to perform matrix multiplications much faster than traditional CPUs.\n\n3. Cache efficiency"
+}
