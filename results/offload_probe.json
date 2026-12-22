@@ -1,0 +1,59 @@
+{
+ "h2d_gbps": {
+  "alone": 24.9,
+  "with_matmuls_running": 24.2
+ },
+ "matmul": [
+  {
+   "rows": 1,
+   "weight_gbps": 520.5,
+   "tflops": 0.52
+  },
+  {
+   "rows": 16,
+   "weight_gbps": 444.7,
+   "tflops": 7.11
+  },
+  {
+   "rows": 64,
+   "weight_gbps": 365.9,
+   "tflops": 23.42
+  },
+  {
+   "rows": 128,
+   "weight_gbps": 317.2,
+   "tflops": 40.6
+  },
+  {
+   "rows": 256,
+   "weight_gbps": 145.1,
+   "tflops": 37.14
+  },
+  {
+   "rows": 512,
+   "weight_gbps": 76.1,
+   "tflops": 38.94
+  },
+  {
+   "rows": 1024,
+   "weight_gbps": 37.1,
+   "tflops": 37.98
+  }
+ ],
+ "llama_cpp_cpu_only_qwen2.5-1.5b": {
+  "command": "llama-bench -ngl 0 -p 8,16 -n 32 -r 3 -t 6 with CUDA_VISIBLE_DEVICES=-1",
+  "q8_0": {
+   "gib": 1.53,
+   "pp8": 67.9,
+   "pp16": 87.17,
+   "tg32": 11.24
+  },
+  "q4_k_m": {
+   "mib": 934.69,
+   "pp8": 112.59,
+   "pp16": 143.4,
+   "tg32": 15.51
+  }
+ },
+ "ram": "one 16 GB DDR5-5200 module (single channel), 1.8 GB free during the run"
+}

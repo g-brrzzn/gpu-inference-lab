@@ -104,6 +104,11 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
 - [x] Drafting inside parallel sampling, from the other answers' text: 1.28-1.31x per
       token; a stopped vote of 8 takes about the time of one plain answer (F32). A draft
       model inside parallel sampling was not built: similar expected gain, more memory
+- [x] Models larger than VRAM by streaming weights: rejected here, 1.3x per pass over the
+      CPU (F33)
+- [x] 32-row passes: retuned kernel and one-kernel sampling, 11% faster step (F33)
+- [ ] Better guesses rather than more: about 31% of the rows of an 8 x 2 step are
+      thrown away (F32, F33)
 - [ ] Arithmetic sampling (arXiv 2210.15458) to spread the answers of a vote; needs about
       1000 problems to resolve the few points it may bring
 - [ ] Voting on a second task (multiple choice, code with tests)

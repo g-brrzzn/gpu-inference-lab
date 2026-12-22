@@ -17,8 +17,37 @@ same distribution as without drafting; a wrong guess only wastes its row.
 from __future__ import annotations
 
 import torch
+import triton
+import triton.language as tl
 
-from engine.speculative import BLOCK_M, MultiAttention, forward_tokens
+from engine.speculative import MAX_ROWS, MultiAttention, forward_tokens
+
+
+@triton.jit
+def _gumbel_max_kernel(LOGITS, SEED, BEST, WHERE, inv_t, V, CHUNK: tl.constexpr):
+    """Grid (rows, cdiv(V, CHUNK)): max and position of logits * inv_t + Gumbel noise over
+    one chunk of the vocabulary. Noise is Philox (tl.rand) keyed by SEED and the element."""
+    r = tl.program_id(0)
+    c = tl.program_id(1)
+    i = c * CHUNK + tl.arange(0, CHUNK)
+    ok = i < V
+    x = tl.load(LOGITS + r * V + i, mask=ok, other=float("-inf")).to(tl.float32) * inv_t
+    u = tl.maximum(tl.rand(tl.load(SEED), r * V + i), 1e-20)
+    x = tl.where(ok, x - tl.log(-tl.log(u)), float("-inf"))
+    o = r * tl.num_programs(1) + c
+    tl.store(BEST + o, tl.max(x, axis=0))
+    tl.store(WHERE + o, c * CHUNK + tl.argmax(x, axis=0))
+
+
+def gumbel_max(logits: torch.Tensor, seed: torch.Tensor, temperature: float) -> torch.Tensor:
+    """One sample per row from softmax(logits / temperature). logits [R, V] fp16; seed: int32
+    [1] on the GPU, to be changed by the caller between calls."""
+    R, V = logits.shape
+    chunks = triton.cdiv(V, 2048)
+    best = torch.empty(R, chunks, dtype=torch.float32, device=logits.device)
+    where = torch.empty(R, chunks, dtype=torch.int32, device=logits.device)
+    _gumbel_max_kernel[(R, chunks)](logits, seed, best, where, 1.0 / temperature, V, CHUNK=2048)
+    return where.gather(1, best.argmax(1, keepdim=True)).view(-1).long()
 
 
 class ParallelSampler:
@@ -26,7 +55,7 @@ class ParallelSampler:
                  stop_ids: tuple[int, ...] = ()):
         """stop_ids: tokens after which a sequence is frozen on the GPU (needed with
         draft > 0, where sequences advance at different rates)."""
-        assert n >= 1 and n * (1 + draft) <= BLOCK_M and eng.weights == "int8"
+        assert n >= 1 and n * (1 + draft) <= MAX_ROWS and eng.weights == "int8"
         assert draft == 0 or stop_ids
         cfg = eng.cfg
         self.eng, self.n, self.temperature, self.draft = eng, n, temperature, draft
@@ -42,11 +71,12 @@ class ParallelSampler:
         self.ar = torch.arange(1 + draft, device=dev)
         self.cols = torch.arange(C, device=dev)
         self.own = torch.eye(n, dtype=torch.long, device=dev).unsqueeze(-1)
+        self.seed = torch.randint(0, 2**30, (1,), dtype=torch.int32, device=dev)  # torch.manual_seed
         self.graph = None
 
     def _sample(self, logits: torch.Tensor) -> torch.Tensor:
-        u = torch.rand(logits.shape, device=logits.device, dtype=torch.float32).clamp_(1e-20, 1.0)
-        return (logits.float() / self.temperature - torch.log(-torch.log(u))).argmax(-1)
+        self.seed.add_(1)
+        return gumbel_max(logits.contiguous(), self.seed, self.temperature)
 
     def _propose(self) -> torch.Tensor:
         """[n, draft] guessed next tokens. Every place (answer o, column e) whose next
@@ -97,7 +127,8 @@ class ParallelSampler:
         self.done.zero_()
         if self.stop is not None:
             self.done.copy_(torch.isin(self.tok, self.stop))
-        self.limit.fill_(eng.max_ctx - 1 - self.draft)
+        # a step may pass the limit by `draft` tokens and then still write `draft` guesses
+        self.limit.fill_(eng.max_ctx - 1 - 2 * self.draft)
         self.prompt_len = L
         if self.graph is None:
             state = (self.tok, self.pos, self.kv, self.out, self.done)
@@ -125,7 +156,7 @@ class ParallelSampler:
         with {sequence index: tokens} of all finished sequences; returning True ends the
         run, and the unfinished sequences come back as they are (e.g. a decided vote)."""
         L = self.prompt_len
-        assert L + max_new + self.draft < self.eng.max_ctx
+        assert L + max_new + 2 * self.draft < self.eng.max_ctx
         self.limit.fill_(L + max_new)
         stops = set(stop_ids)
         finished: dict[int, list[int]] = {}

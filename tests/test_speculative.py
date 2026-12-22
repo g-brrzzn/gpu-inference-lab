@@ -20,7 +20,7 @@ DRAFT = ROOT / "models" / "Qwen2.5-0.5B-Instruct"
 have_models = (TARGET / "model.safetensors").exists() and (DRAFT / "model.safetensors").exists()
 
 
-@pytest.mark.parametrize("N,K,M", [(2048, 1536, 5), (1536, 8960, 9), (896, 4864, 2), (300, 896, 16), (1152, 896, 1)])
+@pytest.mark.parametrize("N,K,M", [(2048, 1536, 5), (1536, 8960, 9), (896, 4864, 2), (300, 896, 16), (1152, 896, 1), (2048, 1536, 32), (1536, 8960, 20)])
 @pytest.mark.parametrize("split", [1, 2])
 def test_mm_int8(N, K, M, split):
     torch.manual_seed(0)

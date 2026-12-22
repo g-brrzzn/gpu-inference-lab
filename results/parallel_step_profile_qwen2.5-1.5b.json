@@ -1,0 +1,17 @@
+{
+ "unit": "ms",
+ "parts_by_rows": {
+  "16": {
+   "forward": 5.145,
+   "forward_matmuls": 4.184,
+   "sampling": 0.391,
+   "guess_lookup": 0.104
+  },
+  "32": {
+   "forward": 6.474,
+   "forward_matmuls": 5.196,
+   "sampling": 0.752,
+   "guess_lookup": 0.11
+  }
+ }
+}

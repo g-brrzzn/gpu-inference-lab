@@ -23,7 +23,8 @@ import torch.nn.functional as F
 import triton
 import triton.language as tl
 
-BLOCK_M = 16  # tl.dot needs >= 16 rows: up to 16 tokens per pass
+BLOCK_M = 16   # tl.dot needs >= 16 rows, so passes up to 16 tokens are padded to it
+MAX_ROWS = 32  # wider passes are padded to 32, with their own launch configs
 
 
 @triton.jit
@@ -223,6 +224,19 @@ MM_CONFIGS: dict[tuple[int, int], tuple[int, int, int, int]] = {
     for k, v in (json.loads(_CFG_FILE.read_text()) if _CFG_FILE.exists() else {}).items()}
 
 
+# The same for passes of 17-32 rows, from bench/tune_mm_rows.py (16-row configs are up to
+# 2x slower there)
+_CFG_FILE_R32 = Path(__file__).with_name("mm_int8_configs_r32.json")
+MM_CONFIGS_R32: dict[tuple[int, int], tuple[int, int, int, int]] = {
+    tuple(map(int, k.split(","))): tuple(v)
+    for k, v in (json.loads(_CFG_FILE_R32.read_text()) if _CFG_FILE_R32.exists() else {}).items()}
+
+
+def _config(N: int, K: int, rows: int) -> tuple[int, int, int, int]:
+    wide = MM_CONFIGS_R32.get((N, K)) if rows > BLOCK_M else None
+    return wide or MM_CONFIGS.get((N, K)) or _default_config(N, K)
+
+
 def _default_config(N: int, K: int) -> tuple[int, int, int, int]:
     # enough programs to cover 48 SMs a few times over, split K when N is small
     bn = 32
@@ -235,14 +249,14 @@ def _default_config(N: int, K: int) -> tuple[int, int, int, int]:
 
 def mm_int8(x: torch.Tensor, q: torch.Tensor, s: torch.Tensor, out: torch.Tensor | None = None,
             config=None, res: torch.Tensor | None = None) -> torch.Tensor:
-    """x [M, K] fp16 (M <= 16), q [N, K] int8, s [N, K // G] fp16 -> [M, N] (fp16, or the
+    """x [M, K] fp16 (M <= 32), q [N, K] int8, s [N, K // G] fp16 -> [M, N] (fp16, or the
     fp32 `out` given when K is split, which the caller zeroes or fills with the residual).
     res: [M, N] fp16 added in the epilogue (unsplit K only); may be `out` itself."""
     M, K = x.shape
     N = q.shape[0]
     G = K // s.shape[1]
-    assert M <= BLOCK_M and G == 128 and x.is_contiguous()
-    bn, split, warps, stages = config or MM_CONFIGS.get((N, K)) or _default_config(N, K)
+    assert M <= MAX_ROWS and G == 128 and x.is_contiguous()
+    bn, split, warps, stages = config or _config(N, K, M)
     assert (K // G) % split == 0, "each K split must hold whole scale groups"
 
     if split > 1:
@@ -254,7 +268,8 @@ def mm_int8(x: torch.Tensor, q: torch.Tensor, s: torch.Tensor, out: torch.Tensor
     grid = (triton.cdiv(N, bn), split)
     assert res is None or split == 1
     _mm_int8_kernel[grid](x, q, s, out, res if res is not None else out, M, N, K, K // split,
-                          BLOCK_N=bn, GROUP=G, SPLIT_K=split, BM=BLOCK_M, HAS_RES=res is not None,
+                          BLOCK_N=bn, GROUP=G, SPLIT_K=split,
+                          BM=BLOCK_M if M <= BLOCK_M else MAX_ROWS, HAS_RES=res is not None,
                           num_warps=warps, num_stages=stages)
     return out
 
@@ -263,7 +278,7 @@ def _lin(x: torch.Tensor, wq, res: torch.Tensor | None = None) -> torch.Tensor:
     """x [T, K] fp16 @ INT8 weight (q, s) (+ res [T, N] fp16) -> [T, N] fp16."""
     q, s = wq
     N, K = q.shape
-    cfg = MM_CONFIGS.get((N, K)) or _default_config(N, K)
+    cfg = _config(N, K, x.shape[0])
     if cfg[1] > 1:
         out = res.float() if res is not None else torch.zeros(x.shape[0], N, dtype=torch.float32, device=x.device)
         return mm_int8(x.contiguous(), q, s, out, cfg).to(torch.float16)

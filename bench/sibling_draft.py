@@ -1,11 +1,11 @@
 """Speed of parallel answers with and without sibling drafting (short run).
 
 For the first GSM8K problems, 8 sampled answers per problem with engine.parallel at
-draft = 0 and draft = 1, alternating, after a warm-up. Reports ms per step (graph
+each number of guesses in --drafts, alternating, after a warm-up. Reports ms per step (graph
 replays), tokens per answer and step, and ms per token of one answer: the last is what
 drafting has to lower. Accuracy and time per problem are measured by bench/early_vote.py.
 
-Usage: python bench/sibling_draft.py [--model NAME] [--problems 12]
+Usage: python bench/sibling_draft.py [--model NAME] [--problems 12] [--drafts 0,1,3]
 Writes results/sibling_draft{suffix}.json.
 """
 
@@ -34,12 +34,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen2.5-1.5B-Instruct")
     ap.add_argument("--problems", type=int, default=12)
+    ap.add_argument("--drafts", default="0,1,3")
     args = ap.parse_args()
     torch.manual_seed(3)
     tok = AutoTokenizer.from_pretrained(model_dir(args.model))
     eng = Qwen2Engine(model_dir(args.model), max_ctx=1024, backend="triton", weights="int8")
     stop = (tok.eos_token_id,)
-    sms = {d: ParallelSampler(eng, 8, 0.7, draft=d, stop_ids=stop) for d in (0, 1)}
+    sms = {d: ParallelSampler(eng, 8, 0.7, draft=d, stop_ids=stop) for d in map(int, args.drafts.split(","))}
     tot = {d: [0.0, 0, 0] for d in sms}  # seconds, steps, tokens
     prompts = []
     for q in pd.read_parquet(DATA).iloc[:args.problems]["question"]:

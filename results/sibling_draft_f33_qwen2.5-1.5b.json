@@ -1,0 +1,18 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct",
+ "n_answers": 8,
+ "problems": 12,
+ "steps": 120,
+ "draft": {
+  "1": {
+   "ms_per_step": 4.858,
+   "tokens_per_answer_step": 1.371,
+   "ms_per_token_of_one_answer": 3.542
+  },
+  "3": {
+   "ms_per_step": 5.848,
+   "tokens_per_answer_step": 1.661,
+   "ms_per_token_of_one_answer": 3.522
+  }
+ }
+}

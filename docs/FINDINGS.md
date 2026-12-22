@@ -1104,3 +1104,46 @@ End to end, same problems and method as F31 (`bench/early_vote.py --draft 1`,
   vote costs roughly 1.5x the time, not 1.03x. No such measurement exists for the 3B.
 - Only for tasks whose answers can be compared (a number, a choice), and only one task
   was tested. Memory: 8 KV caches.
+
+## F33. Models larger than VRAM: rejected on this machine. Passes of 32 rows made 11% faster; 3 guesses per answer now tie with 1
+
+**Streaming a model that does not fit** (`bench/offload_probe.py`,
+`results/offload_probe.json`). The idea: read the weights that stay in RAM over PCIe and
+make each slow pass serve many drafted tokens of many answers. Set to go ahead only if it
+promised 2x over llama.cpp running that part on the CPU.
+
+- PCIe 4.0 x16 delivers 24.2 GB/s while the GPU multiplies. llama.cpp on the CPU alone
+  reads about 18 GB/s of weights (Qwen2.5-1.5B Q8_0, 11.2 tok/s). That is 1.3x per pass.
+- Drafting does not change the ratio for one answer: on the CPU 8 tokens already cost
+  about as much as one (pp8 68-83 tok/s against 9-11 tok/s for single tokens).
+- The machine has one 16 GB memory module with 1.8 GB free, so there is little room to
+  hold such a model. The CPU figures are noisy for the same reason.
+- With one answer the idea is also taken: SpecExec (arXiv 2406.02532), SubSpec (arXiv
+  2509.18344).
+
+A machine with more memory, or a comparison at 64 or more rows, where the CPU runs out of
+arithmetic, could come out differently; neither was measured.
+
+**Room left in VRAM.** The same probe reaches about 40 TFLOP/s in FP16 matmuls (cuBLAS)
+and still reads weights at 317 GB/s with 128 rows. The engine's 8 answers with one guess
+do about 10 TFLOP/s, 7 of them on tokens that are kept. The INT8 kernel was losing speed
+above 16 rows, with launch configs tuned at 16:
+
+| Change (1.5B) | Before | After |
+|---|---|---|
+| Matmuls of a 32-row step, configs tuned at 32 rows (`bench/tune_mm_rows.py`) | 5.76 ms | 4.34 ms |
+| of which the LM head | 0.93 ms | 0.47 ms |
+| Whole step, 8 answers, 3 guesses (32 rows) | 6.61 ms | 5.85 ms |
+| Whole step, 8 answers, 1 guess (16 rows) | 5.07 ms | 4.86 ms |
+
+The step also gains from sampling in one kernel (`gumbel_max`, Philox noise, checked
+against softmax probabilities in the tests): PyTorch's version took 0.39 ms at 16 rows
+and 0.75 ms at 32 (`bench/parallel_step_profile.py`).
+
+ms per token of one answer (`results/sibling_draft_f33_qwen2.5-1.5b.json`): 1 guess 3.54,
+3 guesses 3.52. Before the changes 3 guesses lost, 3.89 against 3.66. One guess stays the
+default. F32's end-to-end times were not rerun with the faster step.
+
+**Bug fixed:** with guesses, a sequence at the very end of the context could write past
+the buffer (the bound allowed for one overrun of `draft` tokens, not two). F32's runs
+stopped far from it. `test_drafting_stays_inside_the_context` covers it.

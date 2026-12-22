@@ -79,3 +79,8 @@ baselines that differ from ours. Sources were read on 2026-12-21; arXiv items ma
 - More diverse samples for the same vote: arithmetic sampling, arXiv 2210.15458.
 - Whole speculative cycles in one CUDA graph also exist on server GPUs (HeadStart, arXiv
   2612.06227).
+- Splitting GPU concurrency between parallel branches and speculation: "Faster and Better
+  LLMs via Latency-Aware Test-Time Scaling", arXiv 2505.19634. Close to F32's trade-off.
+- A draft that reads part of the target's own weight bits: SPEQ, arXiv 2510.18525.
+- Small model with many samples against a larger one, at equal compute rather than equal
+  time: Hassid et al., arXiv 2404.00725.
