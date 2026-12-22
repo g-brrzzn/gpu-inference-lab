@@ -111,6 +111,10 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       thrown away (F32, F33)
 - [ ] Arithmetic sampling (arXiv 2210.15458) to spread the answers of a vote; needs about
       1000 problems to resolve the few points it may bring
+- [x] Rival check, 7B Q4_K_M answering once: slower by 1.6-3.7x, 3-5 points higher on 100
+      problems, not resolved (F34)
+- [ ] The same check on enough problems to resolve 3 points (about 1000), and llama.cpp
+      running 8 parallel answers
 - [ ] Voting on a second task (multiple choice, code with tests)
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)
 - [ ] Write-up with plots; every claim tied to a script and a results file

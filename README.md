@@ -122,6 +122,9 @@ draft model; F32), the same stopped vote of 8 takes about the time of one plain 
 | Qwen2.5-3B INT8 (250 problems) | 84.8%, 2.08 s | **89.2%, 1.93 s** |
 
 One answer can be sped up by a draft model as well (F29), which this comparison leaves out.
+Against Qwen2.5-7B Q4_K_M answering once in llama.cpp, on 100 of these problems (F34): 7B
+93% in 3.0-4.2 s, 3B vote 90% in 1.9 s, 1.5B vote 88% in 1.1 s; the accuracy differences
+are within the sampling error.
 
 ### Why the engine is faster, and how fair the comparison is (F26)
 

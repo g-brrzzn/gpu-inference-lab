@@ -68,3 +68,7 @@ use the default cache under the user profile on `C:`.
 Added for F30: `models/Qwen2.5-3B-Instruct` (`hf download Qwen/Qwen2.5-3B-Instruct`,
 two safetensors shards) and `.cache/data/gsm8k_test.parquet` (`openai/gsm8k`, file
 `main/test-00000-of-00001.parquet`, dataset repo).
+
+Added for F34: `models/Qwen2.5-7B-Instruct-GGUF` (`hf download
+Qwen/Qwen2.5-7B-Instruct-GGUF --include "qwen2.5-7b-instruct-q4_k_m*"`, two parts; llama.cpp
+is given the first).

@@ -208,3 +208,5 @@ Short dated entries: what was done, what was learned, what is next.
 - 2026-12-22: Weight streaming for models larger than VRAM rejected by estimate; 32-row
   passes retuned, sampling in one kernel (F33). Launch configs depend on the row count:
   retune when the rows change.
+- 2026-12-22: 7B Q4_K_M rival check (F34). llama-server speed swings 4x between requests:
+  store tokens and speeds, and report a floor next to the served time.

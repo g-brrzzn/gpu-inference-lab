@@ -1147,3 +1147,31 @@ default. F32's end-to-end times were not rerun with the faster step.
 **Bug fixed:** with guesses, a sequence at the very end of the context could write past
 the buffer (the bound allowed for one overrun of `draft` tokens, not two). F32's runs
 stopped far from it. `test_drafting_stays_inside_the_context` covers it.
+
+## F34. Against a 4-bit 7B answering once: the votes are 1.6-3.7x faster, the 7B is probably a little more accurate
+
+The strongest objection to F30-F32: instead of voting with a small model, run a larger
+one compressed to fit. Qwen2.5-7B-Instruct Q4_K_M (official GGUF, 4.7 GB) in llama.cpp,
+one greedy answer, on 100 of the problems of F32 (GSM8K test 300-399), with the same
+prompt, cap and answer extraction (`bench/llama_gsm8k.py`,
+`results/llama_gsm8k_qwen2.5-7b_q4_k_m.json`). The votes are F32's stored runs.
+
+| Method, same 100 problems | Accuracy | Seconds per problem | Only it right / only the 7B right |
+|---|---|---|---|
+| 7B Q4_K_M, 1 answer | 93% (std. err. 2.6) | 4.2 (3.0 at the fastest) | |
+| 3B INT8, 1 answer | 85% | 2.12 | 4 / 12 |
+| **3B INT8, 3 of 8 agree** | **90%** | **1.93** | 4 / 7 |
+| **1.5B INT8, 3 of 8 agree** | **88%** | **1.12** | 4 / 9 |
+| 1.5B INT8, 1 answer | 76% | 1.09 | 5 / 22 |
+
+- **Time of the 7B.** 4.2 s uses llama-bench's 79 tok/s; as served the mean was 4.8 s,
+  with requests between 24 and 101 tok/s (the slowdown of F28). 3.0 s is a floor: every
+  token at the fastest request's speed and no prompt time. Against that floor the 3B
+  vote is 1.6x and the 1.5B vote 2.7x faster; against 4.2 s, 2.2x and 3.7x.
+- **Accuracy.** The 7B leads by 3 and 5 points. 100 problems do not resolve that (sign
+  test p = 0.55 and 0.27), and it should not be read as a tie. It does beat one answer
+  of the 1.5B (p = 0.002).
+- The votes are therefore not replaced by the larger model: they are faster points below
+  it. They do not replace it either when only accuracy counts.
+- The runtimes differ: the engine has no 4-bit weights, so part of the time gap is the
+  runtime, and the 7B with a draft model would be faster. Neither was measured.

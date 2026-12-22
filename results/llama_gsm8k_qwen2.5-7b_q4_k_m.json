@@ -1,0 +1,1015 @@
+{
+ "name": "qwen2.5-7b_q4_k_m",
+ "first": 300,
+ "problems": 100,
+ "llama_bench_tok_s": 79.0,
+ "accuracy": 0.93,
+ "std_err": 0.0255,
+ "mean_tokens": 302.78,
+ "mean_wall_s": 4.802,
+ "mean_bench_s": 4.182,
+ "mean_fastest_s": 3.007,
+ "max_server_tok_s": 100.7,
+ "rows": [
+  {
+   "i": 300,
+   "gold": 78.0,
+   "answer": 78.0,
+   "tokens": 202,
+   "server_tok_s": 77.2,
+   "wall_s": 3.202,
+   "bench_s": 3.041,
+   "fastest_s": 2.006
+  },
+  {
+   "i": 301,
+   "gold": 8.0,
+   "answer": 8.0,
+   "tokens": 248,
+   "server_tok_s": 31.6,
+   "wall_s": 7.903,
+   "bench_s": 3.198,
+   "fastest_s": 2.463
+  },
+  {
+   "i": 302,
+   "gold": 15.0,
+   "answer": 15.0,
+   "tokens": 228,
+   "server_tok_s": 25.6,
+   "wall_s": 8.944,
+   "bench_s": 2.964,
+   "fastest_s": 2.264
+  },
+  {
+   "i": 303,
+   "gold": 1300.0,
+   "answer": 1300.0,
+   "tokens": 512,
+   "server_tok_s": 91.0,
+   "wall_s": 5.692,
+   "bench_s": 6.547,
+   "fastest_s": 5.084
+  },
+  {
+   "i": 304,
+   "gold": 3200.0,
+   "answer": 3200.0,
+   "tokens": 358,
+   "server_tok_s": 77.9,
+   "wall_s": 4.652,
+   "bench_s": 4.582,
+   "fastest_s": 3.555
+  },
+  {
+   "i": 305,
+   "gold": 4.0,
+   "answer": 4.0,
+   "tokens": 220,
+   "server_tok_s": 42.6,
+   "wall_s": 5.607,
+   "bench_s": 3.247,
+   "fastest_s": 2.185
+  },
+  {
+   "i": 306,
+   "gold": 10.0,
+   "answer": 5.0,
+   "tokens": 324,
+   "server_tok_s": 61.1,
+   "wall_s": 5.611,
+   "bench_s": 4.419,
+   "fastest_s": 3.217
+  },
+  {
+   "i": 307,
+   "gold": 16.0,
+   "answer": 16.0,
+   "tokens": 364,
+   "server_tok_s": 76.3,
+   "wall_s": 5.01,
+   "bench_s": 4.841,
+   "fastest_s": 3.615
+  },
+  {
+   "i": 308,
+   "gold": 6.0,
+   "answer": 6.0,
+   "tokens": 297,
+   "server_tok_s": 60.1,
+   "wall_s": 5.042,
+   "bench_s": 3.868,
+   "fastest_s": 2.949
+  },
+  {
+   "i": 309,
+   "gold": 8.0,
+   "answer": 8.0,
+   "tokens": 254,
+   "server_tok_s": 83.1,
+   "wall_s": 3.187,
+   "bench_s": 3.344,
+   "fastest_s": 2.522
+  },
+  {
+   "i": 310,
+   "gold": 2050.0,
+   "answer": 2050.0,
+   "tokens": 456,
+   "server_tok_s": 79.3,
+   "wall_s": 5.897,
+   "bench_s": 5.897,
+   "fastest_s": 4.528
+  },
+  {
+   "i": 311,
+   "gold": 91.0,
+   "answer": 91.0,
+   "tokens": 223,
+   "server_tok_s": 100.7,
+   "wall_s": 2.253,
+   "bench_s": 2.858,
+   "fastest_s": 2.214
+  },
+  {
+   "i": 312,
+   "gold": 32.0,
+   "answer": 32.0,
+   "tokens": 183,
+   "server_tok_s": 90.0,
+   "wall_s": 2.065,
+   "bench_s": 2.35,
+   "fastest_s": 1.817
+  },
+  {
+   "i": 313,
+   "gold": 120000.0,
+   "answer": 120000.0,
+   "tokens": 333,
+   "server_tok_s": 74.9,
+   "wall_s": 4.489,
+   "bench_s": 4.26,
+   "fastest_s": 3.307
+  },
+  {
+   "i": 314,
+   "gold": 30.0,
+   "answer": 30.0,
+   "tokens": 353,
+   "server_tok_s": 100.4,
+   "wall_s": 3.556,
+   "bench_s": 4.506,
+   "fastest_s": 3.505
+  },
+  {
+   "i": 315,
+   "gold": 14.0,
+   "answer": 14.0,
+   "tokens": 323,
+   "server_tok_s": 77.7,
+   "wall_s": 4.197,
+   "bench_s": 4.13,
+   "fastest_s": 3.208
+  },
+  {
+   "i": 316,
+   "gold": 156.0,
+   "answer": 156.0,
+   "tokens": 353,
+   "server_tok_s": 57.4,
+   "wall_s": 6.224,
+   "bench_s": 4.515,
+   "fastest_s": 3.505
+  },
+  {
+   "i": 317,
+   "gold": 12.0,
+   "answer": 12.0,
+   "tokens": 313,
+   "server_tok_s": 59.0,
+   "wall_s": 6.372,
+   "bench_s": 5.019,
+   "fastest_s": 3.108
+  },
+  {
+   "i": 318,
+   "gold": 123.0,
+   "answer": 123.0,
+   "tokens": 317,
+   "server_tok_s": 77.5,
+   "wall_s": 4.131,
+   "bench_s": 4.046,
+   "fastest_s": 3.148
+  },
+  {
+   "i": 319,
+   "gold": 15.0,
+   "answer": 15.0,
+   "tokens": 249,
+   "server_tok_s": 70.3,
+   "wall_s": 3.579,
+   "bench_s": 3.192,
+   "fastest_s": 2.473
+  },
+  {
+   "i": 320,
+   "gold": 8.0,
+   "answer": 8.0,
+   "tokens": 301,
+   "server_tok_s": 78.8,
+   "wall_s": 4.394,
+   "bench_s": 4.389,
+   "fastest_s": 2.989
+  },
+  {
+   "i": 321,
+   "gold": 1.0,
+   "answer": 1.0,
+   "tokens": 147,
+   "server_tok_s": 99.5,
+   "wall_s": 1.976,
+   "bench_s": 2.359,
+   "fastest_s": 1.46
+  },
+  {
+   "i": 322,
+   "gold": 9.0,
+   "answer": 51.0,
+   "tokens": 404,
+   "server_tok_s": 94.6,
+   "wall_s": 4.394,
+   "bench_s": 5.237,
+   "fastest_s": 4.012
+  },
+  {
+   "i": 323,
+   "gold": 75.0,
+   "answer": 75.0,
+   "tokens": 321,
+   "server_tok_s": 100.1,
+   "wall_s": 3.421,
+   "bench_s": 4.267,
+   "fastest_s": 3.188
+  },
+  {
+   "i": 324,
+   "gold": 14.0,
+   "answer": 14.0,
+   "tokens": 195,
+   "server_tok_s": 88.1,
+   "wall_s": 2.273,
+   "bench_s": 2.508,
+   "fastest_s": 1.936
+  },
+  {
+   "i": 325,
+   "gold": 224000.0,
+   "answer": 224000.0,
+   "tokens": 480,
+   "server_tok_s": 87.8,
+   "wall_s": 5.534,
+   "bench_s": 6.12,
+   "fastest_s": 4.767
+  },
+  {
+   "i": 326,
+   "gold": 14.0,
+   "answer": 14.0,
+   "tokens": 285,
+   "server_tok_s": 96.9,
+   "wall_s": 4.068,
+   "bench_s": 4.728,
+   "fastest_s": 2.83
+  },
+  {
+   "i": 327,
+   "gold": 31.0,
+   "answer": 31.0,
+   "tokens": 312,
+   "server_tok_s": 93.1,
+   "wall_s": 5.004,
+   "bench_s": 5.599,
+   "fastest_s": 3.098
+  },
+  {
+   "i": 328,
+   "gold": 2.0,
+   "answer": 2.0,
+   "tokens": 280,
+   "server_tok_s": 98.1,
+   "wall_s": 2.908,
+   "bench_s": 3.58,
+   "fastest_s": 2.781
+  },
+  {
+   "i": 329,
+   "gold": 14.0,
+   "answer": 14.0,
+   "tokens": 188,
+   "server_tok_s": 99.4,
+   "wall_s": 1.931,
+   "bench_s": 2.419,
+   "fastest_s": 1.867
+  },
+  {
+   "i": 330,
+   "gold": 31.0,
+   "answer": 31.0,
+   "tokens": 272,
+   "server_tok_s": 99.0,
+   "wall_s": 2.818,
+   "bench_s": 3.488,
+   "fastest_s": 2.701
+  },
+  {
+   "i": 331,
+   "gold": 8400.0,
+   "answer": 8400.0,
+   "tokens": 475,
+   "server_tok_s": 68.6,
+   "wall_s": 7.141,
+   "bench_s": 6.209,
+   "fastest_s": 4.717
+  },
+  {
+   "i": 332,
+   "gold": 44.0,
+   "answer": 44.0,
+   "tokens": 283,
+   "server_tok_s": 64.8,
+   "wall_s": 4.512,
+   "bench_s": 3.722,
+   "fastest_s": 2.81
+  },
+  {
+   "i": 333,
+   "gold": 100.0,
+   "answer": 100.0,
+   "tokens": 301,
+   "server_tok_s": 52.1,
+   "wall_s": 5.871,
+   "bench_s": 3.906,
+   "fastest_s": 2.989
+  },
+  {
+   "i": 334,
+   "gold": 6.0,
+   "answer": 6.0,
+   "tokens": 225,
+   "server_tok_s": 90.9,
+   "wall_s": 2.53,
+   "bench_s": 2.889,
+   "fastest_s": 2.234
+  },
+  {
+   "i": 335,
+   "gold": 310.0,
+   "answer": 310.0,
+   "tokens": 236,
+   "server_tok_s": 88.2,
+   "wall_s": 2.751,
+   "bench_s": 3.03,
+   "fastest_s": 2.344
+  },
+  {
+   "i": 336,
+   "gold": 72.0,
+   "answer": 72.0,
+   "tokens": 275,
+   "server_tok_s": 39.2,
+   "wall_s": 8.145,
+   "bench_s": 4.612,
+   "fastest_s": 2.731
+  },
+  {
+   "i": 337,
+   "gold": 1.0,
+   "answer": 1.0,
+   "tokens": 176,
+   "server_tok_s": 54.6,
+   "wall_s": 4.213,
+   "bench_s": 3.22,
+   "fastest_s": 1.748
+  },
+  {
+   "i": 338,
+   "gold": 60.0,
+   "answer": 60.0,
+   "tokens": 261,
+   "server_tok_s": 32.9,
+   "wall_s": 8.088,
+   "bench_s": 3.443,
+   "fastest_s": 2.592
+  },
+  {
+   "i": 339,
+   "gold": 160.0,
+   "answer": 160.0,
+   "tokens": 417,
+   "server_tok_s": 45.9,
+   "wall_s": 9.155,
+   "bench_s": 5.351,
+   "fastest_s": 4.141
+  },
+  {
+   "i": 340,
+   "gold": 4.0,
+   "answer": 3.0,
+   "tokens": 312,
+   "server_tok_s": 84.3,
+   "wall_s": 3.79,
+   "bench_s": 4.015,
+   "fastest_s": 3.098
+  },
+  {
+   "i": 341,
+   "gold": 260.0,
+   "answer": 260.0,
+   "tokens": 488,
+   "server_tok_s": 89.7,
+   "wall_s": 5.506,
+   "bench_s": 6.228,
+   "fastest_s": 4.846
+  },
+  {
+   "i": 342,
+   "gold": 87.0,
+   "answer": 87.0,
+   "tokens": 233,
+   "server_tok_s": 97.6,
+   "wall_s": 2.441,
+   "bench_s": 2.992,
+   "fastest_s": 2.314
+  },
+  {
+   "i": 343,
+   "gold": 180000.0,
+   "answer": 180000.0,
+   "tokens": 336,
+   "server_tok_s": 59.6,
+   "wall_s": 5.876,
+   "bench_s": 4.49,
+   "fastest_s": 3.337
+  },
+  {
+   "i": 344,
+   "gold": 2.0,
+   "answer": 2.0,
+   "tokens": 214,
+   "server_tok_s": 90.1,
+   "wall_s": 2.444,
+   "bench_s": 2.76,
+   "fastest_s": 2.125
+  },
+  {
+   "i": 345,
+   "gold": 310.0,
+   "answer": 310.0,
+   "tokens": 214,
+   "server_tok_s": 47.7,
+   "wall_s": 5.365,
+   "bench_s": 3.598,
+   "fastest_s": 2.125
+  },
+  {
+   "i": 346,
+   "gold": 9.0,
+   "answer": 9.0,
+   "tokens": 300,
+   "server_tok_s": 78.6,
+   "wall_s": 4.358,
+   "bench_s": 4.327,
+   "fastest_s": 2.979
+  },
+  {
+   "i": 347,
+   "gold": 36.0,
+   "answer": 36.0,
+   "tokens": 192,
+   "server_tok_s": 96.0,
+   "wall_s": 3.003,
+   "bench_s": 3.429,
+   "fastest_s": 1.907
+  },
+  {
+   "i": 348,
+   "gold": 10.0,
+   "answer": 10.0,
+   "tokens": 243,
+   "server_tok_s": 51.8,
+   "wall_s": 5.582,
+   "bench_s": 3.952,
+   "fastest_s": 2.413
+  },
+  {
+   "i": 349,
+   "gold": 2640.0,
+   "answer": 2640.0,
+   "tokens": 321,
+   "server_tok_s": 52.2,
+   "wall_s": 6.289,
+   "bench_s": 4.204,
+   "fastest_s": 3.188
+  },
+  {
+   "i": 350,
+   "gold": 8.0,
+   "answer": 8.0,
+   "tokens": 284,
+   "server_tok_s": 78.3,
+   "wall_s": 3.824,
+   "bench_s": 3.781,
+   "fastest_s": 2.82
+  },
+  {
+   "i": 351,
+   "gold": 10.0,
+   "answer": 10.0,
+   "tokens": 305,
+   "server_tok_s": 85.3,
+   "wall_s": 3.654,
+   "bench_s": 3.911,
+   "fastest_s": 3.029
+  },
+  {
+   "i": 352,
+   "gold": 21.0,
+   "answer": 21.0,
+   "tokens": 260,
+   "server_tok_s": 97.5,
+   "wall_s": 2.702,
+   "bench_s": 3.326,
+   "fastest_s": 2.582
+  },
+  {
+   "i": 353,
+   "gold": 20.0,
+   "answer": 20.0,
+   "tokens": 371,
+   "server_tok_s": 95.7,
+   "wall_s": 4.008,
+   "bench_s": 4.827,
+   "fastest_s": 3.684
+  },
+  {
+   "i": 354,
+   "gold": 45.0,
+   "answer": 45.0,
+   "tokens": 354,
+   "server_tok_s": 96.0,
+   "wall_s": 3.759,
+   "bench_s": 4.529,
+   "fastest_s": 3.515
+  },
+  {
+   "i": 355,
+   "gold": 34.0,
+   "answer": 34.0,
+   "tokens": 255,
+   "server_tok_s": 75.8,
+   "wall_s": 3.406,
+   "bench_s": 3.27,
+   "fastest_s": 2.532
+  },
+  {
+   "i": 356,
+   "gold": 21.0,
+   "answer": 21.0,
+   "tokens": 343,
+   "server_tok_s": 57.4,
+   "wall_s": 6.107,
+   "bench_s": 4.484,
+   "fastest_s": 3.406
+  },
+  {
+   "i": 357,
+   "gold": 2.0,
+   "answer": 2.0,
+   "tokens": 510,
+   "server_tok_s": 86.1,
+   "wall_s": 5.973,
+   "bench_s": 6.501,
+   "fastest_s": 5.065
+  },
+  {
+   "i": 358,
+   "gold": 20.0,
+   "answer": 20.0,
+   "tokens": 286,
+   "server_tok_s": 100.1,
+   "wall_s": 2.976,
+   "bench_s": 3.738,
+   "fastest_s": 2.84
+  },
+  {
+   "i": 359,
+   "gold": 4.0,
+   "answer": 4.0,
+   "tokens": 358,
+   "server_tok_s": 81.5,
+   "wall_s": 4.507,
+   "bench_s": 4.643,
+   "fastest_s": 3.555
+  },
+  {
+   "i": 360,
+   "gold": 25.0,
+   "answer": 25.0,
+   "tokens": 246,
+   "server_tok_s": 69.8,
+   "wall_s": 3.553,
+   "bench_s": 3.146,
+   "fastest_s": 2.443
+  },
+  {
+   "i": 361,
+   "gold": 20.0,
+   "answer": 20.0,
+   "tokens": 451,
+   "server_tok_s": 99.4,
+   "wall_s": 4.587,
+   "bench_s": 5.758,
+   "fastest_s": 4.479
+  },
+  {
+   "i": 362,
+   "gold": 23.0,
+   "answer": 23.0,
+   "tokens": 414,
+   "server_tok_s": 99.9,
+   "wall_s": 4.204,
+   "bench_s": 5.285,
+   "fastest_s": 4.111
+  },
+  {
+   "i": 363,
+   "gold": 6.0,
+   "answer": 6.0,
+   "tokens": 400,
+   "server_tok_s": 82.7,
+   "wall_s": 4.881,
+   "bench_s": 5.106,
+   "fastest_s": 3.972
+  },
+  {
+   "i": 364,
+   "gold": 49.0,
+   "answer": 49.0,
+   "tokens": 239,
+   "server_tok_s": 100.0,
+   "wall_s": 3.09,
+   "bench_s": 3.721,
+   "fastest_s": 2.373
+  },
+  {
+   "i": 365,
+   "gold": 18.0,
+   "answer": 18.0,
+   "tokens": 151,
+   "server_tok_s": 99.7,
+   "wall_s": 1.557,
+   "bench_s": 1.944,
+   "fastest_s": 1.5
+  },
+  {
+   "i": 366,
+   "gold": 9.0,
+   "answer": 9.0,
+   "tokens": 296,
+   "server_tok_s": 99.4,
+   "wall_s": 3.018,
+   "bench_s": 3.787,
+   "fastest_s": 2.939
+  },
+  {
+   "i": 367,
+   "gold": 19.0,
+   "answer": 19.0,
+   "tokens": 438,
+   "server_tok_s": 97.7,
+   "wall_s": 5.314,
+   "bench_s": 6.364,
+   "fastest_s": 4.35
+  },
+  {
+   "i": 368,
+   "gold": 18.0,
+   "answer": 18.0,
+   "tokens": 331,
+   "server_tok_s": 99.5,
+   "wall_s": 3.394,
+   "bench_s": 4.24,
+   "fastest_s": 3.287
+  },
+  {
+   "i": 369,
+   "gold": 1198.0,
+   "answer": 1198.0,
+   "tokens": 407,
+   "server_tok_s": 96.1,
+   "wall_s": 4.553,
+   "bench_s": 5.466,
+   "fastest_s": 4.042
+  },
+  {
+   "i": 370,
+   "gold": 320.0,
+   "answer": 320.0,
+   "tokens": 178,
+   "server_tok_s": 99.6,
+   "wall_s": 1.851,
+   "bench_s": 2.312,
+   "fastest_s": 1.768
+  },
+  {
+   "i": 371,
+   "gold": 50.0,
+   "answer": 50.0,
+   "tokens": 292,
+   "server_tok_s": 54.8,
+   "wall_s": 6.226,
+   "bench_s": 4.607,
+   "fastest_s": 2.9
+  },
+  {
+   "i": 372,
+   "gold": 5.0,
+   "answer": 5.0,
+   "tokens": 278,
+   "server_tok_s": 62.2,
+   "wall_s": 4.928,
+   "bench_s": 3.981,
+   "fastest_s": 2.761
+  },
+  {
+   "i": 373,
+   "gold": 240000.0,
+   "answer": 240000.0,
+   "tokens": 286,
+   "server_tok_s": 40.3,
+   "wall_s": 7.954,
+   "bench_s": 4.473,
+   "fastest_s": 2.84
+  },
+  {
+   "i": 374,
+   "gold": 45.0,
+   "answer": 45.0,
+   "tokens": 306,
+   "server_tok_s": 72.1,
+   "wall_s": 4.283,
+   "bench_s": 3.909,
+   "fastest_s": 3.039
+  },
+  {
+   "i": 375,
+   "gold": 48.0,
+   "answer": 48.0,
+   "tokens": 216,
+   "server_tok_s": 46.7,
+   "wall_s": 4.845,
+   "bench_s": 2.963,
+   "fastest_s": 2.145
+  },
+  {
+   "i": 376,
+   "gold": 15.0,
+   "answer": 15.0,
+   "tokens": 274,
+   "server_tok_s": 100.7,
+   "wall_s": 3.334,
+   "bench_s": 4.08,
+   "fastest_s": 2.721
+  },
+  {
+   "i": 377,
+   "gold": 50.0,
+   "answer": 50.0,
+   "tokens": 324,
+   "server_tok_s": 60.5,
+   "wall_s": 5.496,
+   "bench_s": 4.25,
+   "fastest_s": 3.217
+  },
+  {
+   "i": 378,
+   "gold": 15.0,
+   "answer": 15.0,
+   "tokens": 274,
+   "server_tok_s": 57.4,
+   "wall_s": 4.905,
+   "bench_s": 3.606,
+   "fastest_s": 2.721
+  },
+  {
+   "i": 379,
+   "gold": 21.0,
+   "answer": 21.0,
+   "tokens": 177,
+   "server_tok_s": 87.9,
+   "wall_s": 2.89,
+   "bench_s": 3.102,
+   "fastest_s": 1.758
+  },
+  {
+   "i": 380,
+   "gold": 803.0,
+   "answer": 760.42,
+   "tokens": 502,
+   "server_tok_s": 51.8,
+   "wall_s": 10.858,
+   "bench_s": 7.526,
+   "fastest_s": 4.985
+  },
+  {
+   "i": 381,
+   "gold": 67.0,
+   "answer": 67.0,
+   "tokens": 430,
+   "server_tok_s": 41.0,
+   "wall_s": 11.363,
+   "bench_s": 6.34,
+   "fastest_s": 4.27
+  },
+  {
+   "i": 382,
+   "gold": 350.0,
+   "answer": 350.0,
+   "tokens": 322,
+   "server_tok_s": 87.4,
+   "wall_s": 4.818,
+   "bench_s": 5.208,
+   "fastest_s": 3.198
+  },
+  {
+   "i": 383,
+   "gold": 2.0,
+   "answer": 18.0,
+   "tokens": 512,
+   "server_tok_s": 80.3,
+   "wall_s": 6.585,
+   "bench_s": 6.684,
+   "fastest_s": 5.084
+  },
+  {
+   "i": 384,
+   "gold": 32.0,
+   "answer": 32.0,
+   "tokens": 325,
+   "server_tok_s": 96.6,
+   "wall_s": 3.427,
+   "bench_s": 4.169,
+   "fastest_s": 3.227
+  },
+  {
+   "i": 385,
+   "gold": 16.0,
+   "answer": 16.0,
+   "tokens": 328,
+   "server_tok_s": 33.5,
+   "wall_s": 10.364,
+   "bench_s": 4.74,
+   "fastest_s": 3.257
+  },
+  {
+   "i": 386,
+   "gold": 80.0,
+   "answer": 80.0,
+   "tokens": 278,
+   "server_tok_s": 75.6,
+   "wall_s": 4.217,
+   "bench_s": 4.062,
+   "fastest_s": 2.761
+  },
+  {
+   "i": 387,
+   "gold": 36.0,
+   "answer": 36.0,
+   "tokens": 186,
+   "server_tok_s": 74.9,
+   "wall_s": 2.635,
+   "bench_s": 2.507,
+   "fastest_s": 1.847
+  },
+  {
+   "i": 388,
+   "gold": 88.0,
+   "answer": 88.0,
+   "tokens": 212,
+   "server_tok_s": 64.7,
+   "wall_s": 4.246,
+   "bench_s": 3.657,
+   "fastest_s": 2.105
+  },
+  {
+   "i": 389,
+   "gold": 6.0,
+   "answer": 6.0,
+   "tokens": 214,
+   "server_tok_s": 99.0,
+   "wall_s": 2.223,
+   "bench_s": 2.768,
+   "fastest_s": 2.125
+  },
+  {
+   "i": 390,
+   "gold": 12.0,
+   "answer": 12.0,
+   "tokens": 219,
+   "server_tok_s": 24.3,
+   "wall_s": 9.58,
+   "bench_s": 3.375,
+   "fastest_s": 2.175
+  },
+  {
+   "i": 391,
+   "gold": 15.0,
+   "answer": 15.0,
+   "tokens": 385,
+   "server_tok_s": 70.4,
+   "wall_s": 6.929,
+   "bench_s": 6.337,
+   "fastest_s": 3.823
+  },
+  {
+   "i": 392,
+   "gold": 34.0,
+   "answer": 408.0,
+   "tokens": 401,
+   "server_tok_s": 32.9,
+   "wall_s": 12.877,
+   "bench_s": 5.77,
+   "fastest_s": 3.982
+  },
+  {
+   "i": 393,
+   "gold": 20.0,
+   "answer": 20.0,
+   "tokens": 356,
+   "server_tok_s": 84.6,
+   "wall_s": 5.465,
+   "bench_s": 5.763,
+   "fastest_s": 3.535
+  },
+  {
+   "i": 394,
+   "gold": 92.0,
+   "answer": 92.0,
+   "tokens": 187,
+   "server_tok_s": 100.4,
+   "wall_s": 1.976,
+   "bench_s": 2.468,
+   "fastest_s": 1.857
+  },
+  {
+   "i": 395,
+   "gold": 38.0,
+   "answer": 38.0,
+   "tokens": 302,
+   "server_tok_s": 35.7,
+   "wall_s": 8.493,
+   "bench_s": 3.871,
+   "fastest_s": 2.999
+  },
+  {
+   "i": 396,
+   "gold": 3.0,
+   "answer": 3.0,
+   "tokens": 318,
+   "server_tok_s": 98.6,
+   "wall_s": 4.864,
+   "bench_s": 5.666,
+   "fastest_s": 3.158
+  },
+  {
+   "i": 397,
+   "gold": 25.0,
+   "answer": 25.0,
+   "tokens": 213,
+   "server_tok_s": 99.4,
+   "wall_s": 2.257,
+   "bench_s": 2.812,
+   "fastest_s": 2.115
+  },
+  {
+   "i": 398,
+   "gold": 168.0,
+   "answer": 168.0,
+   "tokens": 245,
+   "server_tok_s": 68.0,
+   "wall_s": 3.942,
+   "bench_s": 3.436,
+   "fastest_s": 2.433
+  },
+  {
+   "i": 399,
+   "gold": 12.0,
+   "answer": 2.0,
+   "tokens": 242,
+   "server_tok_s": 82.2,
+   "wall_s": 3.894,
+   "bench_s": 4.016,
+   "fastest_s": 2.403
+  }
+ ]
+}
