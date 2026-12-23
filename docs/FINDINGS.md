@@ -1255,3 +1255,28 @@ dcbe236). ARC-Challenge test split, multiple choice, never run before
   validation split no other rule did.
 - Answers with no letter count as wrong: 3 for A, 21 for B, 14 for C. This works against B
   and C.
+
+## F38. By-products of fast decoding as signs of a wrong answer: weak, and already published
+
+Exploratory, on stored runs, no GPU (`bench/free_signals.py`, `results/free_signals.json`).
+
+**Draft acceptance.** If the small and the large model disagree while drafting, is the
+answer more often wrong? Accepted tokens were not stored, so decode speed stands in for
+them. AUC is the chance that a right answer scores above a wrong one (0.5 is useless):
+
+| Speculative answers | Decode speed | Speed among answers of similar length | Shorter is better |
+|---|---|---|---|
+| 3B, ARC (1150) | 0.57 (0.53-0.62) | 0.58 (0.54-0.63) | 0.63 (0.58-0.67) |
+| 1.5B, ARC (486) | 0.52 (0.47-0.58) | 0.53 (0.47-0.58) | 0.61 (0.55-0.66) |
+| 1.5B, GSM8K (242) | 0.66 (0.58-0.74) | 0.69 (0.60-0.77) | 0.68 (0.60-0.75) |
+
+There is a signal on arithmetic and next to none on ARC, and the length of the answer
+does about as well. "Speculative Decoding Already Knows Where Your Model Is Unsure"
+(arXiv 2612.35041) studies the same idea with real acceptance counts. Dropped.
+
+**Split votes.** Dissent among the finished answers of a vote is a better sign: AUC 0.72
+(0.69-0.76) on ARC. The 52% of votes with no dissent are right 89% of the time, the others
+64%. Using it to call the drafted 3B only for split votes gives 83.1% in 1.78 s, worse
+than the 3B alone (83.7% in 1.47 s). As in F30, the cascade does not pay.
+
+What is left to look for is in docs/RESEARCH_PLAN.md.

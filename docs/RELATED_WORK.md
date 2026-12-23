@@ -84,3 +84,8 @@ baselines that differ from ours. Sources were read on 2026-12-21; arXiv items ma
 - A draft that reads part of the target's own weight bits: SPEQ, arXiv 2510.18525.
 - Small model with many samples against a larger one, at equal compute rather than equal
   time: Hassid et al., arXiv 2404.00725.
+- Draft acceptance as a sign of error: "Speculative Decoding Already Knows Where Your Model
+  Is Unsure", arXiv 2612.35041. Same idea as F38, studied in more depth.
+- Agreement among cheap answers to decide when to call a larger model: semantic cascades,
+  arXiv 2509.21837. F30 and F38 find no gain from it in wall time on one GPU.
+- How much parallelism is nearly free: arXiv 2605.30851.

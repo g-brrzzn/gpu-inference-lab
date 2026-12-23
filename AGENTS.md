@@ -218,3 +218,5 @@ Short dated entries: what was done, what was learned, what is next.
   bench/power_sign_test.py before planning an accuracy comparison (F36).
 - 2026-12-23: Protocol 2 run (F37). The ARC-Challenge test split is now used. GSM8K
   1050-1318 are still unused.
+- 2026-12-23: docs/RESEARCH_PLAN.md holds the question, hypotheses H1-H3 and the order of
+  work. Steps 1 and 2 need no GPU and come first.

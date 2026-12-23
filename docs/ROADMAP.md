@@ -124,6 +124,8 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       against a voting 1.5B, on ARC-Challenge. Close its open items on the validation
       split, freeze, run
 - [x] Voting on a second task: +6.2 points on ARC-Challenge (F37)
+- [x] Free signs of wrong answers from stored runs: weak or already published (F38)
+- [ ] Next steps in order, with the condition that ends each: docs/RESEARCH_PLAN.md
 - [ ] Does voting on the largest model that fits beat that model answering once? The case
       F37 leaves open
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)

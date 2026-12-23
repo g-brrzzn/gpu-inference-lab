@@ -39,6 +39,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Qwen2.5-7B Q4_K_M answering once is 3-5 points above the votes | 100 problems cannot resolve it (F34) |
 | When 3 of 8 answers do not agree, the answer is usually wrong (right 21% of the time) | 28 problems (F35); needs its own test as a confidence signal |
 | Voting pays off when the larger model does not fit in memory | Follows from F37; never tested at the memory limit |
+| A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |
 
 ## Rejected
 
@@ -47,7 +48,8 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Voting takes the time of one answer | True only against plain decoding (F32); 1.43x against a sped-up answer (F35) |
 | A voting 1.5B is as good as a 3B with a draft model | 6.6 points worse on ARC-Challenge (F37); F35's near tie was on 250 arithmetic problems |
 | A megakernel for the whole step | Bounded at 4-7% (F22, F24) |
-| Calling the 3B only when the 1.5B answers disagree | No better than the 3B alone (F30) |
+| Calling the 3B only when the 1.5B answers disagree | No better than the 3B alone, on two tasks (F30, F38) |
+| Draft acceptance as a sign of a wrong answer | Weak outside arithmetic, no better than answer length, already published (F38) |
 | More guesses per parallel answer | 3 guesses tie with 1 (F33) |
 | Streaming weights of models larger than VRAM | 1.3x per pass over the CPU on this machine (F33) |
 | llama.cpp's Q8_0 loses to its 34-byte blocks | Its large matmuls match the engine's (F26) |

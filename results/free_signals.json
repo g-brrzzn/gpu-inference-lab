@@ -1,0 +1,107 @@
+{
+ "single": {
+  "3B + draft, ARC (1172)": {
+   "answers": 1150,
+   "accuracy": 0.852,
+   "speed": {
+    "auc": 0.574,
+    "ci95": [
+     0.526,
+     0.616
+    ]
+   },
+   "short": {
+    "auc": 0.629,
+    "ci95": [
+     0.58,
+     0.673
+    ]
+   },
+   "speed|len": {
+    "auc": 0.584,
+    "ci95": [
+     0.535,
+     0.632
+    ]
+   },
+   "accuracy_slowest_fifth": 0.83,
+   "accuracy_fastest_fifth": 0.909
+  },
+  "1.5B + draft, ARC (500)": {
+   "answers": 486,
+   "accuracy": 0.718,
+   "speed": {
+    "auc": 0.52,
+    "ci95": [
+     0.469,
+     0.576
+    ]
+   },
+   "short": {
+    "auc": 0.606,
+    "ci95": [
+     0.547,
+     0.66
+    ]
+   },
+   "speed|len": {
+    "auc": 0.526,
+    "ci95": [
+     0.468,
+     0.578
+    ]
+   },
+   "accuracy_slowest_fifth": 0.742,
+   "accuracy_fastest_fifth": 0.784
+  },
+  "1.5B + draft, GSM8K (250)": {
+   "answers": 242,
+   "accuracy": 0.731,
+   "speed": {
+    "auc": 0.66,
+    "ci95": [
+     0.579,
+     0.744
+    ]
+   },
+   "short": {
+    "auc": 0.683,
+    "ci95": [
+     0.602,
+     0.753
+    ]
+   },
+   "speed|len": {
+    "auc": 0.687,
+    "ci95": [
+     0.598,
+     0.773
+    ]
+   },
+   "accuracy_slowest_fifth": 0.542,
+   "accuracy_fastest_fifth": 0.812
+  }
+ },
+ "vote": {
+  "1.5B vote, ARC": {
+   "dissent": {
+    "auc": 0.723,
+    "ci95": [
+     0.686,
+     0.758
+    ]
+   },
+   "no_dissent_share": 0.517,
+   "accuracy_no_dissent": 0.893,
+   "accuracy_dissent": 0.641
+  }
+ },
+ "cascade_ARC": {
+  "accuracy": 0.8311,
+  "seconds": 1.778,
+  "3B alone": [
+   0.837,
+   1.469
+  ]
+ }
+}
