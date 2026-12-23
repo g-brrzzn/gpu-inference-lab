@@ -35,16 +35,17 @@ N, AGREE, CHECK_V, CHECK_S = 8, 3, 16, 4
 
 
 class Runner:
-    def __init__(self, model: str):
+    def __init__(self, model: str, suffix: str = SUFFIX, extract=extract, vote_arm: bool = True):
+        self.suffix, self.extract = suffix, extract
         self.tok = AutoTokenizer.from_pretrained(model_dir(model))
         self.eos = self.tok.eos_token_id
         self.t = Qwen2Engine(model_dir(model), max_ctx=1024, backend="triton", weights="int8")
         self.d = Qwen2Engine(model_dir(DRAFT), max_ctx=1024, backend="triton", weights="int8")
         self.spec: dict[int, SpecDecoder] = {}
-        self.sampler = ParallelSampler(self.t, N, 0.7, draft=1, stop_ids=(self.eos,))
+        self.sampler = ParallelSampler(self.t, N, 0.7, draft=1, stop_ids=(self.eos,)) if vote_arm else None
 
     def encode(self, q: str) -> torch.Tensor:
-        chat = self.tok.apply_chat_template([{"role": "user", "content": q + SUFFIX}], add_generation_prompt=True,
+        chat = self.tok.apply_chat_template([{"role": "user", "content": q + self.suffix}], add_generation_prompt=True,
                                             tokenize=False)
         return torch.tensor(self.tok(chat, add_special_tokens=False).input_ids, device="cuda")
 
@@ -66,18 +67,22 @@ class Runner:
             cut = next((j for j in range(seen, len(row)) if row[j] == self.eos), None)
             seen = len(row)
         row = row[:MAX_NEW] if cut is None else row[:cut + 1]
-        ans = extract(self.tok.decode(row))
+        ans = self.extract(self.tok.decode(row))
         t2 = time.perf_counter()
         return {"answer": ans, "s": t2 - t0, "prefill_s": t1 - t0, "tokens": len(row)}
 
-    def vote(self, prompt) -> dict:
-        answers: dict[int, float | None] = {}
+    def vote(self, prompt, agree: int = AGREE) -> dict:
+        """agree > N runs every answer to its end. `finishes` lists (seconds, answer) in
+        the order the answers were seen, so other stopping rules can be replayed."""
+        answers: dict[int, float | str | None] = {}
+        finishes = []
 
         def agreed(finished):
             for b in finished.keys() - answers.keys():
-                answers[b] = extract(self.tok.decode(finished[b]))
+                answers[b] = self.extract(self.tok.decode(finished[b]))
+                finishes.append((round(time.perf_counter() - t0, 4), answers[b]))
             top = Counter(a for a in answers.values() if a is not None).most_common(1)
-            return bool(top) and top[0][1] >= AGREE
+            return bool(top) and top[0][1] >= agree
 
         torch.cuda.synchronize()
         t0 = time.perf_counter()
@@ -89,10 +94,11 @@ class Runner:
             ans = Counter(a for a in answers.values() if a is not None).most_common(1)[0][0]
             fired = True
         else:
-            ans = vote([answers[b] if b in answers else extract(self.tok.decode(s)) for b, s in enumerate(seqs)])
+            ans = vote([answers[b] if b in answers else self.extract(self.tok.decode(s)) for b, s in enumerate(seqs)])
             fired = False
         t2 = time.perf_counter()
-        return {"answer": ans, "s": t2 - t0, "prefill_s": t1 - t0, "steps": steps, "fired": fired}
+        return {"answer": ans, "s": t2 - t0, "prefill_s": t1 - t0, "steps": steps, "fired": fired,
+                "finishes": finishes}
 
 
 def main():

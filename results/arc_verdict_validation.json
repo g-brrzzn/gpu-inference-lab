@@ -1,0 +1,31 @@
+{
+ "A_vs_B": {
+  "questions": 150,
+  "accuracy": [
+   0.8133,
+   0.84
+  ],
+  "gap": -0.0267,
+  "gap_ci95": [
+   -0.1,
+   0.0467
+  ],
+  "only_first_right": 14,
+  "only_second_right": 18,
+  "sign_test_p": 0.59661,
+  "mean_s": [
+   1.3846,
+   1.5412
+  ],
+  "time_ratio": 0.898,
+  "time_ratio_ci95": [
+   0.869,
+   0.93
+  ]
+ },
+ "verdict": {
+  "one arm more accurate (p < 0.05)": "no",
+  "A not worse by 3 points or more": false,
+  "A faster": true
+ }
+}

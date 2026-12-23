@@ -1,62 +1,76 @@
 # Confirmatory test 2: a larger model with drafts against a smaller model that votes
 
-**Status: draft. Not frozen; nothing has been run.** It is frozen by the commit that
-fills in the open items below. After that only an "Outcome" section may be added.
+**Status: frozen by the commit that contains this line, before any question of the test
+split was run.** Only an "Outcome" section may be added below. The first draft is in
+commit 6d3dbf6; what changed is listed at the end.
 
 ## Question
 
-Decoding one answer leaves most of the GPU's arithmetic idle. At equal time, is that
-arithmetic better spent on (a) drafting for a model about twice the size, or (b) voting
-with the smaller model?
+Decoding one answer leaves most of the GPU's arithmetic idle. Is that arithmetic better
+spent on drafting for a model twice the size, or on voting with the smaller model?
 
-F35 suggests (a) is at least as good. It came from looking at results, so it needs its
-own data.
+F35 suggested the two are about even. It came from looking at results, so it needs its
+own data, and voting had only been tried on arithmetic word problems.
 
 ## Arms
 
-| Arm | Method | Runtime | Expected time (F32, F34, F35) |
-|---|---|---|---|
-| A | Qwen2.5-1.5B INT8, stopped vote of 8, sibling drafting | engine | 1.1 s |
-| B | Qwen2.5-3B INT8, one greedy answer, 0.5B draft | engine | 1.1 s |
+All in the engine, INT8 weights, 512-token cap, same prompt ending in "Please reason step
+by step, and put the letter of your final answer within \\boxed{}."
+(`bench/arc_test.py`, settings in `results/arc_settings.json`).
 
-A and B are the primary pair: same engine, same weight format, about the same time.
-Secondary, only if gate 1 passes: Qwen2.5-7B Q4_K_M with a 0.5B draft in llama.cpp, one
-answer, against the 3B vote. That pair mixes runtimes and stays descriptive.
+| Arm | Method | Settings |
+|---|---|---|
+| A | Qwen2.5-1.5B, vote of 8, temperature 0.7, sibling drafting | stopped when 3 agree |
+| B | Qwen2.5-3B, one greedy answer, 0.5B draft model | k = 4 |
+| C | Qwen2.5-1.5B, one greedy answer, 0.5B draft model | k = 4 |
+
+Chosen on the validation split: k on questions 0-14 (fastest of 3, 4, 6, 8); the stopping
+rule on questions 0-149, by replaying full votes (3 agreeing: 82.7% in 1.06 s; every other
+rule from 2 to 8 agreeing: 80.7-81.3%).
 
 ## Data
 
-ARC-Challenge test (multiple choice, about 1170 questions): a second task, with
-comparable answers, never used here. Settings are chosen on its validation split only.
+ARC-Challenge test split, never run before: all 1172 questions for A and B, the first 500
+for C. Options are lettered A, B, C, ... in their given order.
 
-Why not the 269 unused GSM8K problems: `bench/power_sign_test.py` gives them a power of
-0.20-0.25 for a true gap of 3 points, against 0.74-0.87 for 1172 questions. They stay
-reserved as a second, smaller check on arithmetic.
+## Decision rules (applied by `bench/arc_judge.py`)
 
-## Measures and decision rules
+Primary, A against B on 1172 questions:
 
-1. **Time match.** Mean time A / mean time B within 0.90-1.10; otherwise the accuracy
-   comparison is reported as a trade and not as "at equal time".
-2. **Accuracy.** Two-sided sign test, p < 0.05. B better: drafting for a larger model
-   wins. A better: voting wins. Neither: the two are reported as not told apart, with
-   the 95% interval of the gap, and voting's case rests on memory (1.8 GB of weights
-   against 4.0 GB).
+1. **Accuracy.** One arm is more accurate if the two-sided sign test gives p < 0.05.
+2. **Not worse.** A is "not worse" if the 95% bootstrap interval of its accuracy gap to B
+   stays above -3 points.
+3. **Time.** A is faster if the 95% interval of mean time A / mean time B is below 1.
 
-Time is wall time from the tokenized prompt to the extracted answer, as in test 1.
+| Result | Reading |
+|---|---|
+| A more accurate, or A not worse and faster | voting is the better use on this task |
+| B more accurate | a trade: accuracy for time, and voting is not the better use |
+| None of these | undecided: the gap is not resolved |
+
+Secondary, A against C on 500 questions: voting helps the 1.5B outside arithmetic if A is
+more accurate with p < 0.05.
+
+Power, with 21% of questions where only one arm is right (validation): for A against B,
+0.59 for a true gap of 3 points, 0.83 for 4, 0.96 for 5; for A against C,
+0.65 for 5 points, 0.92 for 7, 0.99 for 9.
+
+## Expected outcome
+
+A faster, about 0.7x the time of B. B 1-3 points more accurate and not resolved by the
+sign test, so most likely "undecided". Voting helps the 1.5B by 3-6 points, possibly too
+little to confirm with 500 questions.
 
 ## Running it
 
-Sessions of at most 20 minutes of GPU, resumable. Accuracy is not looked at until all
-questions are done, since stopping when it looks good would break the test.
+One arm per process, in sessions of at most 18 minutes, alternating arms so that no arm
+gets all the warm or all the cold hours. The script prints counts and times on the test
+split, never accuracy; the judge refuses to report before every planned question is done.
 
-## Open items before freezing
+## Changes from the draft
 
-1. **Gate: is the 7B arm worth having?** Measure llama.cpp with the 7B and a 0.5B draft
-   for 2 minutes. If drafting does not speed it up, as with the 1.5B (F28), drop the arm.
-2. **Stopping rule for four options.** With 8 answers over 4 options, 3 equal answers
-   happen easily by chance, so "3 agree" is a weaker signal than with free numbers.
-   Choose the rule on the validation split.
-3. **Prompt and extraction** for a letter answer, checked on the validation split.
-4. **Ceiling.** If both arms exceed 90% on the validation split, the task is too easy to
-   separate them; use a harder one.
-5. **k for arm B**, picked on the validation split as in test 1.
-6. **Expected outcome**, written down.
+- The time match (0.90-1.10) was dropped: on validation A takes 0.7x the time of B, whose
+  draft model is accepted less often on this task. "Not worse and faster" replaces it.
+- The 7B arm was dropped without measuring it. It would add about 50 minutes of GPU and
+  mix runtimes with methods.
+- Arm C was added to test voting itself on a second task.
