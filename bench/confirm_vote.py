@@ -69,7 +69,8 @@ class Runner:
         row = row[:MAX_NEW] if cut is None else row[:cut + 1]
         ans = self.extract(self.tok.decode(row))
         t2 = time.perf_counter()
-        return {"answer": ans, "s": t2 - t0, "prefill_s": t1 - t0, "tokens": len(row)}
+        return {"answer": ans, "s": t2 - t0, "prefill_s": t1 - t0, "tokens": len(row),
+                "rounds": int(sd.n_rounds)}
 
     def vote(self, prompt, agree: int = AGREE) -> dict:
         """agree > N runs every answer to its end. `finishes` lists (seconds, answer) in
