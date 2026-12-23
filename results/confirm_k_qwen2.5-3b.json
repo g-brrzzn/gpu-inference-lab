@@ -1,0 +1,11 @@
+{
+ "model": "Qwen2.5-3B-Instruct",
+ "draft": "Qwen2.5-0.5B-Instruct",
+ "problems": "0-14",
+ "mean_s_by_k": {
+  "3": 1.3351,
+  "4": 1.2662,
+  "6": 1.1708
+ },
+ "k": 6
+}

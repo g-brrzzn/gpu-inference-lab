@@ -174,8 +174,13 @@ that followed the same few tokens in another answer is a free guess (a known ide
 al., arXiv 2503.05330). One guess per answer fits the rows the kernels already process
 and decodes 1.28-1.31x faster. The stopped vote of 8 then takes about the time of one
 plainly decoded answer: Qwen2.5-1.5B 82.2% in 1.10 s against 75.2% in 1.07 s, Qwen2.5-3B
-89.2% in 1.93 s against 84.8% in 2.08 s (F32). A single answer sped up by a draft model
-would again be faster than the vote.
+89.2% in 1.93 s against 84.8% in 2.08 s (F32). 
+
+That baseline is generous to the vote, because a single answer can be sped up by a draft
+model. A test with rules committed before the run ([PROTOCOL.md](PROTOCOL.md), F35) put
+the two side by side on 250 unused problems: the 1.5B vote is more accurate (79.2% vs
+71.6%, sign test p = 0.0009) and takes 1.43x the time (95% interval 1.39-1.47). Voting
+buys accuracy with time; it is not free.
 
 ## Measurement traps on a consumer GPU
 

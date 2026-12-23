@@ -121,7 +121,11 @@ draft model; F32), the same stopped vote of 8 takes about the time of one plain 
 | Qwen2.5-1.5B INT8 (500 problems) | 75.2%, 1.07 s | **82.2%, 1.10 s** |
 | Qwen2.5-3B INT8 (250 problems) | 84.8%, 2.08 s | **89.2%, 1.93 s** |
 
-One answer can be sped up by a draft model as well (F29), which this comparison leaves out.
+**Those times are against plain decoding.** In a test with rules fixed in advance on 250
+unused problems ([docs/PROTOCOL.md](docs/PROTOCOL.md), F35), against one answer sped up
+by a 0.5B draft model, the 1.5B vote is more accurate (79.2% vs 71.6%, p = 0.0009) and
+takes 1.43x the time (1.11 s vs 0.78 s).
+
 Against Qwen2.5-7B Q4_K_M answering once in llama.cpp, on 100 of these problems (F34): 7B
 93% in 3.0-4.2 s, 3B vote 90% in 1.9 s, 1.5B vote 88% in 1.1 s; the accuracy differences
 are within the sampling error.

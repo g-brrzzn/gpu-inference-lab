@@ -115,6 +115,11 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       problems, not resolved (F34)
 - [ ] The same check on enough problems to resolve 3 points (about 1000), and llama.cpp
       running 8 parallel answers
+- [x] Confirmatory test 1 (docs/PROTOCOL.md): vote more accurate, not in the same time,
+      1.43x a sped-up single answer (F35)
+- [ ] Protocol 2: at equal time, the largest model that fits plus a draft model against a
+      smaller model that votes; 7B in 4 bits included. Needs 4-bit weights in the engine
+      or both arms in llama.cpp
 - [ ] Voting on a second task (multiple choice, code with tests)
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)
 - [ ] Write-up with plots; every claim tied to a script and a results file

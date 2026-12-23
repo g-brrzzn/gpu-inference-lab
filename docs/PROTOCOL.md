@@ -48,3 +48,11 @@ one answer 1.50x faster on a math prompt).
 - Decode time without prefill: this engine's prefill is not optimized and S pays it twice.
 - The same time ratio for Qwen2.5-3B-Instruct on problems 0-39 (already used, so no
   accuracy claim), with the same draft model and k tuned the same way.
+
+## Outcome (added after the run; everything above is unchanged)
+
+1. Accuracy: **supported**. V 79.2%, S 71.6%; only V right 25, only S right 6, p = 0.0009.
+2. About the same time: **not supported**. V / S = 1.43, 95% interval 1.39-1.47.
+
+Restated claim: on GSM8K, the stopped vote of 8 from Qwen2.5-1.5B is 7.6 points more
+accurate than its own sped-up single answer and takes 43% more time. Details: F35.

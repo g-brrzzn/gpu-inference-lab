@@ -132,7 +132,7 @@ pre{overflow-x:auto;background:light-dark(#f3f3f7,#171a2a);padding:14px;border-r
 <tr><td>Qwen2.5-1.5B</td><td>75.2%, 1.07 s</td><td><b>82.2%, 1.10 s</b></td></tr>
 <tr><td>Qwen2.5-3B</td><td>84.8%, 2.08 s</td><td><b>89.2%, 1.93 s</b></td></tr>
 </tbody></table></div>
-<p>A single answer sped up by a draft model would again be faster than the vote, and voting only applies to answers that can be compared, such as a number.</p>
+<p class="note">That baseline is generous to the vote, because a single answer can be sped up by a draft model. A test with rules fixed before the run put the two side by side on 250 unused problems: the 1.5B vote is more accurate (79.2% against 71.6%, p = 0.0009) and takes 1.43× the time (1.11 s against 0.78 s). Voting buys accuracy with time; it is not free. It also only applies to answers that can be compared, such as a number.</p>
 
 <h2 id="traps">Measurement traps on a consumer GPU</h2>
 <p>Each changed a result in this project by 10% to 10× before it was caught.</p>

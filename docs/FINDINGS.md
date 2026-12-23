@@ -1175,3 +1175,36 @@ prompt, cap and answer extraction (`bench/llama_gsm8k.py`,
   it. They do not replace it either when only accuracy counts.
 - The runtimes differ: the engine has no 4-bit weights, so part of the time gap is the
   runtime, and the 7B with a draft model would be faster. Neither was measured.
+
+## F35. Confirmatory test: the stopped vote is more accurate (+7.6 points) but takes 1.43x the time of a sped-up single answer, so "at the time of one answer" does not hold
+
+Rules, data and expected outcome were committed before the run (docs/PROTOCOL.md, commit
+db7673d). S is one greedy answer with speculative decoding (0.5B draft, k = 6, picked on
+problems 0-14); V is F32's vote of 8, really stopped when 3 agree. Same engine, INT8
+weights and problems: GSM8K test 800-1049, never run before (`bench/confirm_vote.py`,
+`results/confirm_vote_qwen2.5-1.5b.json`).
+
+| Qwen2.5-1.5B, 250 fresh problems | S, single | V, vote | Rule | Verdict |
+|---|---|---|---|---|
+| Accuracy | 71.6% | **79.2%** | sign test p < 0.05 | supported: 25 vs 6, p = 0.0009 |
+| Seconds per problem | **0.78** | 1.11 | V / S <= 1.10 | not supported: 1.43 (95% 1.39-1.47) |
+
+Without prefill the ratio is 1.53. F32's 1.03x and 0.93x stand as measured, but against
+plain decoding; they are not the cost of voting against the best single answer.
+
+**When voting helps.** 3 answers agreed on 222 of the 250 problems (V 86.5%, S 78.4%).
+On the other 28 V was right 21% of the time and took 1.78 s: no agreement is a sign of a
+wrong answer and is also where the time goes.
+
+**Qwen2.5-3B, time only** (`results/confirm_vote_qwen2.5-3b.json`, problems 0-39, already
+used): S 1.14 s, V 2.01 s, ratio 1.77 (1.66-1.86). The larger the model, the more a small
+draft model gains.
+
+**Consequence (exploratory).** One sped-up 3B answer takes about as long (1.14 s) as the
+1.5B vote (1.11 s; different problem sets). On the 250 problems where both were run
+before, 300-549, the 3B answering once got 84.8% and the 1.5B vote 82.8% (21 vs 16
+problems, p = 0.51): not told apart. At equal time the vote is then no clear gain over a
+model twice the size with a draft; what it saves is memory (1.8 GB of weights against 3.4
++ 0.6 GB). Spare arithmetic seems better spent on drafting for the largest model that
+fits, with votes on top only when more time is acceptable. That is a hypothesis for a
+next protocol, not a result.

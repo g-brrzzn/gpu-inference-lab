@@ -210,3 +210,6 @@ Short dated entries: what was done, what was learned, what is next.
   retune when the rows change.
 - 2026-12-22: 7B Q4_K_M rival check (F34). llama-server speed swings 4x between requests:
   store tokens and speeds, and report a floor next to the served time.
+- 2026-12-23: First confirmatory test (docs/PROTOCOL.md, F35). GSM8K test problems
+  1050-1318 are still unused: keep them for a later protocol. Quote the vote's cost
+  against a speculative single answer (1.43x), not against plain decoding.
