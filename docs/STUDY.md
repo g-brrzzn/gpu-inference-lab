@@ -182,6 +182,12 @@ the two side by side on 250 unused problems: the 1.5B vote is more accurate (79.
 71.6%, sign test p = 0.0009) and takes 1.43x the time (95% interval 1.39-1.47). Voting
 buys accuracy with time; it is not free.
 
+A second test with fixed rules ([PROTOCOL2.md](PROTOCOL2.md), F37) used 1172 multiple
+choice questions (ARC-Challenge). Voting helped the 1.5B again (76.0% vs 69.8%), but
+Qwen2.5-3B with a draft model was clearly better than the voting 1.5B: 83.7% vs 77.1%, for
+1.40x the time. If the larger model fits, drafting for it is the better use of the idle
+arithmetic.
+
 ## Measurement traps on a consumer GPU
 
 Each of these changed a result in this project by 10% to 10x before it was caught.

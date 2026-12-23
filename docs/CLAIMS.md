@@ -16,6 +16,8 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 |---|---|
 | A stopped vote of 8 from Qwen2.5-1.5B is more accurate on GSM8K than its own single answer: 79.2% vs 71.6% | F35, 250 unused problems, p = 0.0009 |
 | That vote takes 1.43x (1.39-1.47) the time of a single answer with a draft model | F35 |
+| Voting also helps on ARC-Challenge: 76.0% vs 69.8% for 1.28x the time | F37, 500 unused questions, p = 0.0005 |
+| A 3B with a draft model is more accurate than the voting 1.5B on ARC-Challenge: 83.7% vs 77.1%, for 1.40x the time | F37, 1172 unused questions, p < 0.00001 |
 
 ## Measured
 
@@ -35,15 +37,15 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Claim | What is missing |
 |---|---|
 | Qwen2.5-7B Q4_K_M answering once is 3-5 points above the votes | 100 problems cannot resolve it (F34) |
-| At equal time, a 3B with a draft model and a voting 1.5B are about as accurate | Different runs, not told apart (F35); the subject of [PROTOCOL2.md](PROTOCOL2.md) |
 | When 3 of 8 answers do not agree, the answer is usually wrong (right 21% of the time) | 28 problems (F35); needs its own test as a confidence signal |
-| Voting helps outside arithmetic word problems | Never tested |
+| Voting pays off when the larger model does not fit in memory | Follows from F37; never tested at the memory limit |
 
 ## Rejected
 
 | Idea | Why |
 |---|---|
 | Voting takes the time of one answer | True only against plain decoding (F32); 1.43x against a sped-up answer (F35) |
+| A voting 1.5B is as good as a 3B with a draft model | 6.6 points worse on ARC-Challenge (F37); F35's near tie was on 250 arithmetic problems |
 | A megakernel for the whole step | Bounded at 4-7% (F22, F24) |
 | Calling the 3B only when the 1.5B answers disagree | No better than the 3B alone (F30) |
 | More guesses per parallel answer | 3 guesses tie with 1 (F33) |
@@ -53,7 +55,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 ## Threats to validity
 
 - One GPU, one operating system, one model family for the voting results.
-- One task for the voting results, with answers that can be compared.
+- Two tasks for the voting results, both with answers that can be compared.
 - Models may have seen GSM8K-like data in training. That affects absolute accuracies more
   than comparisons between sizes of one family, but not provably so.
 - Comparisons with llama.cpp mix runtime and method.

@@ -119,10 +119,13 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       1.43x a sped-up single answer (F35)
 - [x] Claims sorted by how far each was tested (docs/CLAIMS.md); sample sizes for the
       next comparison (F36)
-- [ ] Protocol 2 (docs/PROTOCOL2.md, draft): at equal time, a 3B with a draft model
+- [x] Protocol 2 run (F37): the 3B with a draft wins on accuracy, voting helps the 1.5B on
+      a second task. As planned: at equal time, a 3B with a draft model
       against a voting 1.5B, on ARC-Challenge. Close its open items on the validation
       split, freeze, run
-- [ ] Voting on a second task (multiple choice, code with tests)
+- [x] Voting on a second task: +6.2 points on ARC-Challenge (F37)
+- [ ] Does voting on the largest model that fits beat that model answering once? The case
+      F37 leaves open
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)
 - [ ] Write-up with plots; every claim tied to a script and a results file
 

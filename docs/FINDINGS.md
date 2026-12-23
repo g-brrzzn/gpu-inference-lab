@@ -1226,3 +1226,32 @@ So F34's "not resolved" says little about whether the 7B is better: with 100 pro
 real 3-point gap would be missed about nine times in ten. F35's 250 problems were enough
 for the 7-point gap it was after. The next protocol (docs/PROTOCOL2.md) uses about 1170
 questions.
+
+## F37. Confirmatory test 2: a 3B with a draft model beats a voting 1.5B by 6.6 points for 1.40x the time; voting does help on a second task
+
+Rules, settings and judge were committed before the run (docs/PROTOCOL2.md, commit
+dcbe236). ARC-Challenge test split, multiple choice, never run before
+(`bench/arc_test.py`, `bench/arc_judge.py`, `results/arc_test_{A,B,C}.json`,
+`results/arc_verdict_test.json`).
+
+| Arm | Questions | Accuracy | Seconds per question |
+|---|---|---|---|
+| A: 1.5B, vote of 8 stopped at 3 agreeing | 1172 | 77.1% | 1.05 |
+| B: 3B, one answer, 0.5B draft | 1172 | **83.7%** | 1.47 |
+| A on C's questions | 500 | **76.0%** | 1.08 |
+| C: 1.5B, one answer, 0.5B draft | 500 | 69.8% | 0.84 |
+
+- **A against B:** gap 6.6 points for B (4.3-9.0), 143 against 66 questions, p < 0.00001.
+  A takes 0.71x the time (0.70-0.72).
+- **A against C:** voting adds 6.2 points (2.8-9.6), p = 0.0005, for 1.28x the time. With
+  F35 (7.6 points for 1.43x) voting is confirmed on two tasks.
+- So the idle arithmetic is better spent on drafting for a larger model when accuracy
+  matters and the model fits. Voting remains a way to buy accuracy when it does not fit:
+  the 1.5B holds 1.8 GB of weights, the 3B and its draft 4.0 GB.
+- F35's hint that the two were about even came from 250 arithmetic problems and does not
+  hold here.
+- 3 of 8 agreed on 1156 of 1172 questions, right 78% of the time. With four options that
+  agreement says little, unlike on GSM8K. A stricter rule might do better, but on the
+  validation split no other rule did.
+- Answers with no letter count as wrong: 3 for A, 21 for B, 14 for C. This works against B
+  and C.

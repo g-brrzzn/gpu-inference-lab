@@ -74,3 +74,15 @@ split, never accuracy; the judge refuses to report before every planned question
 - The 7B arm was dropped without measuring it. It would add about 50 minutes of GPU and
   mix runtimes with methods.
 - Arm C was added to test voting itself on a second task.
+
+## Outcome (added after the run; everything above is unchanged)
+
+- **B is more accurate:** 83.7% against 77.1% for A, gap 6.6 points (95% interval
+  4.3-9.0), only B right on 143 questions, only A on 66, p < 0.00001.
+- **A is faster:** 0.71x the time of B (0.70-0.72), 1.05 s against 1.47 s.
+- **Reading, by the table above:** a trade, and voting is not the better use on this task.
+- **Voting helps the 1.5B outside arithmetic:** 76.0% against 69.8% for C on 500
+  questions, 54 against 23, p = 0.0005, at 1.28x the time (1.25-1.31).
+
+The expected outcome was wrong on accuracy: a gap of 1-3 points and "undecided" were
+expected, and the gap was 6.6 points. The time ratio was as expected.

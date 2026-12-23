@@ -1,0 +1,56 @@
+{
+ "A_vs_B": {
+  "questions": 1172,
+  "accuracy": [
+   0.7713,
+   0.837
+  ],
+  "gap": -0.0657,
+  "gap_ci95": [
+   -0.0896,
+   -0.0427
+  ],
+  "only_first_right": 66,
+  "only_second_right": 143,
+  "sign_test_p": 0.0,
+  "mean_s": [
+   1.0455,
+   1.4689
+  ],
+  "time_ratio": 0.712,
+  "time_ratio_ci95": [
+   0.702,
+   0.722
+  ]
+ },
+ "A_vs_C": {
+  "questions": 500,
+  "accuracy": [
+   0.76,
+   0.698
+  ],
+  "gap": 0.062,
+  "gap_ci95": [
+   0.028,
+   0.096
+  ],
+  "only_first_right": 54,
+  "only_second_right": 23,
+  "sign_test_p": 0.00054,
+  "mean_s": [
+   1.082,
+   0.8439
+  ],
+  "time_ratio": 1.282,
+  "time_ratio_ci95": [
+   1.254,
+   1.312
+  ]
+ },
+ "verdict": {
+  "one arm more accurate (p < 0.05)": "B",
+  "A not worse by 3 points or more": false,
+  "A faster": true,
+  "voting helps the 1.5B on this task": true
+ }
+}

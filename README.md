@@ -128,6 +128,10 @@ unused problems ([docs/PROTOCOL.md](docs/PROTOCOL.md), F35), against one answer 
 by a 0.5B draft model, the 1.5B vote is more accurate (79.2% vs 71.6%, p = 0.0009) and
 takes 1.43x the time (1.11 s vs 0.78 s).
 
+A second test with rules fixed in advance ([docs/PROTOCOL2.md](docs/PROTOCOL2.md), F37), on
+ARC-Challenge: voting lifts the 1.5B from 69.8% to 76.0%, but a 3B with a draft model gets
+83.7% against 77.1% for the voting 1.5B, for 1.40x the time.
+
 Against Qwen2.5-7B Q4_K_M answering once in llama.cpp, on 100 of these problems (F34): 7B
 93% in 3.0-4.2 s, 3B vote 90% in 1.9 s, 1.5B vote 88% in 1.1 s; the accuracy differences
 are within the sampling error.
