@@ -213,3 +213,6 @@ Short dated entries: what was done, what was learned, what is next.
 - 2026-12-23: First confirmatory test (docs/PROTOCOL.md, F35). GSM8K test problems
   1050-1318 are still unused: keep them for a later protocol. Quote the vote's cost
   against a speculative single answer (1.43x), not against plain decoding.
+- 2026-12-23: docs/CLAIMS.md lists every claim by status: update it with each finding.
+  docs/PROTOCOL2.md is a draft; do not run its test split before it is frozen. Check
+  bench/power_sign_test.py before planning an accuracy comparison (F36).

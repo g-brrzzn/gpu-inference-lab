@@ -1,5 +1,7 @@
 # gpu-inference-lab
 
+**What is confirmed, exploratory or rejected:** [docs/CLAIMS.md](docs/CLAIMS.md).
+
 **Write-up with figures:** [docs/STUDY.md](docs/STUDY.md) (figures: `bench/plots.py` -> `docs/figures/`;
 the same text as a page: `docs/study_page/index.html`, served beside `docs/figures/` as `figures/`).
 

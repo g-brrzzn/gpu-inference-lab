@@ -1208,3 +1208,21 @@ model twice the size with a draft; what it saves is memory (1.8 GB of weights ag
 + 0.6 GB). Spare arithmetic seems better spent on drafting for the largest model that
 fits, with votes on top only when more time is acceptable. That is a hypothesis for a
 next protocol, not a result.
+
+## F36. How many problems a comparison needs: 100-270 cannot resolve 3 points, about 1200 can
+
+`bench/power_sign_test.py` (CPU only, `results/power_sign_test.json`). In stored runs
+exactly one of two compared methods is right on 11% (3B vote / 7B, 100 problems) to 15%
+(1.5B vote / 3B, 250 problems) of the problems. With those shares, the chance that a sign
+test at p < 0.05 detects a true gap:
+
+| True gap | 100 problems | 250 | 500 | 1000 | 1172 | 1500 |
+|---|---|---|---|---|---|---|
+| 3 points | 0.07-0.09 | 0.17-0.22 | 0.37-0.47 | 0.66-0.80 | 0.74-0.87 | 0.84-0.94 |
+| 5 points | 0.18-0.22 | 0.47-0.60 | 0.80-0.92 | 0.98-1.00 | 0.99-1.00 | 1.00 |
+| 7 points | 0.35-0.47 | 0.79-0.91 | 0.98-1.00 | 1.00 | 1.00 | 1.00 |
+
+So F34's "not resolved" says little about whether the 7B is better: with 100 problems a
+real 3-point gap would be missed about nine times in ten. F35's 250 problems were enough
+for the 7-point gap it was after. The next protocol (docs/PROTOCOL2.md) uses about 1170
+questions.

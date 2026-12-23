@@ -117,9 +117,11 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       running 8 parallel answers
 - [x] Confirmatory test 1 (docs/PROTOCOL.md): vote more accurate, not in the same time,
       1.43x a sped-up single answer (F35)
-- [ ] Protocol 2: at equal time, the largest model that fits plus a draft model against a
-      smaller model that votes; 7B in 4 bits included. Needs 4-bit weights in the engine
-      or both arms in llama.cpp
+- [x] Claims sorted by how far each was tested (docs/CLAIMS.md); sample sizes for the
+      next comparison (F36)
+- [ ] Protocol 2 (docs/PROTOCOL2.md, draft): at equal time, a 3B with a draft model
+      against a voting 1.5B, on ARC-Challenge. Close its open items on the validation
+      split, freeze, run
 - [ ] Voting on a second task (multiple choice, code with tests)
 - [ ] Linux/WSL2 comparison (WDDM vs Linux launch cost)
 - [ ] Write-up with plots; every claim tied to a script and a results file
