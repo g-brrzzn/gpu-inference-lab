@@ -48,6 +48,22 @@ F37's advice into a tested rule; H1 alone is a useful tool.
 
 Steps 1 and 2 come first because they cost no GPU time and can end the idea.
 
+### Progress
+
+- **Step 1, done 2026-12-23.** arXiv 2505.19634, read in full: finds the best split between
+  branches and drafts by running the system, has no predictor, does not set a larger model
+  against votes at equal time, does not discuss memory limits. arXiv 2605.30851, read
+  except its appendices H-J: predicts how many positions are nearly free on data-center
+  GPUs, not accuracy or a choice of method. arXiv 2404.00725 was seen in search results
+  only. Two wider searches found latency predictors for unseen GPUs (arXiv 2606.28565,
+  2607.02391) and hardware-aware search of speculative settings (arXiv 2611.22296), and no
+  H3. The question stays open as far as was looked.
+- **Step 2, done 2026-12-23.** H1 holds on this GPU (F39): 6% mean error on models left out,
+  2-6% on a blind prediction.
+- **Step 4 can come before step 3.** H1 is only worth much if its constants can be
+  measured in minutes on another GPU and still predict it. A free cloud notebook GPU (for
+  example a T4: older architecture, 16 GB, about half the bandwidth) would do.
+
 ## Rules kept from now on
 
 - Ideas are looked for in used data; claims are tested on unused data with rules

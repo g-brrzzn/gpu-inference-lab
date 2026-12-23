@@ -1,0 +1,14 @@
+{
+ "k=4": {
+  "predicted_ms": 9.683,
+  "measured_ms": 14.614,
+  "error": -0.337,
+  "tokens_per_round": 4.28
+ },
+ "k=6": {
+  "predicted_ms": 12.365,
+  "measured_ms": 12.223,
+  "error": 0.012,
+  "tokens_per_round": 5.59
+ }
+}

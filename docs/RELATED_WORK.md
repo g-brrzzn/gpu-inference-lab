@@ -89,3 +89,6 @@ baselines that differ from ours. Sources were read on 2026-12-21; arXiv items ma
 - Agreement among cheap answers to decide when to call a larger model: semantic cascades,
   arXiv 2509.21837. F30 and F38 find no gain from it in wall time on one GPU.
 - How much parallelism is nearly free: arXiv 2605.30851.
+- Predicting latency on GPUs not seen before: KernelSight-LM, arXiv 2606.28565; WattGPU,
+  arXiv 2607.02391. Hardware-aware search of speculative settings: SpecSearch, arXiv
+  2611.22296. None of them chooses between model size, drafts and votes by accuracy.

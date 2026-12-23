@@ -1,0 +1,36 @@
+{
+ "k=3": {
+  "measured_ms": 8.711,
+  "passes_ms": [
+   12.69,
+   8.71,
+   8.68
+  ],
+  "tokens_per_round": 3.56,
+  "mean_s": 1.049
+ },
+ "k=4": {
+  "measured_ms": 9.94,
+  "passes_ms": [
+   9.6,
+   9.94,
+   10.23
+  ],
+  "tokens_per_round": 4.28,
+  "mean_s": 0.82,
+  "predicted_ms": 9.683,
+  "error": -0.026
+ },
+ "k=6": {
+  "measured_ms": 12.65,
+  "passes_ms": [
+   13.06,
+   12.65,
+   12.32
+  ],
+  "tokens_per_round": 5.67,
+  "mean_s": 0.793,
+  "predicted_ms": 12.365,
+  "error": -0.023
+ }
+}

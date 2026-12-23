@@ -220,3 +220,5 @@ Short dated entries: what was done, what was learned, what is next.
   1050-1318 are still unused.
 - 2026-12-23: docs/RESEARCH_PLAN.md holds the question, hypotheses H1-H3 and the order of
   work. Steps 1 and 2 need no GPU and come first.
+- 2026-12-23: H1 holds (F39). When timing several settings, warm up after all graph
+  captures and rotate the order: the first setting timed can come out 15-50% slow.

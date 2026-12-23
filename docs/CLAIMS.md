@@ -31,6 +31,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Stopping at 3 of 8 agreeing saves 21-22% of the vote's time | F31, problems not used to choose the rule |
 | Parallel answers drafting for each other decode 1.28-1.31x faster | F32 |
 | 32-row steps are 11% faster with launch configs tuned at that width and one-kernel sampling | F33 |
+| Step times follow from model shape and five GPU constants: 2-6% error on a blind prediction, 14% at worst on known times | F39, this GPU only |
 
 ## Exploratory
 

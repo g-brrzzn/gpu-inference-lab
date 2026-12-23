@@ -1280,3 +1280,54 @@ does about as well. "Speculative Decoding Already Knows Where Your Model Is Unsu
 than the 3B alone (83.7% in 1.47 s). As in F30, the cascade does not pay.
 
 What is left to look for is in docs/RESEARCH_PLAN.md.
+
+## F39. Step times can be predicted from the model's shape and five constants of the GPU: 6% mean error on models left out of the fit, 2-6% on a blind prediction
+
+Hypothesis H1 of docs/RESEARCH_PLAN.md (`bench/predict_time.py`,
+`results/predict_time.json`). W is the GB of INT8 weights read per step, L the layers,
+rows the tokens in the step:
+
+- one-token step: W / 568.7 GB/s + 16.1 us x L
+- step of up to 16 rows: W / 543.6 GB/s + 32.0 us x L + 45.8 us x rows x W
+
+The constants are fitted on Qwen2.5-0.5B and 1.5B. The bandwidths come out near the 562
+GB/s measured directly (F1), which was not used in the fit.
+
+**Left out of the fit** (times already known when the model was written):
+
+| Model | Configurations | Error |
+|---|---|---|
+| Llama-3.2-1B | one-token step | -1.7% |
+| Qwen2.5-3B | one-token step | -6.5% |
+| Qwen2.5-3B | 7 parallel-answer steps, 1-16 rows | -14.2% to +6.2% |
+| Qwen2.5-3B | 40 votes end to end, decode time | +8.4% |
+
+Mean 6.1%, worst 14.2%, under the 15% limit but not by much. The two worst cells are the
+3B at 1 and 2 answers, which were measured as slower than 4 answers and are suspect.
+Weight bytes over bandwidth alone is off by 28.5% on average.
+
+**Blind** (prediction committed in cb16d16, measured afterwards with
+`bench/predict_round.py`): one round of speculative decoding with the 0.5B draft.
+
+| Target, k | Predicted | Measured | Error | First try, measured |
+|---|---|---|---|---|
+| 1.5B, 4 | 9.68 ms | 9.94 ms | -2.6% | 14.61 ms |
+| 1.5B, 6 | 12.37 ms | 12.65 ms | -2.3% | 12.22 ms |
+| 3B, 4 | 13.18 ms | 14.03 ms | -6.1% | 15.75 ms |
+| 3B, 6 | 16.00 ms | 16.50 ms | -3.0% | 15.92 ms |
+
+The first try missed k = 4 by 34% and 16%. It gave k = 4 a longer round than k = 6, which
+does more work, so the measurement was at fault: k = 4 ran first, after too short a
+warm-up. The repeat warms up for 5 s and takes the median of three passes in rotating
+order. It was changed after seeing the miss, so both are kept
+(`results/predict_round_first_try_*.json`).
+
+**Consequence for F35 and F37.** `--tune` there always timed the smallest k first and may
+have put it at a disadvantage. In the repeat k = 6 is still the fastest per answer for both
+models on GSM8K. On ARC-Challenge k was not retested; a better k would make arms B and C
+faster, not less accurate.
+
+Limits: one GPU, one engine, INT8, up to 16 rows, contexts under 1024 tokens. Tokens
+accepted per round must be measured for each pair of models and task (4.1-4.3 at k = 4,
+5.2-5.7 at k = 6 here). Predicting latency from hardware figures is itself known (arXiv
+2606.28565, 2607.02391); here it is a means to H3.

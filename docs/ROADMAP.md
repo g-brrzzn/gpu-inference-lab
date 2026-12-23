@@ -125,6 +125,8 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       split, freeze, run
 - [x] Voting on a second task: +6.2 points on ARC-Challenge (F37)
 - [x] Free signs of wrong answers from stored runs: weak or already published (F38)
+- [x] H1, predicting step times from five GPU constants: holds here (F39)
+- [ ] The same constants measured on a second GPU, predictions committed first
 - [ ] Next steps in order, with the condition that ends each: docs/RESEARCH_PLAN.md
 - [ ] Does voting on the largest model that fits beat that model answering once? The case
       F37 leaves open
