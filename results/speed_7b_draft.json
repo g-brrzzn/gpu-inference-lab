@@ -1,0 +1,262 @@
+{
+ "none": {
+  "tok_s": 101.4,
+  "mean_wall_s": 4.196,
+  "gpu_mb": 5496,
+  "rows": [
+   {
+    "wall_s": 2.831,
+    "tokens": 287,
+    "ms": 2780.109,
+    "draft_n": null,
+    "accepted": null
+   },
+   {
+    "wall_s": 5.124,
+    "tokens": 512,
+    "ms": 5053.142,
+    "draft_n": null,
+    "accepted": null
+   },
+   {
+    "wall_s": 3.061,
+    "tokens": 301,
+    "ms": 3002.016,
+    "draft_n": null,
+    "accepted": null
+   },
+   {
+    "wall_s": 5.112,
+    "tokens": 512,
+    "ms": 5018.252,
+    "draft_n": null,
+    "accepted": null
+   },
+   {
+    "wall_s": 5.129,
+    "tokens": 512,
+    "ms": 5055.872,
+    "draft_n": null,
+    "accepted": null
+   },
+   {
+    "wall_s": 4.157,
+    "tokens": 407,
+    "ms": 4021.96,
+    "draft_n": null,
+    "accepted": null
+   },
+   {
+    "wall_s": 3.014,
+    "tokens": 301,
+    "ms": 2966.873,
+    "draft_n": null,
+    "accepted": null
+   },
+   {
+    "wall_s": 5.141,
+    "tokens": 512,
+    "ms": 5066.799,
+    "draft_n": null,
+    "accepted": null
+   }
+  ],
+  "same_text_as_none": 8,
+  "accepted_share": null
+ },
+ "k=3": {
+  "tok_s": 108.4,
+  "mean_wall_s": 3.976,
+  "gpu_mb": 6248,
+  "rows": [
+   {
+    "wall_s": 2.49,
+    "tokens": 277,
+    "ms": 2429.291,
+    "draft_n": 285,
+    "accepted": 181
+   },
+   {
+    "wall_s": 4.996,
+    "tokens": 512,
+    "ms": 4896.324,
+    "draft_n": 559,
+    "accepted": 324
+   },
+   {
+    "wall_s": 3.091,
+    "tokens": 316,
+    "ms": 3042.514,
+    "draft_n": 372,
+    "accepted": 191
+   },
+   {
+    "wall_s": 4.225,
+    "tokens": 512,
+    "ms": 4112.926,
+    "draft_n": 500,
+    "accepted": 344
+   },
+   {
+    "wall_s": 3.926,
+    "tokens": 512,
+    "ms": 3846.928,
+    "draft_n": 435,
+    "accepted": 366
+   },
+   {
+    "wall_s": 4.776,
+    "tokens": 415,
+    "ms": 4641.309,
+    "draft_n": 471,
+    "accepted": 257
+   },
+   {
+    "wall_s": 3.439,
+    "tokens": 314,
+    "ms": 3356.911,
+    "draft_n": 357,
+    "accepted": 194
+   },
+   {
+    "wall_s": 4.866,
+    "tokens": 512,
+    "ms": 4773.542,
+    "draft_n": 458,
+    "accepted": 358
+   }
+  ],
+  "same_text_as_none": 1,
+  "accepted_share": 0.644
+ },
+ "k=4": {
+  "tok_s": 120.6,
+  "mean_wall_s": 3.529,
+  "gpu_mb": 6021,
+  "rows": [
+   {
+    "wall_s": 2.131,
+    "tokens": 267,
+    "ms": 2055.186,
+    "draft_n": 320,
+    "accepted": 186
+   },
+   {
+    "wall_s": 4.698,
+    "tokens": 512,
+    "ms": 4641.446,
+    "draft_n": 693,
+    "accepted": 337
+   },
+   {
+    "wall_s": 3.024,
+    "tokens": 310,
+    "ms": 2981.262,
+    "draft_n": 440,
+    "accepted": 199
+   },
+   {
+    "wall_s": 4.103,
+    "tokens": 512,
+    "ms": 4019.939,
+    "draft_n": 600,
+    "accepted": 361
+   },
+   {
+    "wall_s": 3.416,
+    "tokens": 512,
+    "ms": 3342.642,
+    "draft_n": 497,
+    "accepted": 386
+   },
+   {
+    "wall_s": 4.08,
+    "tokens": 407,
+    "ms": 3960.542,
+    "draft_n": 568,
+    "accepted": 264
+   },
+   {
+    "wall_s": 3.259,
+    "tokens": 314,
+    "ms": 3185.366,
+    "draft_n": 444,
+    "accepted": 202
+   },
+   {
+    "wall_s": 3.52,
+    "tokens": 497,
+    "ms": 3435.255,
+    "draft_n": 500,
+    "accepted": 371
+   }
+  ],
+  "same_text_as_none": 1,
+  "accepted_share": 0.568
+ },
+ "k=6": {
+  "tok_s": 120.1,
+  "mean_wall_s": 3.547,
+  "gpu_mb": 6073,
+  "rows": [
+   {
+    "wall_s": 2.309,
+    "tokens": 267,
+    "ms": 2247.834,
+    "draft_n": 402,
+    "accepted": 200
+   },
+   {
+    "wall_s": 4.736,
+    "tokens": 512,
+    "ms": 4651.452,
+    "draft_n": 908,
+    "accepted": 359
+   },
+   {
+    "wall_s": 3.237,
+    "tokens": 310,
+    "ms": 3180.762,
+    "draft_n": 618,
+    "accepted": 206
+   },
+   {
+    "wall_s": 3.964,
+    "tokens": 512,
+    "ms": 3878.575,
+    "draft_n": 771,
+    "accepted": 382
+   },
+   {
+    "wall_s": 3.228,
+    "tokens": 512,
+    "ms": 3136.308,
+    "draft_n": 584,
+    "accepted": 413
+   },
+   {
+    "wall_s": 4.122,
+    "tokens": 407,
+    "ms": 4004.335,
+    "draft_n": 756,
+    "accepted": 280
+   },
+   {
+    "wall_s": 3.135,
+    "tokens": 314,
+    "ms": 3070.094,
+    "draft_n": 594,
+    "accepted": 214
+   },
+   {
+    "wall_s": 3.646,
+    "tokens": 497,
+    "ms": 3570.845,
+    "draft_n": 636,
+    "accepted": 390
+   }
+  ],
+  "same_text_as_none": 1,
+  "accepted_share": 0.464
+ }
+}

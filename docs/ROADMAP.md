@@ -126,7 +126,14 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
 - [x] Voting on a second task: +6.2 points on ARC-Challenge (F37)
 - [x] Free signs of wrong answers from stored runs: weak or already published (F38)
 - [x] H1, predicting step times from five GPU constants: holds here (F39)
-- [ ] The same constants measured on a second GPU, predictions committed first
+- [x] Pilot of the 7B vote: fits, 1.7-1.8x the time, tasks too easy to show a gain (F40)
+- [x] Second pilot, MMLU-Pro: +10 points on 88 questions, p = 0.064, time unstable (F41)
+- [x] Cause of the two step speeds, and the 7B with a draft model (F42)
+- [x] Protocol 3 drafted, with runner and judge (docs/PROTOCOL3.md)
+- [x] Protocol 3 rehearsed with the clocks left to the driver (F43): the vote takes 2.4x the time
+- [x] Freeze protocol 3
+- [ ] Protocol 3 on unused MMLU-Pro questions
+- [ ] H3 on this GPU, against the simple rule "largest model that fits, with a draft"
 - [ ] Next steps in order, with the condition that ends each: docs/RESEARCH_PLAN.md
 - [ ] Does voting on the largest model that fits beat that model answering once? The case
       F37 leaves open
@@ -135,6 +142,8 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
 
 ## Decisions
 
+- One GPU only (2026-12-27): the research stays on the RTX 3070 Ti, since no second GPU is
+  available. Claims are limited to it.
 - Native Windows first, no WSL2: phase 0 and the PyTorch/C++ work run natively.
   WSL2 is the fallback if Triton or Nsight tooling blocks progress on Windows.
 - llama.cpp b13554 CUDA 12.4 build: the CUDA 13.5 build needs a newer driver than the

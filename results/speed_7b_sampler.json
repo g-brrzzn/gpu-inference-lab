@@ -1,0 +1,42 @@
+{
+ "CPU, one request": {
+  "draws": 1200,
+  "cells": 52,
+  "chi2": 44.8,
+  "p": 0.717,
+  "pairs_alike": 0.0105,
+  "pairs_alike_expected": 0.0094,
+  "distinct_texts_of_8": 8,
+  "wall_ms_per_step_with_prompt": 33.01
+ },
+ "CPU, one request, top-k 1000": {
+  "draws": 1200,
+  "cells": 52,
+  "chi2": 60.4,
+  "p": 0.173,
+  "pairs_alike": 0.011,
+  "pairs_alike_expected": 0.0094,
+  "distinct_texts_of_8": 8,
+  "wall_ms_per_step_with_prompt": 31.48
+ },
+ "GPU, one request": {
+  "draws": 1200,
+  "cells": 52,
+  "chi2": 374.1,
+  "p": 0.0,
+  "pairs_alike": 1.0,
+  "pairs_alike_expected": 0.0094,
+  "distinct_texts_of_8": 8,
+  "wall_ms_per_step_with_prompt": 31.0
+ },
+ "GPU, 8 requests": {
+  "draws": 1200,
+  "cells": 52,
+  "chi2": 43.2,
+  "p": 0.773,
+  "pairs_alike": 0.0114,
+  "pairs_alike_expected": 0.0094,
+  "distinct_texts_of_8": 8,
+  "wall_ms_per_step_with_prompt": 15.46
+ }
+}

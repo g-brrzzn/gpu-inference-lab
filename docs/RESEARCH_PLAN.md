@@ -1,6 +1,7 @@
 # Research plan
 
-Written 2026-12-23, after two confirmatory tests (F35, F37). It says where something new
+Written 2026-12-23, after two confirmatory tests (F35, F37); scope narrowed to one GPU on
+2026-12-27. It says where something new
 could still be found, how each idea could fail, and in what order to spend GPU time.
 
 ## What is not new here
@@ -25,13 +26,28 @@ GPU was found, in searches that were short. Close neighbours: arXiv 2505.19634 (
 concurrency between branches and speculation), arXiv 2605.30851 (how much parallelism is
 nearly free), arXiv 2404.00725 (small models with many samples, by compute).
 
+**Scope: one GPU, the RTX 3070 Ti 8 GB.** No second GPU is available, so nothing here is
+claimed for other hardware.
+
+The closest neighbour found is "Not All Bits Are Equal" (arXiv 2510.10964, found
+2026-12-27, main sections read): model size, precision and votes under a fixed *memory*
+budget, Qwen3 models, with latency measured separately on an A100 80 GB. It reports that
+votes pay off only from about 4.2 GB of weights up. No draft models or prediction of the
+best configuration were seen in it. What remains here is a *time* limit on a card where
+memory also binds, with drafting as a third option.
+
 ## Hypotheses
 
 | | Hypothesis | Fails if |
 |---|---|---|
 | H1 | Time per answer follows from a few short measurements (weight bytes, bandwidth, cost per row, tokens accepted) | error above 15% on configurations not used to fit it |
 | H2 | When no larger model fits in memory, voting on the largest one that fits beats its single answer by 3 points or more | the 95% interval of the gain includes 0, or lies below 3 points |
-| H3 | H1 plus accuracy measured once per model picks the best configuration for a time limit on a GPU it has not seen | it picks a configuration more than 3 points below the best one measured |
+| H3 | On this GPU, H1 plus accuracy measured once per model picks the best configuration for a time limit, on a task not used to build it | it picks a configuration more than 3 points below the best one measured, or does no better than the simple rule below |
+
+**Simple rule H3 must beat:** the largest model that fits the memory and the time limit,
+answering once with a draft model. On ARC-Challenge (F37) that rule loses only for limits
+between about 1.05 and 1.47 s, where the voting 1.5B beats the drafted 1.5B. If the
+prediction only repeats the rule, the rule is the result.
 
 H3 is the possible contribution. H1 and H2 are what it stands on. H2 alone would turn
 F37's advice into a tested rule; H1 alone is a useful tool.
@@ -42,8 +58,8 @@ F37's advice into a tested rule; H1 alone is a useful tool.
 |---|---|---|---|
 | 1 | Read the three neighbours in full and search again, looking for H3 | none | someone has done H3: change the question |
 | 2 | H1 on stored runs: fit on some configurations, predict the others | none | the error is above 15% after one revision |
-| 3 | H2, as protocol 3: 7B in 4 bits, one drafted answer against a vote | pilot 15 min, then sessions | the pilot shows that votes at that size need more memory than there is |
-| 4 | H3 on a second GPU, predictions committed before the run | another machine | no second GPU: the paper claims one GPU only |
+| 3 | H2, as protocol 3: 7B in 4 bits, one answer against a vote, on a harder task | pilot done (F40), then sessions | a pilot on the harder task shows no room for 3 points |
+| 4 | H3 on this GPU: choices for several time limits committed before running a new task | sessions | the choices never differ from the simple rule |
 | 5 | Paper: question, map, two or three confirmatory tests, what failed | none | |
 
 Steps 1 and 2 come first because they cost no GPU time and can end the idea.
@@ -60,9 +76,17 @@ Steps 1 and 2 come first because they cost no GPU time and can end the idea.
   H3. The question stays open as far as was looked.
 - **Step 2, done 2026-12-23.** H1 holds on this GPU (F39): 6% mean error on models left out,
   2-6% on a blind prediction.
-- **Step 4 can come before step 3.** H1 is only worth much if its constants can be
-  measured in minutes on another GPU and still predict it. A free cloud notebook GPU (for
-  example a T4: older architecture, 16 GB, about half the bandwidth) would do.
+- **Step 3, first pilot done 2026-12-27 (F40).** Eight answers of the 7B fit (5.6 GB peak)
+  at 1.7-1.8x the time of one. ARC-Challenge and GSM8K are too easy for it: at most 2-3
+  points to gain.
+- **Step 3, second pilot done 2026-12-27 (F41).** On MMLU-Pro there is room: the vote leads by
+  10 points on 88 questions (p = 0.064). Go on to protocol 3 once its open points are closed.
+- **Step 3, open points closed 2026-12-27 (F42).** The slow votes came from the server slot.
+  Settings for protocol 3: vote as 8 requests sampled on the GPU; rival with the 0.5B as
+  draft, 4 guesses. Expected ratio about 1.6x.
+- **Step 3, protocol 3 drafted** ([PROTOCOL3.md](PROTOCOL3.md)). Rehearsed on 2026-12-28 with the
+  clocks left to the driver (F43). Next: freeze it.
+- **Open for H1:** repeat the 3B steps at 1 and 2 answers, the two worst cells of F39.
 
 ## Rules kept from now on
 
@@ -76,5 +100,5 @@ Steps 1 and 2 come first because they cost no GPU time and can end the idea.
 
 ## Unused data
 
-GSM8K test 1050-1318 (269 problems). ARC-Challenge is used up. Protocol 3 needs a new
-set of about 1000 questions or more.
+GSM8K test 1050-1318 (269 problems). ARC-Challenge is used up. MMLU-Pro test, positions
+88 onwards of the fixed order in `bench/pilot_vote_7b.py` (11916 questions), for protocol 3.

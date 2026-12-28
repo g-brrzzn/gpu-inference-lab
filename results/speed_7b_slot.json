@@ -1,0 +1,70 @@
+{
+ "CPU sampling": {
+  "8 requests": {
+   "median_ms_per_step": 17.93,
+   "runs": [
+    17.75,
+    18.07,
+    17.93
+   ]
+  },
+  "one request in slot 7": {
+   "median_ms_per_step": 30.66,
+   "runs": [
+    30.66,
+    30.49,
+    30.68
+   ]
+  },
+  "one request in slot 1": {
+   "median_ms_per_step": 31.41,
+   "runs": [
+    31.37,
+    31.49,
+    31.41
+   ]
+  },
+  "one request in slot 0": {
+   "median_ms_per_step": 17.31,
+   "runs": [
+    19.63,
+    17.31,
+    17.14
+   ]
+  }
+ },
+ "GPU sampling": {
+  "8 requests": {
+   "median_ms_per_step": 14.02,
+   "runs": [
+    14.02,
+    13.86,
+    14.12
+   ]
+  },
+  "one request in slot 7": {
+   "median_ms_per_step": 27.85,
+   "runs": [
+    28.36,
+    27.48,
+    27.85
+   ]
+  },
+  "one request in slot 1": {
+   "median_ms_per_step": 29.73,
+   "runs": [
+    30.8,
+    29.73,
+    29.64
+   ]
+  },
+  "one request in slot 0": {
+   "median_ms_per_step": 13.43,
+   "runs": [
+    13.29,
+    13.43,
+    13.67
+   ]
+  }
+ }
+}

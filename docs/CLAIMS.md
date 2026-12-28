@@ -31,6 +31,8 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Stopping at 3 of 8 agreeing saves 21-22% of the vote's time | F31, problems not used to choose the rule |
 | Parallel answers drafting for each other decode 1.28-1.31x faster | F32 |
 | 32-row steps are 11% faster with launch configs tuned at that width and one-kernel sampling | F33 |
+| A vote of 8 from a 4-bit 7B fits in 8 GB and takes 1.7-1.8x the time of its single answer in llama.cpp | F40, 200 used questions; F41 measured 2.9x, an artefact of the server slot (F42) |
+| A 0.5B draft makes the 7B's single answer 1.19x faster in llama.cpp | F42, 8 questions |
 | Step times follow from model shape and five GPU constants: 2-6% error on a blind prediction, 14% at worst on known times | F39, this GPU only |
 
 ## Exploratory
@@ -39,7 +41,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 |---|---|
 | Qwen2.5-7B Q4_K_M answering once is 3-5 points above the votes | 100 problems cannot resolve it (F34) |
 | When 3 of 8 answers do not agree, the answer is usually wrong (right 21% of the time) | 28 problems (F35); needs its own test as a confidence signal |
-| Voting pays off when the larger model does not fit in memory | Follows from F37; never tested at the memory limit |
+| Voting pays off when the larger model does not fit in memory | Follows from F37; the 7B vote leads its single answer by 10 points on 88 MMLU-Pro questions, p = 0.064 (F41), and tasks of F40 were too easy. Needs protocol 3 |
 | A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |
 
 ## Rejected

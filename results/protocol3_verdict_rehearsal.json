@@ -1,0 +1,49 @@
+{
+ "questions": 25,
+ "accuracy_S": 36.0,
+ "accuracy_V": 56.0,
+ "gap_points": 20.0,
+ "gap_95": [
+  4.0,
+  36.0
+ ],
+ "only_V_right": 5,
+ "only_S_right": 0,
+ "sign_test_p": 0.0625,
+ "verdict": "undecided",
+ "time_same_clock": "not reported: 25 questions, 100 needed",
+ "time_all": {
+  "questions": 25,
+  "seconds_S": 6.54,
+  "seconds_V": 15.67,
+  "ratio": 2.4,
+  "ratio_95": [
+   2.15,
+   2.69
+  ]
+ },
+ "clock_states": {
+  "S": {
+   "reduced": 25
+  },
+  "V": {
+   "reduced": 25
+  }
+ },
+ "side": {
+  "no_letter_S": 1,
+  "no_letter_V": 1,
+  "gap_where_both_gave_a_letter": 20.8,
+  "S_cut_at_cap": 1,
+  "votes_stopped_at_3": 24,
+  "median_ms_per_token": {
+   "S": 11.94,
+   "V": 29.82
+  },
+  "median_core_mhz": {
+   "S": null,
+   "V": null
+  },
+  "max_drain_s": 1.0
+ }
+}

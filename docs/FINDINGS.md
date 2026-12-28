@@ -1331,3 +1331,138 @@ Limits: one GPU, one engine, INT8, up to 16 rows, contexts under 1024 tokens. To
 accepted per round must be measured for each pair of models and task (4.1-4.3 at k = 4,
 5.2-5.7 at k = 6 here). Predicting latency from hardware figures is itself known (arXiv
 2606.28565, 2607.02391); here it is a means to H3.
+
+## F40. Pilot of H2: a vote of 8 from a 4-bit 7B fits in 8 GB and costs 1.7-1.8x one answer, but the two tasks used so far leave it almost nothing to gain
+
+Exploratory, on questions already used (`bench/pilot_vote_7b.py`,
+`results/pilot_vote_7b_{arc,gsm8k}.json`). Qwen2.5-7B-Instruct Q4_K_M in llama.cpp b13554,
+8 slots of 1024 tokens, 512-token cap. One greedy answer, then 8 at temperature 0.7 from
+one request; the stopped vote ends when 3 agree. No draft model in either arm.
+
+| 100 questions each | One answer | Vote stopped at 3 | All 8 | Any of the 8 right |
+|---|---|---|---|---|
+| ARC-Challenge test 0-99 | 91%, 3.29 s | 89%, 5.86 s (1.78x) | 90%, 7.53 s | 93% |
+| GSM8K test 300-399 | 93%, 3.10 s | 95%, 5.20 s (1.68x) | 95%, 6.74 s | 96% |
+
+- **Memory is not the obstacle.** The whole card peaked at 5.6 GB, desktop included.
+- **Accuracy is not resolved, and cannot be here.** The stopped vote alone was right on 0
+  and 3 questions, the single answer alone on 2 and 1. All 8 answers were the same on 79 of
+  100 questions in both tasks. Even a perfect choice among the 8 would add only 2-3 points
+  to the single answer, so a gain of 3 points cannot be shown on these tasks.
+- **Consequence for H2.** It needs a task on which one answer of the 7B is often wrong.
+  Whether voting helps there is open: more errors leave more room, but also more votes won
+  by a wrong answer.
+- The single answers repeat those of F34 on all 100 problems. They were served at a steady
+  96-100 tok/s, without the slowdown of F28, so 3.1 s replaces F34's 4.2 s estimate.
+- Eight answers give 340-350 tok/s in total against 96-98 for one.
+- Limits: 100 questions per task, one sampling seed per question, llama.cpp only.
+
+## F41. Second pilot of H2, on MMLU-Pro: the 7B vote has room and leads by 10 points on 88 questions, not yet resolved; its time came out unstable
+
+Exploratory (`bench/pilot_vote_7b.py --task mmlu_pro`, `results/pilot_vote_7b_mmlu_pro.json`).
+Setup of F40, but answers of up to 1024 tokens. Questions come from the MMLU-Pro test split
+in a fixed random order (28 of 12032 left out for length). 100 were planned; the 38-minute
+limit ended the run at 88. Positions 88 onwards are unused.
+
+| 88 questions | One answer | Vote stopped at 3 | All 8 | Any of the 8 right |
+|---|---|---|---|---|
+| Accuracy | 44.3% | 54.5% | 54.5% | 72.7% |
+| Seconds per question | 5.95 | 17.08 | 19.99 | |
+
+- **Gap 10.2 points** (95% bootstrap interval 1.1-19.3): only the vote right on 14
+  questions, only the single answer on 5, sign test p = 0.064. A lead, not a result.
+- A single sampled answer is right 48.9% of the time, more than the greedy one. About half
+  of the gap is therefore greedy against sampling, and may be chance.
+- 10 greedy answers gave no letter, all 10 cut at 1024 tokens. That explains 2 of the
+  vote's 14 wins.
+- Every stopping rule from 2 to 8 agreeing gives the same 54.5%. They pick different answers
+  on 8 questions at most, and gains and losses cancel out.
+- **Agreement carries information here:** with 7-8 equal answers the vote is right on 29 of
+  37 questions, otherwise on 19 of 51.
+
+**The time is not usable yet.** The measured ratio is 2.87x, but 8-answer steps ran at two
+speeds, about 20 ms (24 questions, ratio 1.95x) and about 30 ms (64 questions, 3.14x), while
+the single answers stayed at 97-100 tok/s. In F40 the steps took 19-20 ms throughout. At
+19.5 ms the ratio would be about 1.9x (estimate). A short check with one question repeated 9
+times gave 17-21 ms with slots of 2048 tokens as well as 1024, apart from the first three
+runs after a cold start (27-45 ms), so the larger slots are not the cause. The cause
+is the slot that received the request (F42).
+
+**Sample size.** Exactly one side is right on 22% of the questions. With that share, 500
+questions detect a true gap of 7 points with probability 0.90 and one of 5 with 0.63; 1000
+questions give 1.00 and 0.92, and only 0.50 for 3 points.
+
+## F42. The 7B vote's two speeds come from the llama-server slot its request lands in; sent as 8 requests and sampled on the GPU, a vote step costs 14 ms against 10 for one answer. A draft model speeds the single answer up by 1.19x
+
+`bench/speed_7b.py`, `results/speed_7b_{slot,vote,sampler,draft}.json`; Qwen2.5-7B Q4_K_M,
+llama.cpp b13554, 8 slots of 2048 tokens (one slot for the draft test).
+
+**Slot.** One request for 8 answers (`n_cmpl`) is fast only if it lands in slot 0. Median
+ms per step, 3 runs of 200 tokens per answer:
+
+| 8 answers | Sampled on the CPU | Sampled on the GPU |
+|---|---|---|
+| One request, forced into slot 0 | 17.3 | 13.4 |
+| One request, forced into slot 1 | 31.4 | 29.7 |
+| One request, forced into slot 7 | 30.7 | 27.9 |
+| 8 requests sent together | 17.9 | **14.0** |
+
+The logs of the pilots agree. In F41 the votes in slot 0 took 17-24 ms per step and those
+elsewhere 29-38 ms, with no overlap; in F40 every vote happened to land in slot 0. So
+F40's times stand and F41's 2.87x is an artefact. Why the slot matters inside llama.cpp was
+not looked into. F28's slowdown had a single slot and is not explained by this.
+
+**Where sampling runs.** On the CPU, drawing from the whole vocabulary for 8 answers costs
+about 4.4 ms per step (17.3 ms, against 12.9 with top-k 40), and 2.3 ms more with 6 busy CPU
+processes. On the GPU (`--backend-sampling`) it costs about 1 ms, and 0.6 ms more.
+
+**A trap.** With GPU sampling, the 8 answers of *one* request always began with the same
+token (100% of pairs, 0.9% expected by chance), so they are not independent. With 8
+requests, 1200 first tokens fit the model's probabilities (chi-square p = 0.77; CPU
+sampling: 0.72) and are alike as often as chance (1.1%). Votes should therefore use 8
+requests with GPU sampling.
+
+**Draft model** (0.5B Q8_0, greedy, first 8 questions of F41, up to 512 tokens):
+
+| Guesses per round | Tokens/s | Mean seconds | Guesses accepted |
+|---|---|---|---|
+| none | 101.4 | 4.20 | |
+| 3 | 108.4 | 3.98 | 64% |
+| 4 | **120.6** | **3.53** | 57% |
+| 6 | 120.1 | 3.55 | 46% |
+
+Unlike with the 1.5B (F28), drafting pays off here: 1.19x, on 8 questions. The text differs
+from the plain run on 7 of the 8, so accuracy has to be measured on the drafted answers.
+
+**Expected cost of a vote** (estimate, F41's lengths): about 8 s per question at 14 ms per
+step, against about 5 s for a drafted answer, a ratio of about 1.6x.
+
+## F43. Under llama-server the driver can hold the GPU at reduced clocks, which makes answers 1.5-1.8x slower
+
+Seen while rehearsing protocol 3 (`bench/protocol3.py --check`,
+`results/protocol3_check.json`): the same question four times per arm, 7B Q4_K_M.
+
+| Arm | ms per token, four runs | Lowest memory clock, MHz |
+|---|---|---|
+| One answer with a draft model | 16.9, 15.9, 16.1, 15.9 | 5001 in all |
+| One answer without draft | 19.1, 14.5, 11.2, 11.1 | 5001, 5001, 9251, 9251 |
+| Vote of 8 | 20.4, 25.0, 23.9, 23.3 | 5001 in all |
+
+- At full clocks one answer takes about 10 ms per token and a vote step 14 ms (F42).
+- In the slow state the card reports P3, about 780 MHz for the cores instead of 1750-1850 and
+  about 110 W instead of 280, at 60 degrees and 90% use, with no thermal or power limit
+  active. So the driver chooses it; why is not known.
+- It comes and goes: the runs of F42, about two hours earlier with the same settings, were at
+  full speed.
+- Second check, 2026-12-28, after "Prefer maximum performance" was reported as set for
+  llama-server.exe: one answer with a draft 15.1-16.5 ms per token and the vote 17.4-25.0, still
+  at 5001 MHz; without draft 9.9-10.5 at 9251 in all four runs. The results file now holds this
+  check; the table above is the first one.
+- The cores drop together with the memory (`results/protocol3_check_core.json`): about 780 MHz
+  whenever the memory is at 5001, 1758-1815 when it is at 9251. A vote began at full clocks and
+  fell to the reduced ones by its second run. In the rehearsal of protocol 3 all 50 answers ran
+  at the reduced clock.
+- It may also explain F28, where llama-server fell from about 215 to 120 tok/s: a factor of
+  0.56, close to 5001 / 9251 = 0.54. The clock was not read then, so this is a guess.
+- Timings with llama-server should store the memory clock next to each number. The engine's
+  own timings (F29 and others) were not checked for this.

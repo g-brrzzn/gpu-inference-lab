@@ -72,3 +72,13 @@ two safetensors shards) and `.cache/data/gsm8k_test.parquet` (`openai/gsm8k`, fi
 Added for F34: `models/Qwen2.5-7B-Instruct-GGUF` (`hf download
 Qwen/Qwen2.5-7B-Instruct-GGUF --include "qwen2.5-7b-instruct-q4_k_m*"`, two parts; llama.cpp
 is given the first).
+
+## MMLU-Pro (F41, protocol 3)
+
+`TIGER-Lab/MMLU-Pro` from Hugging Face, 4.2 MB, revision
+`b189ec765aa7ed75c8acfea42df31fdae71f97be`, in `.cache/data/mmlu_pro/data/`. Download again,
+with `HF_HOME` set as in AGENTS.md:
+
+```powershell
+.venv\Scripts\hf.exe download TIGER-Lab/MMLU-Pro --repo-type dataset --revision b189ec765aa7ed75c8acfea42df31fdae71f97be --include "data/*.parquet" --local-dir .cache\data\mmlu_pro
+```

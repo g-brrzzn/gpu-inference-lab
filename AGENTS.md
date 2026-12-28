@@ -11,8 +11,11 @@ model first (Qwen2.5-0.5B-Instruct), Llama-family architectures later.
 
 ## Where things are
 
-1. `docs/ROADMAP.md`: phases with checkboxes, and the decisions taken so far. **The
-   first unchecked item is the next task.**
+**Continuing the work? Start with `docs/NEXT_STEPS.md`:** current state, what blocks it, and
+the next steps with their commands. Update it when a step is finished.
+
+1. `docs/ROADMAP.md`: phases with checkboxes, and the decisions taken so far. The
+   order of work is in `docs/NEXT_STEPS.md`; many unchecked items here are optional.
 2. `docs/FINDINGS.md`: every measured result, numbered F1, F2, ... Cite these ids.
 3. `docs/SETUP.md`: hardware, what is installed and where, environment variables.
    `docs/RELATED_WORK.md`: prior work (megakernels, Marlin, ExLlama, ...) and how
@@ -222,3 +225,17 @@ Short dated entries: what was done, what was learned, what is next.
   work. Steps 1 and 2 need no GPU and come first.
 - 2026-12-23: H1 holds (F39). When timing several settings, warm up after all graph
   captures and rotate the order: the first setting timed can come out 15-50% slow.
+- 2026-12-27: Scope narrowed to this GPU. Pilot of the 7B vote (F40): it fits, 1.7-1.8x the
+  time, but ARC-Challenge and GSM8K leave at most 2-3 points to gain. Before testing a gain,
+  check that "any of the 8 right" sits well above the single answer. Next: a harder task.
+- 2026-12-27: Second pilot (F41), MMLU-Pro: the vote leads by 10 points on 88 questions, not
+  resolved. MMLU-Pro is unused from position 88 of the fixed order. llama-server steps with 8
+  slots ran at two speeds (20 and 30 ms): look at ms per step before quoting a time ratio.
+- 2026-12-27: F42. In llama-server, `n_cmpl` is slow outside slot 0, and with
+  `--backend-sampling` its answers share their first token: send 8 requests instead. Next:
+  protocol 3 on unused MMLU-Pro questions.
+- 2026-12-27: Protocol 3 drafted, not frozen. The driver can hold the memory clock at 5001 MHz
+  under llama-server (F43): run `bench/protocol3.py --check` before any timing with it.
+- 2026-12-28: Clocks are left to the driver (F43): protocol 3 stores them and compares times at
+  equal clocks. Rehearsal done, vote at 2.4x the time. Protocol 3 frozen; the test runs in short
+  sessions (docs/NEXT_STEPS.md, step 4).
