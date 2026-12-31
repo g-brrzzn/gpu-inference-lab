@@ -239,3 +239,8 @@ Short dated entries: what was done, what was learned, what is next.
 - 2026-12-28: Clocks are left to the driver (F43): protocol 3 stores them and compares times at
   equal clocks. Rehearsal done, vote at 2.4x the time. Protocol 3 frozen; the test runs in short
   sessions (docs/NEXT_STEPS.md, step 4).
+- 2026-12-31: Protocol 3 run (F44): the 7B vote beats its single answer by 5.0 points on
+  MMLU-Pro (p = 0.0066) for 2.23x the time; much of the gain is questions where the single answer
+  gave no letter. MMLU-Pro is unused from position 588. `server()` in `bench/speed_7b.py` goes on
+  after about 2 minutes even if the model is not loaded, and the first request then fails: rerun.
+  Next: design H3 (docs/NEXT_STEPS.md, step 6).

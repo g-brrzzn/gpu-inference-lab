@@ -87,3 +87,27 @@ interval 2.15-2.69. 24 of 25 votes stopped at the third equal answer; stopped an
 within 1.0 s. S was right on 9 and V on 14, which is not new evidence: F41 used these questions.
 The core clock was added to the stored data after this run and checked with `--check`; it
 changes no rule.
+
+## Outcome (added after the run; everything above is unchanged)
+
+Run on 2026-12-28 and 2026-12-31, `results/protocol3_test.json` and
+`results/protocol3_verdict_test.json`. Both arms answered all 500 questions.
+
+- **Verdict: H2 supported; voting helps, but a gain below 3 points is not excluded.** V is right on
+  60.6% and S on 55.6%, gap 5.0 points (95% interval 1.6-8.4), only V right on 52 questions,
+  only S on 27, p = 0.0066.
+- **Time at equal clocks:** 2.23x (2.16-2.29), 11.89 s against 5.34 s, on 481 questions. As the
+  GPU ran: 2.21x (2.12-2.29) on all 500.
+- **Clocks:** S full on 442 questions, reduced on 50, mixed on 8; V 441, 47 and 12. Median core
+  clock 1905 MHz for S and 1818 MHz for V.
+- **Answers without a letter:** 45 for S and 10 for V. Where both gave a letter (454 questions)
+  the gap is 2.4 points. S reached the 1024-token limit on 37 questions.
+- **Votes stopped at 3:** 447 of 500. Stopped answers were gone within 1.05 s. Median ms per
+  token: 8.9 for S, 17.9 for V.
+
+The expected outcome held: 5-9 points, p < 0.05, at 2-2.5x the time.
+
+**Conditions of the run.** Other programs kept the CPU busy during part of the sessions of
+2026-12-31, which can lengthen the times of either arm. One session ended with an error before
+the first question of a block: the server had not finished loading the model. No question was
+lost or answered twice.

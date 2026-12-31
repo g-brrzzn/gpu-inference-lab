@@ -1466,3 +1466,34 @@ Seen while rehearsing protocol 3 (`bench/protocol3.py --check`,
   0.56, close to 5001 / 9251 = 0.54. The clock was not read then, so this is a guess.
 - Timings with llama-server should store the memory clock next to each number. The engine's
   own timings (F29 and others) were not checked for this.
+
+## F44. Confirmatory test 3: a vote of the 7B beats its own single answer by 5.0 points on MMLU-Pro for 2.2x the time; much of the gain is questions where the single answer gave no letter
+
+Rules frozen first ([PROTOCOL3.md](PROTOCOL3.md)), 500 unused MMLU-Pro questions,
+`bench/protocol3.py` and `bench/protocol3_judge.py`, `results/protocol3_test.json`,
+`results/protocol3_verdict_test.json`. Qwen2.5-7B Q4_K_M in llama.cpp b13554, up to 1024 tokens.
+
+| 500 questions | One greedy answer, 0.5B draft | Vote of 8, stopped at 3 |
+|---|---|---|
+| Accuracy | 55.6% | **60.6%** |
+| Seconds per question, equal clocks (481 questions) | 5.34 | 11.89 |
+| Answers without a letter | 45 | 10 |
+
+- **Gap 5.0 points** (95% interval 1.6-8.4), only the vote right on 52 questions, only the single
+  answer on 27, p = 0.0066. By the frozen rules H2 is supported, but a gain below 3 points is
+  not excluded.
+- **2.23x the time** (2.16-2.29) at equal clocks. The 1.6x estimated in F42 was too low.
+- The 10 points of the pilot (F41) were too high, as is common for a small sample.
+
+**Where the gain comes from** (counted after the verdict, so exploratory):
+
+- On 14 of the vote's 52 wins the single answer gave no letter. 37 of its 45 answers without a
+  letter were cut at 1024 tokens.
+- On the 454 questions where both gave a letter the gap is 2.4 points, 38 wins against 27, sign
+  test p = 0.21: not resolved. A longer limit for the single answer might therefore remove part
+  of the gain. Not tested.
+- When 3 answers agreed the vote was right on 291 of 447 questions (65%), otherwise on 12 of 53
+  (23%). This has the same direction as F35 and F41.
+
+Limits: one model, one task, one seed per answer. The test does not separate voting from sampling
+instead of greedy decoding.

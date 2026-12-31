@@ -1,0 +1,62 @@
+{
+ "questions": 500,
+ "accuracy_S": 55.6,
+ "accuracy_V": 60.6,
+ "gap_points": 5.0,
+ "gap_95": [
+  1.6,
+  8.4
+ ],
+ "only_V_right": 52,
+ "only_S_right": 27,
+ "sign_test_p": 0.00655,
+ "verdict": "H2 supported: voting helps; a gain below 3 points is not excluded",
+ "time_same_clock": {
+  "questions": 481,
+  "seconds_S": 5.34,
+  "seconds_V": 11.89,
+  "ratio": 2.23,
+  "ratio_95": [
+   2.16,
+   2.29
+  ]
+ },
+ "time_all": {
+  "questions": 500,
+  "seconds_S": 5.52,
+  "seconds_V": 12.18,
+  "ratio": 2.21,
+  "ratio_95": [
+   2.12,
+   2.29
+  ]
+ },
+ "clock_states": {
+  "S": {
+   "reduced": 50,
+   "full": 442,
+   "mixed": 8
+  },
+  "V": {
+   "reduced": 47,
+   "mixed": 12,
+   "full": 441
+  }
+ },
+ "side": {
+  "no_letter_S": 45,
+  "no_letter_V": 10,
+  "gap_where_both_gave_a_letter": 2.4,
+  "S_cut_at_cap": 37,
+  "votes_stopped_at_3": 447,
+  "median_ms_per_token": {
+   "S": 8.905000000000001,
+   "V": 17.945
+  },
+  "median_core_mhz": {
+   "S": 1905.0,
+   "V": 1818.0
+  },
+  "max_drain_s": 1.043
+ }
+}

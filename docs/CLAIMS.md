@@ -18,6 +18,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | That vote takes 1.43x (1.39-1.47) the time of a single answer with a draft model | F35 |
 | Voting also helps on ARC-Challenge: 76.0% vs 69.8% for 1.28x the time | F37, 500 unused questions, p = 0.0005 |
 | A 3B with a draft model is more accurate than the voting 1.5B on ARC-Challenge: 83.7% vs 77.1%, for 1.40x the time | F37, 1172 unused questions, p < 0.00001 |
+| A stopped vote of 8 from a 4-bit Qwen2.5-7B is more accurate on MMLU-Pro than its own single answer with a draft model: 60.6% vs 55.6%, for 2.23x the time. A gain below 3 points is not excluded | F44, 500 unused questions, p = 0.0066 |
 
 ## Measured
 
@@ -41,7 +42,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 |---|---|
 | Qwen2.5-7B Q4_K_M answering once is 3-5 points above the votes | 100 problems cannot resolve it (F34) |
 | When 3 of 8 answers do not agree, the answer is usually wrong (right 21% of the time) | 28 problems (F35); needs its own test as a confidence signal |
-| Voting pays off when the larger model does not fit in memory | Follows from F37; the 7B vote leads its single answer by 10 points on 88 MMLU-Pro questions, p = 0.064 (F41), and tasks of F40 were too easy. Needs protocol 3 |
+| The 7B vote gains mostly where the single answer gives no letter | Counted after the verdict of F44: 2.4 points where both gave one, p = 0.21. Needs a test with a longer token limit |
 | A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |
 
 ## Rejected
@@ -60,7 +61,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 ## Threats to validity
 
 - One GPU, one operating system, one model family for the voting results.
-- Two tasks for the voting results, both with answers that can be compared.
+- Three tasks for the voting results, all with answers that can be compared.
 - Models may have seen GSM8K-like data in training. That affects absolute accuracies more
   than comparisons between sizes of one family, but not provably so.
 - Comparisons with llama.cpp mix runtime and method.

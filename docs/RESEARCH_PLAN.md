@@ -85,7 +85,10 @@ Steps 1 and 2 come first because they cost no GPU time and can end the idea.
   Settings for protocol 3: vote as 8 requests sampled on the GPU; rival with the 0.5B as
   draft, 4 guesses. Expected ratio about 1.6x.
 - **Step 3, protocol 3 drafted** ([PROTOCOL3.md](PROTOCOL3.md)). Rehearsed on 2026-12-28 with the
-  clocks left to the driver (F43). Next: freeze it.
+  clocks left to the driver (F43), then frozen.
+- **Step 3, done 2026-12-31 (F44).** H2 is supported: the 7B vote gains 5.0 points (95% interval
+  1.6-8.4, p = 0.0066) at 2.23x the time. The interval reaches below 3 points, so the size named
+  in H2 is not proven. Next: step 4, H3.
 - **Open for H1:** repeat the 3B steps at 1 and 2 answers, the two worst cells of F39.
 
 ## Rules kept from now on
@@ -101,4 +104,4 @@ Steps 1 and 2 come first because they cost no GPU time and can end the idea.
 ## Unused data
 
 GSM8K test 1050-1318 (269 problems). ARC-Challenge is used up. MMLU-Pro test, positions
-88 onwards of the fixed order in `bench/pilot_vote_7b.py` (11916 questions), for protocol 3.
+588 onwards of the fixed order in `bench/pilot_vote_7b.py` (11416 questions).

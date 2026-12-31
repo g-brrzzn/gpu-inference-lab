@@ -132,7 +132,7 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
 - [x] Protocol 3 drafted, with runner and judge (docs/PROTOCOL3.md)
 - [x] Protocol 3 rehearsed with the clocks left to the driver (F43): the vote takes 2.4x the time
 - [x] Freeze protocol 3
-- [ ] Protocol 3 on unused MMLU-Pro questions
+- [x] Protocol 3 on unused MMLU-Pro questions: the 7B vote gains 5.0 points for 2.23x the time (F44)
 - [ ] H3 on this GPU, against the simple rule "largest model that fits, with a draft"
 - [ ] Next steps in order, with the condition that ends each: docs/RESEARCH_PLAN.md
 - [ ] Does voting on the largest model that fits beat that model answering once? The case

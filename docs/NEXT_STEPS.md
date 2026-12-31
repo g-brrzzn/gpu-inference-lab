@@ -1,8 +1,8 @@
 # Where the work stands and what comes next
 
-Written 2026-12-27, updated 2026-12-28, so that the work can be continued in a new session with no other context.
+Written 2026-12-27, updated 2026-12-31, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F40-F43 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44 is the latest result),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -10,17 +10,16 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F40-F43 are the latest results),
 - **Question:** on one GPU (RTX 3070 Ti 8 GB) and with a time limit per answer, what gives the
   most accurate answers: a larger model, a draft model, or voting? The scope is this GPU only.
 - **H1** (step times can be predicted): holds here (F39).
-- **H2** (voting helps the largest model that fits): being tested. A pilot had the 7B vote
-  10 points ahead on 88 MMLU-Pro questions, p = 0.064 (F41). Not confirmed.
+- **H2** (voting helps the largest model that fits): supported (F44). The 7B vote gains 5.0
+  points on 500 MMLU-Pro questions, p = 0.0066, for 2.23x the time. A gain below 3 points is not
+  excluded, and much of it is questions where the single answer gave no letter.
 - **H3** (the best choice for a time limit can be predicted): not started.
-- **Now:** protocol 3, the confirmatory test of H2, is **frozen** (2026-12-28). The test
-  runs in short sessions. Next: step 4.
+- **Now:** protocol 3 is finished and written down. Next: step 6, the design of H3.
 
 ## State of the files
 
-F40-F43 and protocol 3 are committed on the branch `protocol-3`, not merged into `main`.
-`results/protocol3_test.json` grows as the test runs. There is no git remote, so the only copy
-is on this disk.
+F40-F43 and the frozen protocol 3 are committed on the branch `protocol-3`, not merged into
+`main`. There is no git remote, so the only copy is on this disk.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
 `.cache/data/mmlu_pro/` (see [SETUP.md](SETUP.md)).
@@ -42,29 +41,13 @@ vote took 2.4x the time of the single answer, not the 1.6x expected from one que
 The commit that marks `docs/PROTOCOL3.md` as frozen is the proof that the rules came before the
 first test question. Do not change the arms, rules, runner or judge afterwards.
 
-## Step 4: the test (about 3.5 hours of GPU, in short sessions with pauses)
+## Step 4: the test (done 2026-12-31)
 
-Repeat until it prints `S 500/500, V 500/500`. It saves after each block of 25 questions and
-continues where it stopped; a session ends after the block it is in, so it can run some minutes
-over. Do not start two at once, and avoid games or video meanwhile.
+500 of 500 questions in both arms, judged once: `results/protocol3_verdict_test.json`.
 
-```powershell
-.venv\Scripts\python.exe bench\protocol3.py --set test --minutes 10
-```
+## Step 5: write it down (done 2026-12-31)
 
-Then, once:
-
-```powershell
-.venv\Scripts\python.exe bench\protocol3_judge.py
-```
-
-Do not compute accuracy from `results/protocol3_test.json` before both arms are complete.
-
-## Step 5: write it down
-
-Add an Outcome section to PROTOCOL3.md (nothing above it changes), a numbered finding, and
-update CLAIMS.md, ROADMAP.md, RESEARCH_PLAN.md and the session log in AGENTS.md. Write a
-negative or undecided result with the same care.
+Outcome section in PROTOCOL3.md, F44, CLAIMS.md, ROADMAP.md, RESEARCH_PLAN.md and AGENTS.md.
 
 ## Step 6: H3 on this GPU
 
@@ -90,6 +73,8 @@ Question, map of choices, the confirmatory tests, what failed. Closest prior wor
 ## Smaller open points
 
 - Repeat the 3B steps at 1 and 2 parallel answers, the two worst cells of F39 (-14%, -13%).
+- Would the gain of F44 survive a limit above 1024 tokens? 37 single answers were cut there, and
+  the gap is 2.4 points (p = 0.21) where both arms gave a letter.
 - Is part of the vote's gain just sampling instead of greedy decoding? In F41 one sampled answer
   was 4.6 points above the greedy one. Protocol 3 does not separate the two.
 - Were the engine's own timings affected by the reduced clock (F43)? Not checked.
@@ -100,8 +85,7 @@ Question, map of choices, the confirmatory tests, what failed. Closest prior wor
 
 ## Unused data (keep it that way until a frozen protocol uses it)
 
-- MMLU-Pro test, fixed order of `bench/pilot_vote_7b.py`: positions 88-587 reserved for protocol
-  3, 588-12003 free.
+- MMLU-Pro test, fixed order of `bench/pilot_vote_7b.py`: positions 588-12003 free.
 - GSM8K test 1050-1318. ARC-Challenge is used up.
 
 ## Working rules that are easy to miss
