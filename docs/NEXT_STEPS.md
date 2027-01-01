@@ -26,7 +26,7 @@ elsewhere: repeated runs under other conditions, predictions written down before
 
 | # | Phase | GPU | Done when |
 |---|---|---|---|
-| 1 | **Close the holes of the reports** | done | done: the vote got the same help as the 7B (F56) and the speed tables say what they include. Open: a licence |
+| 1 | **Close the holes of the reports** | done | done: the vote got the same help as the 7B (F56) and the speed tables say what they include, MIT licence |
 | 2 | **Compression: predict, then measure** | 2 sessions of 5 min | a small model built from the rules of F52 predicts the reading speed of data it has not seen, and the predictions are committed first. Also new: 13-15 bits, 64-bit words, and the cost of compressing again by a copy |
 | 3 | **Repeat the findings about the card** | 2 min on each of 3 days | F49, F52 and F53 hold on three days, one of them after a restart, with driver version and uptime stored. The clocks of F51 are looked at on the same occasions |
 | 4 | **How far do the results on votes reach?** | part 1 none, part 2 about 15 min | part 1: from stored times, a map of which method wins if a vote cost more or less against one answer, as it would on a card with another ratio of arithmetic to bandwidth (a card that is faster at everything only moves the time limit). Part 2: one frozen test of vote against single answer on Llama-3.2, a family not used for votes so far |

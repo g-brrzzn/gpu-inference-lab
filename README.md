@@ -191,3 +191,7 @@ Results from other cards are the most useful addition, above all for `bench/comp
 | [FINDINGS.md](docs/FINDINGS.md) | every result in order, failures included |
 | Test rules [1](docs/PROTOCOL.md), [2](docs/PROTOCOL2.md), [3](docs/PROTOCOL3.md), [4](docs/PROTOCOL4.md), [5](docs/PROTOCOL5.md), [6](docs/PROTOCOL6.md) | what was fixed before each test, and its outcome |
 | [NEXT_STEPS.md](docs/NEXT_STEPS.md) | what is open |
+
+## Licence
+
+Code and texts: [MIT](LICENSE).
