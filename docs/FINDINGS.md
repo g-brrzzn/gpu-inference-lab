@@ -1856,3 +1856,25 @@ one of these fits:
   costs about 5 full reads at 2:1, 3 to 4 at 4:1 and 2 for zeros (calculated from these speeds).
 - Byte lanes, rows of 4 words and a special role for words inside 4 x 4 squares look like a compressor made for images. That is a guess from outside; NVIDIA has not been found to describe it.
   Limits: one card, one driver; two of the 26 sets show that at least one way is missing.
+
+## F58. More arithmetic would make a vote at most about 20% cheaper, and the voting 3B would still not beat a 7B that is asked in time (2027-01-01, calculated from stored runs)
+
+`bench/vote_cost_map.py`, `results/vote_cost_map.json`, no GPU. A card that is faster at everything only moves the time limit. The order of the methods can change only if a vote
+gets cheaper or dearer against one answer, and that depends on the ratio of arithmetic to memory bandwidth.
+
+**How far the cost can move.** The time model of F39 with its arithmetic term scaled, vote of 8 with one guess each against one answer with a draft model:
+
+| Arithmetic per bandwidth | a quarter | half | this card | double | four times | unlimited |
+|---|---|---|---|---|---|---|
+| Relative cost of a vote, 3B | 1.49 | 1.18 | 1 | 0.90 | 0.85 | **0.80** |
+| Relative cost of a vote, 1.5B | 1.51 | 1.18 | 1 | 0.90 | 0.85 | **0.80** |
+
+**Who wins where**, with all times of the votes multiplied by 0.5 to 2:
+
+- MMLU-Pro, limits from 3 to 20 s: **the voting 3B is never the best**, even at half its cost. It has at most 51.3% right however much time it gets, and the 7B asked in time has at least that from 3 s on.
+- The 7B's own vote passes its single answer from about 12 s on, and clearly from about 18 s. At 0.8 of the cost this moves to about 10 and 14 s.
+- ARC-Challenge: the 3B is the best from 1.9 s on at any cost up to 1.2. Below that the voting 1.5B has a window, about 1.1 to 1.8 s today. It grows to everything below 1.8 s at 0.8 of the cost and is gone at 1.5.
+  Unfinished answers are lost on this task. F48 showed that this favors votes, so the window may be smaller in practice.
+
+**Limits.** Exploratory. The time model was checked on this card only (6% mean error), and its arithmetic term was never varied in a measurement. It describes the engine, not llama.cpp, which ran
+the 7B. The cost of launching kernels is kept as it is. "Clearly" means p < 0.05 at one point of the map, without a correction for the many points. Below 3 s the 7B's letters were not measured.

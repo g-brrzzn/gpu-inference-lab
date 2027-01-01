@@ -51,6 +51,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | llama-server b13893: answers of one request share the first token with `--backend-sampling`, and run 1.6-1.9x slower outside slot 0 | F54, causes read in the source |
 | A 32-bit base plus offsets of up to 13 bits compresses in blocks of 128 bytes on this card | F52, F57, inferred from reading speed |
 | Compressible memory reads up to 6x faster on this card, if the data are written by a copy and not by a kernel | F49, two kernels tried; cause unknown |
+| On MMLU-Pro, from 3 to 20 s per question, the voting 3B would not be the best method even if its vote took half the time | Calculated from stored runs (F58). By the time model of F39 even unlimited arithmetic saves only about 20% |
 | The 7B vote gains mostly where the single answer gives no letter | Counted after the verdict of F44: 2.4 points where both gave one, p = 0.21. Needs a test with a longer token limit |
 | A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |
 

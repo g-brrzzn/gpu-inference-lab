@@ -5,7 +5,7 @@ to do with the arithmetic that stays idle, how to spend a limited time per quest
 documented.
 
 Everything ran on one machine: RTX 3070 Ti 8 GB, Ryzen 5 7600, Windows 11, driver 610.88. Each number comes from a script in `bench/` and a
-file in `results/`, and has an entry (F1 to F57) in [docs/FINDINGS.md](docs/FINDINGS.md).
+file in `results/`, and has an entry (F1 to F58) in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Results
 
@@ -82,6 +82,13 @@ The first version of this test threw unfinished answers away, and a voting 3B be
 just before the limit and asked for its letter, which takes 0.02 s. It rose to 56.7% and won. At 3 s it already had 51.3% right, as much as the voting 3B
 with no limit. A comparison under a time limit can name the wrong winner if it discards unfinished answers. The vote then got
 the same help: its unfinished answers were asked for a letter too. The 7B stayed ahead, 56.7% to 50.3% (p = 0.040).
+
+Would a card with more arithmetic change the picture? By the time model of this project even unlimited arithmetic would make a vote only about 20% cheaper.
+
+![Best method by time limit and cost of a vote](docs/figures/vote_cost.svg)
+
+*Calculated from stored runs. Hatched areas are votes, and pale areas are too close to call. From 3 to 20 s on MMLU-Pro the voting 3B is the best nowhere, even if its vote took half the time. On the left, unfinished answers
+are lost, which favors votes.*
 
 That asking beats cutting was already known for single answers. The full report, with the related work, is [docs/PAPER.md](docs/PAPER.md).
 

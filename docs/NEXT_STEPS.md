@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F57 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F58 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -29,7 +29,7 @@ elsewhere: repeated runs under other conditions, predictions written down before
 | 1 | **Close the holes of the reports** | done | done: the vote got the same help as the 7B (F56) and the speed tables say what they include, MIT licence |
 | 2 | **Compression: predict, then measure** | done | done: F57, 24 of 26 new data sets within 15% of predictions committed first. Open, optional: the way that compresses float32 values with zero low bytes |
 | 3 | **Repeat the findings about the card** | 2 min on each of 3 days | F49, F53 and F57 hold on three days, one of them after a restart, with driver version and uptime stored. The clocks of F51 are looked at on the same occasions |
-| 4 | **How far do the results on votes reach?** | part 1 none, part 2 about 15 min | part 1: from stored times, a map of which method wins if a vote cost more or less against one answer, as it would on a card with another ratio of arithmetic to bandwidth (a card that is faster at everything only moves the time limit). Part 2: one frozen test of vote against single answer on Llama-3.2, a family not used for votes so far |
+| 4 | **How far do the results on votes reach?** | about 15 min | part 1 done: F58, a map from stored times. Part 2: one frozen test of vote against single answer on Llama-3.2, a family not used for votes so far |
 | 5 | **INT4 in the engine**, only if an estimate says so | estimate: none | the estimate compares the gain with llama.cpp's Q4_K_M at equal perplexity. It is the only way to run the 7B in the engine: at INT8 its weights alone take about 7.6 GB |
 
 What this cannot replace: whether the compression behaves the same on other Ampere cards or on Ada stays unknown, and the reports have to say so. The scripts are
@@ -45,7 +45,7 @@ When the slow clocks come back (F51): one minute of `bench/clock_states.py`, bef
 
 ## State of the files
 
-Everything up to F57 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
+Everything up to F58 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
 `.cache/data/mmlu_pro/` (see [SETUP.md](SETUP.md)).

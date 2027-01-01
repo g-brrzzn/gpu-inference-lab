@@ -170,6 +170,18 @@ The 3B rises from 47.7% to 50.3%, and the 7B stays ahead by 6.3 points (0.7 to 1
 vote. Counting only the finished answers of the same run gives the same number of right answers, so the rise came from drawing the answers again. Of the 3B's
 letters 23% were right, against 43% of the 7B's.
 
+### 5.7 Would another card change this?
+
+A card that is faster at everything only moves the time limits. The order of the methods depends on what a vote costs against one answer, and so on the ratio of arithmetic to memory bandwidth. In the
+time model of section 4, a vote would cost about 0.8 of today's time with unlimited arithmetic and 1.5 times as much with a quarter of it.
+
+![Best method by time limit and cost of a vote](figures/vote_cost.svg)
+
+*Best method if the votes took more or less time than measured (calculated, F58). Hatched: a vote. Pale: not told apart from the second best, p above 0.05 at that point.*
+
+On MMLU-Pro the voting 3B is the best method nowhere from 3 to 20 s, even at half its cost, because it has at most 51.3% right with any amount of time. On ARC-Challenge the voting 1.5B
+has a window at short limits that closes if votes get dearer. Unfinished answers are lost there, which favors votes (section 5.5). The model was checked on this card only, so this is an estimate.
+
 ## 6. What did not work
 
 A rule that used only times looked good at first: take the largest model that finishes 90% of questions in time, and let it vote if the vote fits
@@ -210,6 +222,7 @@ guide to a hard limit: at 5 s the 7B, with an average of 4.8 s, had finished onl
 | 5.4 | `bench/h3_run.py`, `bench/h3_judge.py`, `bench/h3_robust.py` | `h3_verdict.json`, `h3_robust.json` |
 | 5.5 | `bench/h3_close.py` | `h3_close_verdict.json` |
 | 5.6 | `bench/h3_close_vote.py` | `h3_close_vote_verdict.json` |
+| 5.7 | `bench/vote_cost_map.py` | `vote_cost_map.json` |
 | 4 | `bench/predict_time.py`, `bench/predict_round.py` | `predict_time.json` |
 
 ## References

@@ -305,6 +305,47 @@ def fig_tests():
     save(fig, "tests.svg")
 
 
+def fig_vote_cost():
+    """Best method by time limit and by the cost of a vote (F58). Color: model; hatching: vote; pale: not told apart from the second best."""
+    d = load("vote_cost_map.json")
+    hue = {"1.5B": ENGINE, "3B": LLAMA, "7B": THIRD}
+    cost = d["vote_cost_against_today"]["Qwen2.5-3B-Instruct"]
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.9), sharey=True)
+    for ax, task, title, labels in zip(axes, ("arc", "mmlu_pro"), ("ARC-Challenge, unfinished answers lost", "MMLU-Pro, 7B asked for its answer in time"),
+                                       ([("1.5B, vote", 1.15, 0.62), ("1.5B,\none answer", 1.0, 1.65), ("3B, one answer", 3.0, 1.35)],
+                                        [("7B, one answer", 6.6, 1.5), ("7B, vote", 16.3, 0.62)])):
+        m, y = d[task], d["factors"]
+        x = m["limits"]
+        dx, dy = x[1] - x[0], y[1] - y[0]
+        for k, name in enumerate(m["methods"]):
+            for clear in (0, 1):
+                for row, (best, sure) in enumerate(zip(m["best"], m["clear"])):
+                    start = None
+                    for col in range(len(x) + 1):  # one bar per run of equal cells
+                        here = col < len(x) and best[col] == k and sure[col] == clear
+                        if here and start is None:
+                            start = col
+                        elif not here and start is not None:
+                            ax.barh(y[row], (col - start) * dx, left=x[start] - dx / 2, height=dy, antialiased=False, color=hue[name.split(",")[0]], alpha=0.75 if clear else 0.25,
+                                    linewidth=0, hatch="////" if "vote" in name else None, edgecolor="white")
+                            start = None
+        for name, tx, ty in labels:
+            ax.text(tx, ty, name, ha="center", va="center", fontsize=9, color=TEXT, bbox={"facecolor": "white", "edgecolor": "none", "pad": 2, "alpha": 0.85})
+        ax.axhline(1, color=TEXT, linewidth=1.2)
+        for v in (cost["inf"], cost["0.25"]):
+            ax.axhline(v, color=TEXT2, linewidth=1, linestyle="--")
+        ax.set_xlim(x[0] - dx / 2, x[-1] + dx / 2)
+        ax.set_ylim(y[0] - dy / 2, y[-1] + dy / 2)
+        ax.set_xlabel("time limit per question (s)")
+        ax.set_title(title, fontsize=10, loc="left")
+        ax.grid(False)
+    for v, text in ((1, "this card"), (cost["inf"], "unlimited arithmetic"), (cost["0.25"], "a quarter of the arithmetic")):
+        axes[1].annotate(text, (1, v), xycoords=("axes fraction", "data"), xytext=(5, 0), textcoords="offset points", va="center", fontsize=8.5, color=TEXT2)
+    axes[0].set_ylabel("time of a vote (1 = measured)")
+    fig.tight_layout(w_pad=2)
+    save(fig, "vote_cost.svg")
+
+
 def fig_compression():
     """Reading speed of compressible memory by kind of data (F49), and gains of unchanged kernels (F53)."""
     data = {r["data"]: r for r in load("compress_probe.json")["rows"]}
@@ -383,7 +424,7 @@ def fig_clocks():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    figures = (fig_speedup, fig_long_context, fig_breakdown, fig_persistent, fig_roofline, fig_votes, fig_deadline, fig_tests, fig_compression, fig_compression_model, fig_clocks)
+    figures = (fig_speedup, fig_long_context, fig_breakdown, fig_persistent, fig_roofline, fig_votes, fig_deadline, fig_vote_cost, fig_tests, fig_compression, fig_compression_model, fig_clocks)
     for fig in figures:
         if not sys.argv[1:] or fig.__name__[4:] in sys.argv[1:]:
             fig()
