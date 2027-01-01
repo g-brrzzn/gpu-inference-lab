@@ -1831,3 +1831,28 @@ can be taken one at a time. Points, with 95% intervals:
 - **Asking unfinished answers for a letter did not help the vote.** On the 71 late questions it gave as many right as counting the finished answers of the same
   run (16). The letters were right in 23% of 351 cases, against 43% for the 7B on its own late questions (F48).
 - A first start failed before any answer was stored: a prompt took almost 5 s to read, at about the time another heavy job started on the PC. The cause was not proven.
+
+## F57. The memory compressor treats 32-bit words like pixels: a model built on that predicts data it has not seen within 5% on average (2027-01-01, confirmatory)
+
+[PROTOCOL7.md](PROTOCOL7.md), `bench/compress_explore.py` (249 probes), `bench/compress_predict.py`, `results/compress_explore.json`, `compress_predictions.json`,
+`compress_predict_test.json`.
+
+**The model.** A block of 128 bytes is 32 words of 4 bytes, in rows of 4 words. Each byte is compared with the same byte in the word 4 places before. The block is stored at 4:1 or 2:1 if
+one of these fits:
+
+| Way | 4:1 | 2:1 |
+|---|---|---|
+| Bits for the largest difference in each byte lane, summed over the 4 lanes | 6 (5 if the top byte varies) | 14 |
+| Nonzero words | 6 | 14 |
+| Nonzero bytes | 15 | 47 |
+| Words that differ from the one 4 before, plus the nonzero words 1 to 3 | 6 | 9 |
+
+- **The limits are sharp.** 14 nonzero words read 1.7 times as fast as random data, 15 no faster. The same happens between 47 and 48 nonzero bytes, and between lane sums of 14 and 15 bits.
+- **Test on 26 new sets** with predictions committed first: 24 within 15%, mean error 5.0%. The rule of F52 has 15 and 19.8%.
+- **Some useful data compress that F52 would have given up:** a photo in RGBA 2.10x, grey values in float32 2.33x, a byte mask with 3% set 2.70x, token ids in 64 bits 1.68x, weights with 90% set to zero 2.50x.
+- **Layout matters more than content.** A photo reads 2.10x as fast in RGBA and 1.00x in RGB. Positions count up at 2.43x in 32 bits and 1.01x in 64 bits, sorted ids in 64 bits 1.00x.
+- **Corrects F52:** "a base plus offsets of up to 12 bits" was a special case. Offsets of 13 bits still fit, 14 do not. 64-bit words with a random base do not compress at all.
+- **When a copy pays.** Filling compressible memory by a GPU copy runs at 244-266 GB/s for random data and small offsets, and 418 GB/s for zeros. Compressing a buffer again after a kernel has written it
+  costs about 5 full reads at 2:1, 3 to 4 at 4:1 and 2 for zeros (calculated from these speeds).
+- Byte lanes, rows of 4 words and a special role for words inside 4 x 4 squares look like a compressor made for images. That is a guess from outside; NVIDIA has not been found to describe it.
+  Limits: one card, one driver; two of the 26 sets show that at least one way is missing.

@@ -142,4 +142,6 @@ found in these searches.
 - **Reduced clocks under llama-server** (F43): known as a complaint (ggml-org/llama.cpp issue 17880, RTX 3060, 3080 Ti, 3090 on
   Windows 11), cause not found there. Reported workarounds: a monitoring program left open, or "CUDA - Force P2 State" off.
   Tools that set the performance state exist (nvidia-pstated). A new CUDA context as the remedy (F51): not found.
+- **The rules of that compression** (F57): four searches on 2027-01-01 found no description of the algorithm and no measurement by kind of data. NVIDIA's GTC 2020 slides on Ampere (s21819, seen
+  through a search summary) name ratios of 2x and 4x for the A100. A paper from TU Hamburg on compressors for GPU memory (tore.tuhh.de) could not be opened and may be relevant.
 - **Texture units to decode block-compressed weights:** no use for language models found in one search; not tested here.

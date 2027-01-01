@@ -49,3 +49,13 @@ The model holds. The riskiest predictions are the photo in RGBA (1.82, old rule 
 - One card and one driver. The model describes speed, and says nothing certain about how the hardware is built.
 - Two of the 249 probes are still in the wrong class: a top byte that counts up by 4, and two odd words at the start of a block of equal words.
 - Many sets do not compress under either rule, which flatters the old rule's mean error.
+
+## Outcome (added after the run; everything above is unchanged)
+
+Run on 2027-01-01, `results/compress_predict_test.json`.
+
+- **Verdict: the model holds.** 24 of 26 sets are within 15% of the prediction (old rule: 15). The mean error is 5.0%, against 19.8% for the old rule.
+- The two misses are data that compress better than predicted: grey values as float32 (2.33 measured, 1.71 predicted) and labels 0 to 9 as float32 (1.61, 1.09). In both the two low
+  bytes of a word are mostly zero, so the hardware probably has a further way that the model lacks. Two sets inside the limit, the photo in RGBA and the thinned weights, also
+  compress better than predicted, by about 13%.
+- No set compressed clearly less than predicted. The largest error in that direction is 4%.

@@ -345,6 +345,22 @@ def fig_compression():
     save(fig, "compression.svg")
 
 
+def fig_compression_model():
+    """Predicted and measured reading speed of 26 kinds of data that the model had not seen (F57)."""
+    rows = sorted(load("compress_predict_test.json")["rows"], key=lambda r: r["measured"])
+    fig, ax = plt.subplots(figsize=(8.4, 6.6))
+    for y, r in enumerate(rows):
+        ax.barh(y, r["measured"] - 1, left=1, height=0.55, color=ENGINE, label="measured" if y == 0 else None)
+        ax.plot(r["old_rule"], y, "x", color=TEXT2, markersize=6, label="predicted by the older rule" if y == 0 else None)
+        ax.plot(r["predicted"], y, "o", color=LLAMA, markersize=7.5, markeredgecolor="white", label="predicted beforehand" if y == 0 else None)
+    ax.set_yticks(range(len(rows)), [r["data"] for r in rows], color=TEXT, fontsize=8.5)
+    ax.set_xlim(0.95, 2.9)
+    ax.set_xlabel("reading speed against normal memory (x)")
+    ax.grid(axis="y", visible=False)
+    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    save(fig, "compression_model.svg")
+
+
 def fig_clocks():
     """Time per token of request after request while a new CUDA context is created every 4 s, off and on twice (F51)."""
     phases = [e for e in load("clock_states.json") if e.get("remedy") == "renew" or (e.get("remedy") == "none" and e["when"].endswith("10:59"))]
@@ -367,7 +383,7 @@ def fig_clocks():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    figures = (fig_speedup, fig_long_context, fig_breakdown, fig_persistent, fig_roofline, fig_votes, fig_deadline, fig_tests, fig_compression, fig_clocks)
+    figures = (fig_speedup, fig_long_context, fig_breakdown, fig_persistent, fig_roofline, fig_votes, fig_deadline, fig_tests, fig_compression, fig_compression_model, fig_clocks)
     for fig in figures:
         if not sys.argv[1:] or fig.__name__[4:] in sys.argv[1:]:
             fig()

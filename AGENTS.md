@@ -275,3 +275,4 @@ Short dated entries: what was done, what was learned, what is next.
   only after an estimate. `main` equals `protocol-3`; the repository is public, so every push is a publication.
 - 2027-01-01: protocol 6 (F56): with the same help for the vote the 7B stays ahead at 5 s, 6.3 points, p = 0.040. No other card is available, so the plan relies on
   predictions, repeats and a second family of models. Check for other heavy jobs on the PC before a run against the clock.
+- 2027-01-01: MIT licence. Protocol 7 (F57): a model of the memory compressor, built on 249 probes, predicts new data with a mean error of 5.0%. Next: phase 3 of NEXT_STEPS.md.

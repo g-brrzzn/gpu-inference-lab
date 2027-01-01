@@ -5,7 +5,7 @@ to do with the arithmetic that stays idle, how to spend a limited time per quest
 documented.
 
 Everything ran on one machine: RTX 3070 Ti 8 GB, Ryzen 5 7600, Windows 11, driver 610.88. Each number comes from a script in `bench/` and a
-file in `results/`, and has an entry (F1 to F56) in [docs/FINDINGS.md](docs/FINDINGS.md).
+file in `results/`, and has an entry (F1 to F57) in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Results
 
@@ -14,7 +14,7 @@ file in `results/`, and has an entry (F1 to F56) in [docs/FINDINGS.md](docs/FIND
 | How fast can a small model get? | A small engine written for this card decodes 1.02 to 1.50 times as fast as llama.cpp in FP16 and 1.14 to 1.45 times in INT8, on three models of 0.5B to 1.5B |
 | Does a vote of several answers help? | Yes, by 5.0 to 7.6 points in three tests. It takes 1.28 to 2.23 times as long as one answer with a draft model |
 | A small model that votes, or a larger one? | The larger one. It won on average time, for 1.4 times the time, and within a 5 s limit once it was asked for its answer before the end |
-| Can the card read memory faster than its bandwidth? | Yes, up to 6 times faster for data that compress. Model weights do not |
+| Can the card read memory faster than its bandwidth? | Yes, up to 6 times faster for data that compress, and a simple model predicts which ones do. Dense model weights do not |
 | Why does llama-server sometimes slow down? | The card drops to lower clocks. A new CUDA context restores them, for 1.5 to 1.7 times the speed. The cause is unknown |
 
 ```mermaid
@@ -92,9 +92,15 @@ allows.
 
 ![Reading speed of compressible memory, and gains of unchanged programs](docs/figures/compression.svg)
 
-It only worked for data that arrived through a copy. The same data written by our kernels stayed uncompressed, zeros included. From the speeds we
-inferred these rules: blocks of 128 bytes, a shared base plus differences of up to about 12 bits per 32-bit word, and a kernel that
+It only worked for data that arrived through a copy. The same data written by our kernels stayed uncompressed, zeros included, and a kernel that
 overwrites one word undoes the compression of about 256 bytes around it.
+
+What compresses follows simple rules. The card seems to treat 32-bit words like pixels: in every block of 128 bytes it looks at how much each of the 4 bytes differs from the word 4 places before, and at how many words or
+bytes are zero. A model built on this from 249 probes was tested on 26 new kinds of data, with the predictions committed before the measurement.
+
+![Measured and predicted reading speed for 26 kinds of data](docs/figures/compression_model.svg)
+
+24 of 26 predictions were within 15%, with a mean error of 5.0%. Layout matters: a photo reads 2.1 times as fast in RGBA and no faster in RGB.
 
 Sorted ids and sparse matrices gained 1.1 to 2.4 times in speed with kernels that were not changed. NVIDIA's own sparse library gained less than 10% in
 four of six cases, and the other two ran at reduced speed. Model weights gained nothing, and an attempt to arrange them so that they compress did not pay off either.
@@ -155,7 +161,7 @@ effect of how the data are written, or a new CUDA context as a remedy for the dr
 ## Limits
 
 One card, one driver and one operating system. The votes were tested on one family of models and three tasks with short answers. The 7B ran in llama.cpp at 4
-bits and the smaller models in our engine at 8 bits, so those tests compare ways to use the card. Most measurements of sections 4 and 5 are
+bits and the smaller models in our engine at 8 bits, so those tests compare ways to use the card. Apart from the model of the compression, the measurements of sections 4 and 5 are
 exploratory, without rules fixed beforehand.
 
 ## Repeating the measurements
@@ -189,7 +195,7 @@ Results from other cards are the most useful addition, above all for `bench/comp
 | [PAPER.md](docs/PAPER.md) | the six tests on models, votes and time limits |
 | [CARD.md](docs/CARD.md) | memory compression and clocks |
 | [FINDINGS.md](docs/FINDINGS.md) | every result in order, failures included |
-| Test rules [1](docs/PROTOCOL.md), [2](docs/PROTOCOL2.md), [3](docs/PROTOCOL3.md), [4](docs/PROTOCOL4.md), [5](docs/PROTOCOL5.md), [6](docs/PROTOCOL6.md) | what was fixed before each test, and its outcome |
+| Test rules [1](docs/PROTOCOL.md), [2](docs/PROTOCOL2.md), [3](docs/PROTOCOL3.md), [4](docs/PROTOCOL4.md), [5](docs/PROTOCOL5.md), [6](docs/PROTOCOL6.md), [7](docs/PROTOCOL7.md) | what was fixed before each test, and its outcome |
 | [NEXT_STEPS.md](docs/NEXT_STEPS.md) | what is open |
 
 ## Licence

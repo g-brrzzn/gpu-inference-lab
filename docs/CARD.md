@@ -6,8 +6,8 @@ Draft of 2027-01-01. One card (RTX 3070 Ti 8 GB, Ampere GA104), Windows 11, driv
 ## Summary
 
 CUDA programs can ask for compressible memory on this card, and reads then get up to six times faster. The data must arrive through a
-copy. The kernels we tried wrote uncompressed data. The compression works on blocks of 128 bytes and accepts 32-bit words that share
-a base and differ by up to about 12 bits. Unchanged kernels ran 1.1 to 2.4 times faster on sorted ids and sparse matrices.
+copy. The kernels we tried wrote uncompressed data. The compression works on blocks of 128 bytes and treats 32-bit words like pixels: it stores the
+differences of each of their 4 bytes. A model built on this predicted the speed of 26 new kinds of data with a mean error of 5.0%. Unchanged kernels ran 1.1 to 2.4 times faster on sorted ids and sparse matrices.
 Language model weights did not compress.
 
 The same card sometimes drops to lower clocks while llama-server keeps it busy, and answers take about 1.5 times as long. Creating a
@@ -42,18 +42,32 @@ written, so it remains a guess.
 ### The rules, inferred from reading speed
 
 Zero and random data were laid out in turns. Runs of 32 or 64 bytes read at normal speed, and runs of 128 bytes or more read faster, so
-the block is 128 bytes long. The next table uses 32-bit words that share a random base within each block and add a random
-offset (F52).
+the block is 128 bytes long (F52). 249 finer probes then showed what the compressor looks at (F57). It takes a block as 32 words of 4 bytes, in rows of 4 words, and compares every byte with the
+same byte one row before. A block is stored at 4:1 or 2:1 if it passes one of these limits:
 
-| Random bits in the offset | 4 | 8 | 12 | 16 |
-|---|---|---|---|---|
-| GB/s | 1351 | 930 | 892 | 559 |
+| Way | 4:1 | 2:1 |
+|---|---|---|
+| Bits for the largest difference in each of the 4 byte lanes, summed | 6, or 5 if the top byte varies | 14 |
+| Nonzero words in the block | 6 | 14 |
+| Nonzero bytes in the block | 15 | 47 |
+| Words that differ from the one a row before, plus the nonzero words 1 to 3 | 6 | 9 |
 
-Incompressible data read at 558 GB/s. Speeds cluster around 1.6 to 1.7 times that, 2.4 to 2.6 times, and about 6 times for zeros.
-Offsets of 13 to 15 bits and 64-bit words were not tested.
+The limits are sharp: with 47 nonzero bytes a block reads 1.6 times as fast as random data, with 48 no faster. Blocks at 2:1 read about 1.7 times as fast as normal memory, blocks at 4:1 about 2.6 times and pairs of zero
+blocks 5 to 6 times.
+
+The model was then tested on 26 kinds of data that had played no part in building it. Its predictions were committed before the measurement ([PROTOCOL7.md](PROTOCOL7.md)).
+
+![Measured and predicted reading speed for 26 kinds of data](figures/compression_model.svg)
+
+24 of 26 were within 15%, and the mean error was 5.0%. The two misses, both float32 values with zero low bytes, compress better than predicted, so the hardware probably has one more way.
+
+The layout of the data matters as much as their content. The same photo reads 2.10 times as fast with 4 bytes per pixel and no faster with 3. Counting up reads 2.4 times as fast in 32 bits and no faster in 64.
+
+All of this resembles a compressor made for images. That is a guess from outside, and no description by NVIDIA was found.
 
 A kernel that overwrites a single word undoes the compression around it. With one word overwritten in every 256 bytes of zeros the speed
-fell from about 3300 to 906 GB/s. With one in every 64 KB it stayed at 3409.
+fell from about 3300 to 906 GB/s. With one in every 64 KB it stayed at 3409. A copy compresses the data again. By the measured speeds
+it costs as much time as the compression saves in about 5 full reads at 2:1, and in 3 to 4 at 4:1.
 
 ### What it is good for
 
@@ -105,14 +119,16 @@ it later at full clocks, so that message explains nothing.
 ```
 python bench/compress_probe.py      # does the way of writing matter on your card?
 python bench/compress_rules.py      # block size and offsets
+python bench/compress_explore.py    # 249 finer probes
+python bench/compress_predict.py --test   # the model on 26 kinds of data
 python bench/compress_use.py        # sorted ids and sparse matrices
 python bench/clock_states.py        # clocks under llama-server, one minute
 ```
 
-The first three need PyTorch and Triton, and the last one llama-server and the model (see [SETUP.md](SETUP.md)). All four use Windows
+The compression scripts need PyTorch and Triton, `compress_predict.py` also text and two files of Windows 11, and the last one llama-server and the model (see [SETUP.md](SETUP.md)). All of them use Windows
 library names. Results from other Ampere cards, from Ada cards and from Linux would show how general any of this is.
 
 ## Limits
 
 One card, one driver and one operating system were used. Most cases ran once, with several repeats inside the run. The
-compression rules are inferred from speed alone. The search for earlier work was short: four web pages and a few searches for each topic.
+compression rules are inferred from speed alone. Only the model of the compression was tested with predictions made beforehand. The search for earlier work was short: four web pages and a few searches for each topic.

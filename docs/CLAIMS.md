@@ -19,6 +19,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Voting also helps on ARC-Challenge: 76.0% vs 69.8% for 1.28x the time | F37, 500 unused questions, p = 0.0005 |
 | A 3B with a draft model is more accurate than the voting 1.5B on ARC-Challenge: 83.7% vs 77.1%, for 1.40x the time | F37, 1172 unused questions, p < 0.00001 |
 | A stopped vote of 8 from a 4-bit Qwen2.5-7B is more accurate on MMLU-Pro than its own single answer with a draft model: 60.6% vs 55.6%, for 2.23x the time. A gain below 3 points is not excluded | F44, 500 unused questions, p = 0.0066 |
+| A model of the memory compressor of this card (differences per byte lane, counts of nonzero words and bytes) predicts the reading speed of new kinds of data | F57, 24 of 26 sets within 15%, mean error 5.0% against 19.8% for the older rule |
 | With a hard limit of 5 s per question on MMLU-Pro, a 7B asked for its letter just before the limit is right more often than a voting 3B: 56.7% vs 50.3% when the vote may close its answers too, 47.7% when it is cut | F56 (p = 0.040) and F48 (p = 0.0024), the same 300 questions |
 | If late answers are thrown away instead, the voting 3B is ahead at 5 s: 47.7% vs 38.3% | F47, same questions, p = 0.0042 |
 
@@ -48,7 +49,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Creating a CUDA context every few seconds keeps the card at full clocks under llama-server: 1.46x for a drafted 7B answer, 1.6-1.7x for a vote | F51, switched off and on twice per setting, one machine and driver; only while the machine is in its slow state, whose cause is unknown |
 | Compressible memory speeds up unchanged kernels on sorted ids (1.25-2.29x) and sparse matrices (1.09-2.44x), but hardly `torch.mv` (1.06-1.09x) | F53, one run, made-up data |
 | llama-server b13893: answers of one request share the first token with `--backend-sampling`, and run 1.6-1.9x slower outside slot 0 | F54, causes read in the source |
-| Memory compression on this card: blocks of 128 bytes, a base plus offsets of up to about 12 bits per 32-bit word | F52, inferred from reading speed |
+| A 32-bit base plus offsets of up to 13 bits compresses in blocks of 128 bytes on this card | F52, F57, inferred from reading speed |
 | Compressible memory reads up to 6x faster on this card, if the data are written by a copy and not by a kernel | F49, two kernels tried; cause unknown |
 | The 7B vote gains mostly where the single answer gives no letter | Counted after the verdict of F44: 2.4 points where both gave one, p = 0.21. Needs a test with a longer token limit |
 | A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |
