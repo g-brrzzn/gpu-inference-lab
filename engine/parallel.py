@@ -16,6 +16,8 @@ same distribution as without drafting; a wrong guess only wastes its row.
 
 from __future__ import annotations
 
+import time
+
 import torch
 import triton
 import triton.language as tl
@@ -148,13 +150,14 @@ class ParallelSampler:
 
     @torch.inference_mode()
     def run(self, max_new: int, stop_ids: list[int], check_every: int = 32,
-            stop_when=None) -> tuple[list[list[int]], int]:
+            stop_when=None, stop_at: float | None = None) -> tuple[list[list[int]], int]:
         """Decode until every sequence has produced a stop token or max_new tokens.
         Returns each sequence's tokens (cut after its stop token) and the steps run.
 
         stop_when: optional callback, called after a check in which sequences finished,
         with {sequence index: tokens} of all finished sequences; returning True ends the
-        run, and the unfinished sequences come back as they are (e.g. a decided vote)."""
+        run, and the unfinished sequences come back as they are (e.g. a decided vote).
+        stop_at: time.perf_counter() value; no check starts that would probably end after it."""
         L = self.prompt_len
         assert L + max_new + 2 * self.draft < self.eng.max_ctx
         self.limit.fill_(L + max_new)
@@ -162,7 +165,11 @@ class ParallelSampler:
         finished: dict[int, list[int]] = {}
         seen = [0] * self.n
         steps = 0
+        took = 0.0
         while True:
+            began = time.perf_counter()
+            if stop_at is not None and began + took > stop_at:
+                break
             for _ in range(check_every):
                 self.graph.replay()
             steps += check_every
@@ -180,4 +187,5 @@ class ParallelSampler:
                 break
             if all(b in finished or len(rows[b]) >= max_new for b in range(self.n)):
                 break
+            took = time.perf_counter() - began
         return [finished.get(b, rows[b]) for b in range(self.n)], steps
