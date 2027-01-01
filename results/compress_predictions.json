@@ -1,0 +1,314 @@
+[
+ {
+  "data": "text, UTF-8",
+  "kind": "real",
+  "predicted": 1.0,
+  "old_rule": 1.0,
+  "share": {
+   "1": 1.0,
+   "2": 0.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "text, UTF-16",
+  "kind": "real",
+  "predicted": 1.0,
+  "old_rule": 1.0,
+  "share": {
+   "1": 1.0,
+   "2": 0.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "text, UTF-32",
+  "kind": "real",
+  "predicted": 1.69,
+  "old_rule": 1.686,
+  "share": {
+   "1": 0.0,
+   "2": 1.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "token ids, int32",
+  "kind": "real",
+  "predicted": 1.003,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.993,
+   "2": 0.007,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "token ids, int64",
+  "kind": "real",
+  "predicted": 1.69,
+  "old_rule": 1.007,
+  "share": {
+   "1": 0.0,
+   "2": 1.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "token ids, int64, padded with zeros",
+  "kind": "real",
+  "predicted": 2.521,
+  "old_rule": 1.67,
+  "share": {
+   "1": 0.0,
+   "2": 0.496,
+   "4": 0.032,
+   "8": 0.472
+  }
+ },
+ {
+  "data": "sound, 16-bit stereo",
+  "kind": "real",
+  "predicted": 1.028,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.933,
+   "2": 0.064,
+   "4": 0.002,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "sound, float32 stereo",
+  "kind": "real",
+  "predicted": 1.019,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.959,
+   "2": 0.031,
+   "4": 0.01,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "photo, RGBA",
+  "kind": "real",
+  "predicted": 1.818,
+  "old_rule": 1.006,
+  "share": {
+   "1": 0.135,
+   "2": 0.384,
+   "4": 0.481,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "photo, RGB",
+  "kind": "real",
+  "predicted": 1.0,
+  "old_rule": 1.0,
+  "share": {
+   "1": 1.0,
+   "2": 0.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "photo, grey",
+  "kind": "real",
+  "predicted": 1.327,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.401,
+   "2": 0.588,
+   "4": 0.01,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "photo, float32 grey",
+  "kind": "real",
+  "predicted": 1.708,
+  "old_rule": 1.01,
+  "share": {
+   "1": 0.258,
+   "2": 0.189,
+   "4": 0.553,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "model weights, FP16 stored as FP32",
+  "kind": "real",
+  "predicted": 1.0,
+  "old_rule": 1.0,
+  "share": {
+   "1": 1.0,
+   "2": 0.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "model weights, 90% set to zero, FP16",
+  "kind": "real",
+  "predicted": 2.172,
+  "old_rule": 1.026,
+  "share": {
+   "1": 0.001,
+   "2": 0.356,
+   "4": 0.633,
+   "8": 0.011
+  }
+ },
+ {
+  "data": "sorted ids, int64, mean gap 50",
+  "kind": "made",
+  "predicted": 1.0,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.999,
+   "2": 0.001,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "times in ms, int64, mean gap 1000",
+  "kind": "made",
+  "predicted": 1.0,
+  "old_rule": 1.0,
+  "share": {
+   "1": 1.0,
+   "2": 0.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "row starts of a sparse matrix, int32, 20 per row",
+  "kind": "made",
+  "predicted": 1.69,
+  "old_rule": 1.69,
+  "share": {
+   "1": 0.0,
+   "2": 1.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "positions 0, 1, 2, ..., int64",
+  "kind": "made",
+  "predicted": 1.016,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.963,
+   "2": 0.037,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "edges of a graph, pairs of int32",
+  "kind": "made",
+  "predicted": 1.0,
+  "old_rule": 1.0,
+  "share": {
+   "1": 1.0,
+   "2": 0.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "mask in bytes, 3% set",
+  "kind": "made",
+  "predicted": 2.561,
+  "old_rule": 1.079,
+  "share": {
+   "1": 0.0,
+   "2": 0.0,
+   "4": 1.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "mask in bytes, 10% set",
+  "kind": "made",
+  "predicted": 2.312,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.0,
+   "2": 0.208,
+   "4": 0.792,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "mask in bytes, 50% set",
+  "kind": "made",
+  "predicted": 1.69,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.0,
+   "2": 1.0,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "labels 0 to 9, int64",
+  "kind": "made",
+  "predicted": 2.56,
+  "old_rule": 2.56,
+  "share": {
+   "1": 0.0,
+   "2": 0.0,
+   "4": 1.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "labels 0 to 9, float32",
+  "kind": "made",
+  "predicted": 1.087,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.804,
+   "2": 0.196,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "positive part of normal numbers, FP16",
+  "kind": "made",
+  "predicted": 1.007,
+  "old_rule": 1.0,
+  "share": {
+   "1": 0.982,
+   "2": 0.018,
+   "4": 0.0,
+   "8": 0.0
+  }
+ },
+ {
+  "data": "slow sine, float32",
+  "kind": "made",
+  "predicted": 1.261,
+  "old_rule": 1.043,
+  "share": {
+   "1": 0.494,
+   "2": 0.505,
+   "4": 0.001,
+   "8": 0.0
+  }
+ }
+]
