@@ -1,0 +1,342 @@
+[
+ {
+  "state": {
+   "when": "2027-01-01 18:06",
+   "hours_since_start": 75.4,
+   "hours_awake": 46.9,
+   "driver": "610.88",
+   "temp": 54,
+   "used_MiB": 349,
+   "use_%": 8
+  },
+  "writing": {
+   "zeros": {
+    "copy": 4.969,
+    "kernel": 0.991
+   },
+   "constant": {
+    "copy": 2.681,
+    "kernel": 0.996
+   },
+   "8-bit numbers": {
+    "copy": 1.612,
+    "kernel": 1.001
+   }
+  },
+  "limits": {
+   "nonzero words, 6 and 7": [
+    2.631,
+    1.637
+   ],
+   "nonzero words, 14 and 15": [
+    1.66,
+    0.999
+   ],
+   "nonzero bytes, 15 and 16": [
+    2.686,
+    1.636
+   ],
+   "nonzero bytes, 47 and 48": [
+    1.602,
+    0.988
+   ],
+   "lane bits, 6 and 7": [
+    2.579,
+    1.661
+   ],
+   "lane bits, 14 and 15": [
+    1.732,
+    1.028
+   ]
+  },
+  "kinds": [
+   {
+    "data": "text, UTF-8",
+    "predicted": 1.0,
+    "measured": 0.998
+   },
+   {
+    "data": "text, UTF-16",
+    "predicted": 1.0,
+    "measured": 1.037
+   },
+   {
+    "data": "text, UTF-32",
+    "predicted": 1.69,
+    "measured": 1.725
+   },
+   {
+    "data": "token ids, int32",
+    "predicted": 1.003,
+    "measured": 1.045
+   },
+   {
+    "data": "token ids, int64",
+    "predicted": 1.69,
+    "measured": 1.645
+   },
+   {
+    "data": "token ids, int64, padded with zeros",
+    "predicted": 2.521,
+    "measured": 2.569
+   },
+   {
+    "data": "sound, 16-bit stereo",
+    "predicted": 1.028,
+    "measured": 1.044
+   },
+   {
+    "data": "sound, float32 stereo",
+    "predicted": 1.019,
+    "measured": 1.061
+   },
+   {
+    "data": "photo, RGBA",
+    "predicted": 1.818,
+    "measured": 2.174
+   },
+   {
+    "data": "photo, RGB",
+    "predicted": 1.0,
+    "measured": 0.999
+   },
+   {
+    "data": "photo, grey",
+    "predicted": 1.327,
+    "measured": 1.392
+   },
+   {
+    "data": "photo, float32 grey",
+    "predicted": 1.708,
+    "measured": 2.324
+   },
+   {
+    "data": "model weights, FP16 stored as FP32",
+    "predicted": 1.0,
+    "measured": 0.997
+   },
+   {
+    "data": "model weights, 90% set to zero, FP16",
+    "predicted": 2.172,
+    "measured": 2.638
+   },
+   {
+    "data": "sorted ids, int64, mean gap 50",
+    "predicted": 1.0,
+    "measured": 0.999
+   },
+   {
+    "data": "times in ms, int64, mean gap 1000",
+    "predicted": 1.0,
+    "measured": 1.004
+   },
+   {
+    "data": "row starts of a sparse matrix, int32, 20 per row",
+    "predicted": 1.69,
+    "measured": 1.717
+   },
+   {
+    "data": "positions 0, 1, 2, ..., int64",
+    "predicted": 1.016,
+    "measured": 1.029
+   },
+   {
+    "data": "edges of a graph, pairs of int32",
+    "predicted": 1.0,
+    "measured": 0.998
+   },
+   {
+    "data": "mask in bytes, 3% set",
+    "predicted": 2.561,
+    "measured": 2.612
+   },
+   {
+    "data": "mask in bytes, 10% set",
+    "predicted": 2.312,
+    "measured": 2.435
+   },
+   {
+    "data": "mask in bytes, 50% set",
+    "predicted": 1.69,
+    "measured": 1.702
+   },
+   {
+    "data": "labels 0 to 9, int64",
+    "predicted": 2.56,
+    "measured": 2.659
+   },
+   {
+    "data": "labels 0 to 9, float32",
+    "predicted": 1.087,
+    "measured": 1.65
+   },
+   {
+    "data": "positive part of normal numbers, FP16",
+    "predicted": 1.007,
+    "measured": 1.041
+   },
+   {
+    "data": "slow sine, float32",
+    "predicted": 1.261,
+    "measured": 1.219
+   }
+  ],
+  "use": [
+   {
+    "program": "scan",
+    "mean_gap": 2,
+    "window": null,
+    "values": null,
+    "uneven_rows": null,
+    "gain": 2.43,
+    "ms": 0.485
+   },
+   {
+    "program": "scan",
+    "mean_gap": 32,
+    "window": null,
+    "values": null,
+    "uneven_rows": null,
+    "gain": 1.69,
+    "ms": 0.888
+   },
+   {
+    "program": "scan",
+    "mean_gap": 120,
+    "window": null,
+    "values": null,
+    "uneven_rows": null,
+    "gain": 1.67,
+    "ms": 0.886
+   },
+   {
+    "program": "scan",
+    "mean_gap": 1000,
+    "window": null,
+    "values": null,
+    "uneven_rows": null,
+    "gain": 1.27,
+    "ms": 0.894
+   },
+   {
+    "program": "library",
+    "mean_gap": null,
+    "window": 1000,
+    "values": "random",
+    "uneven_rows": false,
+    "gain": 1.09,
+    "ms": 2.409
+   },
+   {
+    "program": "rows",
+    "mean_gap": null,
+    "window": 1000,
+    "values": "random",
+    "uneven_rows": false,
+    "gain": 1.24,
+    "ms": 1.85
+   },
+   {
+    "program": "library",
+    "mean_gap": null,
+    "window": 3000,
+    "values": "random",
+    "uneven_rows": false,
+    "gain": 1.06,
+    "ms": 2.284
+   },
+   {
+    "program": "rows",
+    "mean_gap": null,
+    "window": 3000,
+    "values": "random",
+    "uneven_rows": false,
+    "gain": 1.24,
+    "ms": 1.85
+   },
+   {
+    "program": "library",
+    "mean_gap": null,
+    "window": 20000,
+    "values": "random",
+    "uneven_rows": false,
+    "gain": 1.01,
+    "ms": 2.232
+   },
+   {
+    "program": "rows",
+    "mean_gap": null,
+    "window": 20000,
+    "values": "random",
+    "uneven_rows": false,
+    "gain": 1.15,
+    "ms": 1.865
+   },
+   {
+    "program": "library",
+    "mean_gap": null,
+    "window": 1000,
+    "values": "ones",
+    "uneven_rows": false,
+    "gain": 1.14,
+    "ms": 2.425
+   },
+   {
+    "program": "rows",
+    "mean_gap": null,
+    "window": 1000,
+    "values": "ones",
+    "uneven_rows": false,
+    "gain": 2.34,
+    "ms": 1.845
+   },
+   {
+    "program": "library",
+    "mean_gap": null,
+    "window": 3000,
+    "values": "ones",
+    "uneven_rows": false,
+    "gain": 1.11,
+    "ms": 2.304
+   },
+   {
+    "program": "rows",
+    "mean_gap": null,
+    "window": 3000,
+    "values": "ones",
+    "uneven_rows": false,
+    "gain": 2.16,
+    "ms": 1.844
+   },
+   {
+    "program": "library",
+    "mean_gap": null,
+    "window": 3000,
+    "values": "ones",
+    "uneven_rows": true,
+    "gain": 1.06,
+    "ms": 2.157
+   }
+  ],
+  "clocks": {
+   "ms": [
+    41.82,
+    15.79,
+    15.54,
+    15.69
+   ],
+   "mem": [
+    810,
+    5001,
+    5001,
+    5001
+   ],
+   "core": [
+    255,
+    780,
+    780,
+    780
+   ]
+  }
+ }
+]

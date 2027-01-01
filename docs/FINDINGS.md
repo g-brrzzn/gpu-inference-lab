@@ -1878,3 +1878,26 @@ gets cheaper or dearer against one answer, and that depends on the ratio of arit
 
 **Limits.** Exploratory. The time model was checked on this card only (6% mean error), and its arithmetic term was never varied in a measurement. It describes the engine, not llama.cpp, which ran
 the 7B. The cost of launching kernels is kept as it is. "Clearly" means p < 0.05 at one point of the map, without a correction for the many points. Below 3 s the 7B's letters were not measured.
+
+## F59. First of three repeat days: the compression findings hold; the slow clocks of F51 came back, and the remedy worked again (2027-01-01)
+
+**Repeat, day 1 of 3** ([PROTOCOL8.md](PROTOCOL8.md), `bench/card_repeat.py`, `results/card_repeat.json`), 18:06, 75 hours after the start of Windows. All four parts pass, with new random data:
+zeros written by a copy 4.97x and by a kernel 0.99x; each of the six limits of F57 is as sharp as before; 26 kinds of data inside the rule; scans 2.43x and 1.67x. No verdict before the
+third day.
+
+**The slow state is back.** At 18:08 a drafted 7B ran at 15.5-15.8 ms per token with the memory at 5001 MHz and the cores at 780, as on the same morning (F51). At 18:10
+`scripts/keep_clocks.py` was switched off and on twice, 8 s each (`results/clock_states.json`):
+
+| ms per token, request by request | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| before, 16 s | 10.8 | 17.0 | 19.7 | 20.3, then 20.1 |
+| off | 10.2 | 10.2 | 10.1 | 13.8 |
+| on | 10.6 | 10.0 | 10.2 | 11.2 |
+| off | 10.5 | 10.5 | 13.8 | 18.4 |
+| on | 11.4 | 10.8 | 10.5 | 10.9 |
+
+- The phases are short, so the clocks had little time to fall without the tool. With it no request took more than 11.4 ms.
+- **The core clock gives the state away.** In the run of protocol 6 at 17:18 the cores stayed at 1770 MHz or less although the memory ran at full clock, as in the slow period of the morning.
+  The good state reaches 1905-1920. The state was therefore probably back before llama-server showed it.
+- **A suspect, not tested:** Windows Task Manager, which reads the use of the GPU all the time, was started at 10:47, six minutes before the first slow run was recorded, and was still open at 18:10. It was also open at 11:32, when the
+  clocks were full. If it matters, it may depend on its window being visible or on the page it shows.

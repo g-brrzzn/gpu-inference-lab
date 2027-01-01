@@ -5,7 +5,7 @@ to do with the arithmetic that stays idle, how to spend a limited time per quest
 documented.
 
 Everything ran on one machine: RTX 3070 Ti 8 GB, Ryzen 5 7600, Windows 11, driver 610.88. Each number comes from a script in `bench/` and a
-file in `results/`, and has an entry (F1 to F58) in [docs/FINDINGS.md](docs/FINDINGS.md).
+file in `results/`, and has an entry (F1 to F59) in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Results
 
