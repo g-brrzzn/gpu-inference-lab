@@ -175,7 +175,9 @@ the GPU's memory was estimated at 1.3 times the speed of the CPU and dropped (F3
 - One GPU, one operating system, one family of models, three tasks with short answers that can be compared.
 - The 7B runs in another program and at 4 bits. Tests that include it compare ways to use the card, not models.
 - One sampling seed per question.
-- Votes also differ from the single answer by sampling instead of greedy decoding. We did not separate the two.
+- A vote differs from the single answer in two ways: it samples, and it counts. The confirmatory runs cannot separate them. In five older sets with all 8
+  answers stored, counting gained 2.4 to 9.5 points each time, and sampling alone had no steady effect (F55). On MMLU-Pro, with 88 questions, sampling may
+  account for part of the gain.
 - In section 5.5 only the 7B is asked for its answer. The 3B's unfinished answers were not, which might help its vote too.
 - The tasks are multiple choice or a number. Where a guess is worth nothing, asking early may help less.
 - The driver sometimes halves the memory clock under llama.cpp (F43). Section 5.1 compares the 7B's times only at equal

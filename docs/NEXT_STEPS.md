@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F54 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F55 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -18,24 +18,38 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F54 are the latest results),
   3B by 9.0 points, p = 0.0024 (F48), and is ahead at every limit from 3 to 8 s.
 - **Now:** five confirmatory tests are finished and the paper has a draft. Next: the plan below.
 
-## Plan (2027-01-01)
+## Plan (2027-01-01, second version)
 
-In this order. GPU time in all: about 15 minutes, in sessions of 5 or less.
+The project asks one question: **what can one consumer card do for one person, and what limits it?** The engine is a tool for that. It is not meant to become a
+runtime. New work has to close a hole in a report, test a result on another card, or explain a behavior of the hardware.
 
-| # | Step | State |
-|---|---|---|
-| A | A real use of the memory compression | done: F53, 1.1-2.4x for unchanged kernels, little for `torch.mv` |
-| B | Defects of F42 in the current llama-server | done: both are still there, causes found (F54). Their bug form forbids pasted text from language models, so the reports have to be written by hand from F54 |
-| C | Report on this card | draft: [CARD.md](CARD.md) |
-| D | The five tests as a technical report | draft rewritten: [PAPER.md](PAPER.md) |
-| E | Publish | private repository on GitHub since 2027-01-01, README written as an article. Open: a licence, author names, making it public |
+| # | Phase | GPU | Done when |
+|---|---|---|---|
+| 1 | **Close the holes of the reports** | about 10 min | see below |
+| 2 | **Other cards**: one file, `card_check.py`, that needs only Python and the NVIDIA driver, on Windows and Linux. It measures the compression (written by copy or by kernel, block size, offset bits) and prints one block of text to send back, without names or paths | about 1 min per card | it reproduces F49 and F52 here, and at least two other cards have answered, one of them not Ampere |
+| 3 | **Compression in depth**, with the questions phase 2 leaves open | 5-min sessions | the rules cover 13-15 bits and 64-bit words, and the cost of compressing again by a copy is known, so that a program can tell when it pays |
+| 4 | **INT4 in the engine**, only if an estimate says so | estimate: none | the estimate compares the gain with llama.cpp's Q4_K_M at equal perplexity. It is the only way to run the 7B in the engine: at INT8 its weights alone take about 7.6 GB |
+
+Phase 1 in detail:
+
+- **The same help for both sides of F48.** Only the 7B was asked for its letter before the limit. The voting 3B missed the limit on 71 of 300 questions. Ask its
+  unfinished answers too, on those 71, with rules frozen first. With no time limit the 3B's vote has 51.3%, against 56.7% for the 7B at 5 s, so the order will
+  probably hold. Until this has run, F48 compares a helped model with one that was not.
+- **Sampling or counting:** done without GPU, F55.
+- **Speed tables:** say in each table whether sampling is included. llama-bench leaves it out and the engine includes it, which favors llama.cpp.
+- **Licence and author names.** The repository is public and has no licence, so nobody may reuse the code.
+
+Not planned, with the reason:
+
+- A system that picks model, draft or vote by itself: the rule from times alone failed (F46), and the strategies are known for one family of models only.
+- Batching for several users, faster prefill, more runtimes to compare: they do not serve the question above.
+- Models of 14B and more: they do not fit, and streaming them was estimated at 1.3 times the speed of the CPU (F33).
 
 When the slow clocks come back (F51): one minute of `bench/clock_states.py`, before anything else.
 
 ## State of the files
 
-Everything up to F54 is committed on the branch `protocol-3`, not merged into
-`main`. Both branches are on GitHub, in a private repository.
+Everything up to F55 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
 `.cache/data/mmlu_pro/` (see [SETUP.md](SETUP.md)).
@@ -79,8 +93,6 @@ First draft in [PAPER.md](PAPER.md), 2027-01-01. Its numbers were checked agains
 
 - Review of the text, the title and the order of the results.
 - Author names and where to publish it.
-- Related work: arXiv 2510.10964 (sections 5-8) and 2611.11201 (sections 5.4-8) were read only through a
-  summary, and the EMNLP 2025 study was read only in part.
 - **How new it is** ([RELATED_WORK.md](RELATED_WORK.md), last section): little. Most results confirm known ones on
   other hardware. Decide whether the text is a paper or a technical report.
 - Optional, short GPU session: ask the 3B's unfinished answers for a letter as well, so that both sides of F48 have
@@ -104,13 +116,10 @@ precision by block was tested and dropped (F50). Left, in short sessions:
 - Repeat the 3B steps at 1 and 2 parallel answers, the two worst cells of F39 (-14%, -13%).
 - Would the gain of F44 survive a limit above 1024 tokens? 37 single answers were cut there, and
   the gap is 2.4 points (p = 0.21) where both arms gave a letter.
-- Is part of the vote's gain just sampling instead of greedy decoding? In F41 one sampled answer
-  was 4.6 points above the greedy one. Protocol 3 does not separate the two.
 - Were the engine's own timings affected by the reduced clock (F43)? Not checked.
 - Did the reduced clock cause the slowdown of F28? The ratio fits; not tested.
 - In F41, 7-8 equal answers were right 29 times in 37, against 19 in 51 otherwise. Agreement as
   a confidence signal would need its own test.
-- The status section of README.md is older than this file.
 
 ## Unused data (keep it that way until a frozen protocol uses it)
 

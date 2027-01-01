@@ -1800,3 +1800,20 @@ speed alone, offsets near the limit (13-15 bits, 64-bit words) were not tried.
   another split is used, and the slowdown disappeared as predicted.
 - The lines of the server are the same in b13554 and b13893. `split_equal` was read in b13554 only. No issue about either was found in the tracker. Until they are fixed: 8 separate requests,
   or `--kv-unified` for the speed.
+
+## F55. The gain of a vote comes from counting; stopping at 3 alike costs almost nothing (2027-01-01, stored answers, no GPU)
+
+`bench/vote_parts.py`, `results/vote_parts.json`. All 8 sampled answers were stored for these questions, so the steps from one greedy answer to a stopped vote
+can be taken one at a time. Points, with 95% intervals:
+
+| Model, task | n | Greedy | Sampling instead of greedy | Counting 8 answers | Stopping at 3 alike | Stopped vote |
+|---|---|---|---|---|---|---|
+| 1.5B, GSM8K | 300 | 72.7% | +1.2 (-2.1 to 4.5) | **+9.5 (7.2 to 11.8)** | 0.0 (-1.0 to 1.0) | 83.3% |
+| 3B, GSM8K | 300 | 87.0% | -1.2 (-3.6 to 1.2) | **+5.5 (3.9 to 7.4)** | 0.0 (-1.0 to 1.0) | 91.3% |
+| 7B, GSM8K | 100 | 93.0% | -1.1 (-5.4 to 3.1) | **+3.1 (1.2 to 5.1)** | 0.0 (-3.0 to 3.0) | 95.0% |
+| 7B, ARC | 100 | 91.0% | **-3.4 (-5.8 to -1.1)** | **+2.4 (0.5 to 4.4)** | -1.0 (-3.0 to 0.0) | 89.0% |
+| 7B, MMLU-Pro | 88 | 44.3% | +4.5 (-3.3 to 12.5) | **+5.7 (1.0 to 10.2)** | 0.0 (-3.4 to 3.4) | 54.5% |
+
+- Counting helped in all five sets. Sampling alone had no steady effect: the interval includes zero in four sets, and on ARC it lost points.
+- On MMLU-Pro the two parts cannot be told apart well with 88 questions. Part of the 5.0 points of F44 may come from sampling.
+- Exploratory. All questions had been used before, and the confirmatory runs stored no answers after the stop, so they cannot be split this way.

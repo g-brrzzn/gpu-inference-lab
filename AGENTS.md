@@ -271,3 +271,5 @@ Short dated entries: what was done, what was learned, what is next.
   memory compression. Two findings specific to this card are worth finishing before looking for more.
 - 2027-01-01: F53 (use of the compression), F54 (two llama-server defects, causes found), CARD.md and PAPER.md as reports. llama.cpp's bug form forbids
   pasted text from language models. Next: publish (licence, authors, remote).
+- 2027-01-01: F55 (a vote gains by counting; stored answers). New plan in NEXT_STEPS.md: close the holes of the reports, other cards, compression in depth, INT4
+  only after an estimate. `main` equals `protocol-3`; the repository is public, so every push is a publication.

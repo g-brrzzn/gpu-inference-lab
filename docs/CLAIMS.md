@@ -31,6 +31,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Checking 8 (0.5B) to 16 (1.5B) tokens costs about one weight read | F27 |
 | Speculative decoding on the GPU: 1.29x over 8 prompts, up to 1.55x | F29 |
 | 16 parallel answers cost 1.5x the step time of one | F30 |
+| The gain of a vote of 8 over greedy comes from counting the answers (+2.4 to +9.5 points), and stopping at 3 alike changes it by 0 to -1 point | F55, stored answers of five used sets; sampling alone had no steady effect |
 | Stopping at 3 of 8 agreeing saves 21-22% of the vote's time | F31, problems not used to choose the rule |
 | Parallel answers drafting for each other decode 1.28-1.31x faster | F32 |
 | 32-row steps are 11% faster with launch configs tuned at that width and one-kernel sampling | F33 |

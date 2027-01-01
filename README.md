@@ -5,7 +5,7 @@ to do with the arithmetic that stays idle, how to spend a limited time per quest
 documented.
 
 Everything ran on one machine: RTX 3070 Ti 8 GB, Ryzen 5 7600, Windows 11, driver 610.88. Each number comes from a script in `bench/` and a
-file in `results/`, and has an entry (F1 to F54) in [docs/FINDINGS.md](docs/FINDINGS.md).
+file in `results/`, and has an entry (F1 to F55) in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Results
 
@@ -63,7 +63,8 @@ Five tests compared the options. The rules, the questions and the expected outco
 
 *Each line is one comparison, with the vote on the right. The second test holds two of them. In the last two rows both models had 5 seconds per question.*
 
-Votes helped the same model every time. They look almost free next to an answer decoded token by token. Against an answer with a draft
+Votes helped the same model in all three tests. In older runs with every answer stored, the gain came from counting the answers, and stopping at 3 alike cost at most one
+point (F55). They look almost free next to an answer decoded token by token. Against an answer with a draft
 model, which is the fair rival, they cost 28 to 123% more time.
 
 A larger model was the better use of the card when it fit. On 1172 questions of ARC-Challenge a 3B with a draft model had 83.7% right, and a voting
@@ -79,7 +80,8 @@ An average hides late answers. The 7B needs 4.8 s per question on average, yet i
 
 The first version of this test threw unfinished answers away, and a voting 3B beat the 7B, 47.7% to 38.3%. Then the 7B was stopped
 just before the limit and asked for its letter, which takes 0.02 s. It rose to 56.7% and won. At 3 s it already had 51.3% right, as much as the voting 3B
-with no limit. A comparison under a time limit can name the wrong winner if it discards unfinished answers.
+with no limit. A comparison under a time limit can name the wrong winner if it discards unfinished answers. The voting 3B has not been
+given the same help yet. It missed the limit on 71 of the 300 questions, so its 47.7% may be too low.
 
 That asking beats cutting was already known for single answers. The full report, with the related work, is [docs/PAPER.md](docs/PAPER.md).
 
