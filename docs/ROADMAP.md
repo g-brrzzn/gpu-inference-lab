@@ -137,6 +137,7 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
 - [x] Pilot of H3: that rule fails on MMLU-Pro (F46)
 - [x] Protocol 4 frozen, short form: 3B vote against the 7B at 5 s (docs/PROTOCOL4.md)
 - [x] Protocol 4 run: at 5 s the voting 3B beats the 7B by 9.3 points, so the simple rule fails there (F47)
+- [x] First draft of the paper (docs/PAPER.md)
 - [ ] H3 in full (a prediction of the best method for any limit): not shown; the rule tried failed (F46)
 - [ ] Next steps in order, with the condition that ends each: docs/RESEARCH_PLAN.md
 - [ ] Does voting on the largest model that fits beat that model answering once? The case

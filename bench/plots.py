@@ -1,15 +1,16 @@
-"""Figures for docs/STUDY.md, drawn from the results/*.json files (no numbers typed in).
+"""Figures for docs/STUDY.md and docs/PAPER.md, drawn from the results/*.json files (no numbers typed in).
 
 Writes docs/figures/*.svg. Static images, light surface; categorical slots and text
 inks from the reference palette of the dataviz method (validated adjacent pairs).
-Usage: python bench/plots.py
+Usage: python bench/plots.py [figure, e.g. deadline]
 """
 
 from __future__ import annotations
 
 import json
 import statistics as st
-from collections import defaultdict
+import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib
@@ -219,11 +220,54 @@ def fig_votes():
     save(fig, "votes.svg")
 
 
+def right_by(rows, t):
+    """Share right (%) if every question is cut at t seconds. rows: (gold, answer, seconds, [(end, answer)])."""
+    n = 0
+    for gold, final, s, ends in rows:
+        votes = Counter(a for e, a in ends if e <= t and a is not None)
+        n += (final if s <= t else votes.most_common(1)[0][0] if votes else None) == gold
+    return 100 * n / len(rows)
+
+
+def fig_deadline():
+    """Share right against a hard limit per question (F45, F47). Color: model; dashes: vote."""
+    arc = {k: {r["i"]: r for r in load(f"arc_test_{k}.json")["rows"]} for k in "ABC"}
+    both = sorted(arc["C"])
+    vote3 = {r["i"]: r for r in load("h3_test_3b_V.json")["rows"]}
+    p3 = {k: {r["i"]: r for r in load("protocol3_test.json")[k]} for k in "SV"}
+
+    def rows(x, ids, ends=lambda r: r.get("finishes", [])):
+        return [(x[i]["gold"], x[i]["answer"], x[i]["s"], ends(x[i])) for i in ids]
+
+    def by_length(r):  # protocol 3 did not store when each answer ended: see bench/h3_map.py
+        return [(r["s"] * n / max(r["tokens"]), a) for n, a in zip(r["tokens"], r["answers"])]
+    panels = [("ARC-Challenge, 500 questions", 4.0, [
+                  ("1.5B, one answer", ENGINE, "-", rows(arc["C"], both), 0), ("1.5B, vote", ENGINE, "--", rows(arc["A"], both), 0),
+                  ("3B, one answer", LLAMA, "-", rows(arc["B"], both), 0)]),
+              ("MMLU-Pro, 300 questions", 20.0, [
+                  ("3B, vote", LLAMA, "--", rows(vote3, vote3), -4), ("7B, one answer", THIRD, "-", rows(p3["S"], vote3), 0),
+                  ("7B, vote", THIRD, "--", rows(p3["V"], vote3, by_length), 0)])]
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6), sharey=True)
+    for ax, (title, end, series) in zip(axes, panels):
+        xs = [end * j / 200 for j in range(201)]
+        for label, color, dash, data, dy in series:
+            ys = [right_by(data, x) for x in xs]
+            ax.plot(xs, ys, dash, color=color, linewidth=2)
+            ax.annotate(label, (end, ys[-1]), xytext=(5, dy), textcoords="offset points", va="center", fontsize=8.5, color=TEXT)
+        ax.set_xlim(0, end)
+        ax.set_ylim(0, 90)
+        ax.set_xlabel("time limit per question (s)")
+        ax.set_title(title, fontsize=10, loc="left")
+    axes[1].axvline(5, color=TEXT2, linewidth=1)
+    axes[1].annotate("tested limit, 5 s", (5, 82), xytext=(5, 0), textcoords="offset points", fontsize=8.5, color=TEXT2)
+    axes[0].set_ylabel("answered right within the limit (%)")
+    fig.tight_layout(w_pad=6)
+    save(fig, "deadline.svg")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    fig_speedup()
-    fig_long_context()
-    fig_breakdown()
-    fig_persistent()
-    fig_roofline()
-    fig_votes()
+    figures = (fig_speedup, fig_long_context, fig_breakdown, fig_persistent, fig_roofline, fig_votes, fig_deadline)
+    for fig in figures:
+        if not sys.argv[1:] or fig.__name__ == f"fig_{sys.argv[1]}":
+            fig()

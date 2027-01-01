@@ -85,7 +85,9 @@ baselines that differ from ours. Sources were read on 2026-12-21; arXiv items ma
 - Small model with many samples against a larger one, at equal compute rather than equal
   time: Hassid et al., arXiv 2404.00725.
 - Model size, precision and votes under a fixed memory budget: "Not All Bits Are Equal",
-  arXiv 2510.10964. Closest to the plan's question; its budget is memory, not time.
+  arXiv 2510.10964. Closest to the plan's question; its budget is memory, not time. Read on
+  2027-01-01 up to section 5, the rest in summary: votes pay off above about 4.2 GB of weights; no time
+  per question for votes, no draft models, no hard limit.
 - Votes with models up to 1B: "When Self-Consistency Hurts", arXiv 2611.11201. Gains of
   1.5-7 points in seven of eight cells and a loss of 3 in one, 200 problems each; time was
   not measured.

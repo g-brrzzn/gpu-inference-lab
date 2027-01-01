@@ -252,3 +252,6 @@ Short dated entries: what was done, what was learned, what is next.
   (p = 0.0042); from 6 s on they are not told apart. Sensitive to speed: free GPU memory before timing
   the 3B's vote (8.8 ms per step with about 0.5 GB in use, 12 ms in the pilot). Next: the paper
   (docs/NEXT_STEPS.md, step 7).
+- 2027-01-01: First draft of the paper, docs/PAPER.md, with a figure of the share right by time limit
+  (`bench/plots.py deadline`). Every number was checked against `results/`. Next: review it and close
+  its open points (docs/NEXT_STEPS.md, step 7).

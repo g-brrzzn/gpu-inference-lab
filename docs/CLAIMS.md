@@ -51,7 +51,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Idea | Why |
 |---|---|
 | For a hard time limit, take the largest model that fits on average | Loses 9.3 points to a voting 3B at 5 s (F47) |
-| Choosing the model for a hard time limit from the 90th percentile of the times alone | Good on the data that suggested it (F45), up to about 20 points worse than the best method in the next pilot (F46) |
+| Choosing the model for a hard time limit from the 90th percentile of the times alone | Good on the data that suggested it (F45), up to 22.5 points worse than the best method in the next pilot (F46) |
 | Voting takes the time of one answer | True only against plain decoding (F32); 1.43x against a sped-up answer (F35) |
 | A voting 1.5B is as good as a 3B with a draft model | 6.6 points worse on ARC-Challenge (F37); F35's near tie was on 250 arithmetic problems |
 | A megakernel for the whole step | Bounded at 4-7% (F22, F24) |

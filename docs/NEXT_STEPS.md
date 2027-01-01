@@ -1,6 +1,6 @@
 # Where the work stands and what comes next
 
-Written 2026-12-27, updated 2026-12-31, so that the work can be continued in a new session with no other context.
+Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
 and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F47 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
@@ -16,7 +16,8 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F47 are the latest results),
 - **H3** (the best choice for a time limit can be predicted): shown in part. At 5 s per question a voting
   3B beats the 7B by 9.3 points, p = 0.0042 (F47), so "the largest model that fits on average" is
   wrong there. No rule that predicts the best method for any limit was found (F46).
-- **Now:** protocols 3 and 4 are finished and written down. Next: step 7, the paper. No GPU.
+- **Now:** protocols 3 and 4 are finished and written down. The paper has a first draft
+  ([PAPER.md](PAPER.md)). Next: step 7, its open points. No GPU needed.
 
 ## State of the files
 
@@ -62,9 +63,14 @@ Tests are kept short: reuse stored answers and compute the sample size first.
 
 ## Step 7: the paper
 
-Question, map of choices, the confirmatory tests, what failed. Closest prior work: arXiv
-2510.10964 (memory budget, not time); others in RELATED_WORK.md. arXiv 2510.10964 and
-2611.11201 were read only in part: read both in full before claiming novelty.
+First draft in [PAPER.md](PAPER.md), 2027-01-01. Its numbers were checked against `results/`. Open:
+
+- Review of the text, the title and the order of the results.
+- Author names and where to publish it.
+- Related work: arXiv 2510.10964 (sections 5-8) and 2611.11201 (sections 5.4-8) were read only through a
+  summary, and the EMNLP 2025 study was searched, not read in full. The title of arXiv 2606.12935 is missing.
+- Optional, short GPU session: ask the 7B for a final answer when time runs out. It is the strongest
+  objection to section 5.4.
 
 ## Smaller open points
 
