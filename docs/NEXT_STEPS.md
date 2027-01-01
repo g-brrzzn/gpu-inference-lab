@@ -18,26 +18,22 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F55 are the latest results),
   3B by 9.0 points, p = 0.0024 (F48), and is ahead at every limit from 3 to 8 s.
 - **Now:** five confirmatory tests are finished and the paper has a draft. Next: the plan below.
 
-## Plan (2027-01-01, second version)
+## Plan (2027-01-01, for one card)
 
 The project asks one question: **what can one consumer card do for one person, and what limits it?** The engine is a tool for that. It is not meant to become a
-runtime. New work has to close a hole in a report, test a result on another card, or explain a behavior of the hardware.
+runtime. No other card is available for now, so every claim stays limited to this one, and the evidence has to come from
+elsewhere: repeated runs under other conditions, predictions written down before the measurement, and a second family of models.
 
 | # | Phase | GPU | Done when |
 |---|---|---|---|
-| 1 | **Close the holes of the reports** | about 10 min | see below |
-| 2 | **Other cards**: one file, `card_check.py`, that needs only Python and the NVIDIA driver, on Windows and Linux. It measures the compression (written by copy or by kernel, block size, offset bits) and prints one block of text to send back, without names or paths | about 1 min per card | it reproduces F49 and F52 here, and at least two other cards have answered, one of them not Ampere |
-| 3 | **Compression in depth**, with the questions phase 2 leaves open | 5-min sessions | the rules cover 13-15 bits and 64-bit words, and the cost of compressing again by a copy is known, so that a program can tell when it pays |
-| 4 | **INT4 in the engine**, only if an estimate says so | estimate: none | the estimate compares the gain with llama.cpp's Q4_K_M at equal perplexity. It is the only way to run the 7B in the engine: at INT8 its weights alone take about 7.6 GB |
+| 1 | **Close the holes of the reports** | about 10 min | the vote gets the same help as the 7B ([PROTOCOL6.md](PROTOCOL6.md)), the speed tables say what they include, the repository has a licence |
+| 2 | **Compression: predict, then measure** | 2 sessions of 5 min | a small model built from the rules of F52 predicts the reading speed of data it has not seen, and the predictions are committed first. Also new: 13-15 bits, 64-bit words, and the cost of compressing again by a copy |
+| 3 | **Repeat the findings about the card** | 2 min on each of 3 days | F49, F52 and F53 hold on three days, one of them after a restart, with driver version and uptime stored. The clocks of F51 are looked at on the same occasions |
+| 4 | **How far do the results on votes reach?** | part 1 none, part 2 about 15 min | part 1: from stored times, a map of which method wins if a vote cost more or less against one answer, as it would on a card with another ratio of arithmetic to bandwidth (a card that is faster at everything only moves the time limit). Part 2: one frozen test of vote against single answer on Llama-3.2, a family not used for votes so far |
+| 5 | **INT4 in the engine**, only if an estimate says so | estimate: none | the estimate compares the gain with llama.cpp's Q4_K_M at equal perplexity. It is the only way to run the 7B in the engine: at INT8 its weights alone take about 7.6 GB |
 
-Phase 1 in detail:
-
-- **The same help for both sides of F48.** Only the 7B was asked for its letter before the limit. The voting 3B missed the limit on 71 of 300 questions. Ask its
-  unfinished answers too, on those 71, with rules frozen first. With no time limit the 3B's vote has 51.3%, against 56.7% for the 7B at 5 s, so the order will
-  probably hold. Until this has run, F48 compares a helped model with one that was not.
-- **Sampling or counting:** done without GPU, F55.
-- **Speed tables:** say in each table whether sampling is included. llama-bench leaves it out and the engine includes it, which favors llama.cpp.
-- **Licence and author names.** The repository is public and has no licence, so nobody may reuse the code.
+What this cannot replace: whether the compression behaves the same on other Ampere cards or on Ada stays unknown, and the reports have to say so. The scripts are
+public, so others can run them.
 
 Not planned, with the reason:
 

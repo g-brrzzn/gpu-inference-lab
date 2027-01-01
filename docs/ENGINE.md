@@ -29,6 +29,9 @@ exact FP16 tie), and **engine INT8 1.41-1.42x llama.cpp Q8_0, 1.35-1.37x Q4_K_M 
 this GPU; RELATED_WORK.md explains why they should not be expected to carry over
 unchanged to larger models or faster GPUs.
 
+What the speeds include: the engine picks every token on the GPU (greedy) and that time is counted. The llama.cpp numbers come from llama-bench, which picks no
+tokens. Real generation with llama.cpp was 5-15% slower than that (F26), so the tables favor llama.cpp.
+
 Perplexity: WikiText-2 test, llama-perplexity protocol, lower is better (F16, F20, F21).
 
 ### Second model: Qwen2.5-1.5B-Instruct (F23)

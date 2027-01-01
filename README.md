@@ -46,7 +46,7 @@ reference implementation in FP16, up to exact ties, and its INT8 weights have al
 
 ![Speed of the engine against llama.cpp](docs/figures/speedup.svg)
 
-The lead shrinks as models grow. llama.cpp's 4-bit format was still 10 to 20% faster than the engine's INT8 on the two larger models, with worse perplexity. The engine
+These speeds favor llama.cpp: its benchmark leaves out the choice of each token, which the engine's times include. The lead shrinks as models grow. llama.cpp's 4-bit format was still 10 to 20% faster than the engine's INT8 on the two larger models, with worse perplexity. The engine
 supports two model families and no server, so it is a tool for measuring and no replacement for llama.cpp.
 
 More: [docs/STUDY.md](docs/STUDY.md) and [docs/ENGINE.md](docs/ENGINE.md).
