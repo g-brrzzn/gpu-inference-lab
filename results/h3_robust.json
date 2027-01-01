@@ -1,0 +1,44 @@
+[
+ {
+  "time_factor_A": 1,
+  "time_factor_B": 1,
+  "right_A": 47.7,
+  "right_B": 38.3,
+  "sign_test_p": 0.0042
+ },
+ {
+  "time_factor_A": 1.1,
+  "time_factor_B": 1,
+  "right_A": 47.3,
+  "right_B": 38.3,
+  "sign_test_p": 0.0055
+ },
+ {
+  "time_factor_A": 1.2,
+  "time_factor_B": 1,
+  "right_A": 47.3,
+  "right_B": 38.3,
+  "sign_test_p": 0.0061
+ },
+ {
+  "time_factor_A": 1.35,
+  "time_factor_B": 1,
+  "right_A": 43.3,
+  "right_B": 38.3,
+  "sign_test_p": 0.1239
+ },
+ {
+  "time_factor_A": 1,
+  "time_factor_B": 0.9,
+  "right_A": 47.7,
+  "right_B": 48.0,
+  "sign_test_p": 1.0
+ },
+ {
+  "time_factor_A": 1,
+  "time_factor_B": 0.8,
+  "right_A": 47.7,
+  "right_B": 51.0,
+  "sign_test_p": 0.2888
+ }
+]

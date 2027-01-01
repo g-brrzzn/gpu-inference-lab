@@ -93,6 +93,9 @@ Steps 1 and 2 come first because they cost no GPU time and can end the idea.
   question. A rule from times alone looked good on stored runs (F45) and failed in the pilot (F46). The
   protocol now asks one short question: does a voting 3B beat the 7B at 5 s, where the simple rule
   picks the 7B?
+- **Step 4, done in part 2026-12-31 (F47).** At 5 s the voting 3B beats the 7B by 9.3 points
+  (p = 0.0042), so the simple rule fails there. H3 as written, a prediction of the best method for any
+  limit, is not shown: the one rule tried failed (F46). Next: step 5, the paper.
 - **Open for H1:** repeat the 3B steps at 1 and 2 answers, the two worst cells of F39.
 
 ## Rules kept from now on

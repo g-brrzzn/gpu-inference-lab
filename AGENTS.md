@@ -248,3 +248,7 @@ Short dated entries: what was done, what was learned, what is next.
   (F46). Protocol 4 is frozen: 3B vote against the 7B at 5 s, about 27 minutes of GPU. Keep tests
   short: reuse stored answers and compute the sample size first. Never load the 3B with its draft and
   a vote in one process: it does not fit next to the desktop.
+- 2026-12-31: Protocol 4 run (F47): with a hard limit of 5 s the voting 3B beats the 7B by 9.3 points
+  (p = 0.0042); from 6 s on they are not told apart. Sensitive to speed: free GPU memory before timing
+  the 3B's vote (8.8 ms per step with about 0.5 GB in use, 12 ms in the pilot). Next: the paper
+  (docs/NEXT_STEPS.md, step 7).

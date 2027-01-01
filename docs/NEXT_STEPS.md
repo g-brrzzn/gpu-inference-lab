@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2026-12-31, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F46 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F47 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -13,13 +13,14 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F46 are the latest results),
 - **H2** (voting helps the largest model that fits): supported (F44). The 7B vote gains 5.0
   points on 500 MMLU-Pro questions, p = 0.0066, for 2.23x the time. A gain below 3 points is not
   excluded, and much of it is questions where the single answer gave no letter.
-- **H3** (the best choice for a time limit can be predicted): a rule from times alone failed in the
-  pilot (F46). Protocol 4 is a short test of one case, frozen on 2026-12-31.
-- **Now:** protocol 3 is finished and written down. Next: step 6, run protocol 4 (0 of 300 questions done).
+- **H3** (the best choice for a time limit can be predicted): shown in part. At 5 s per question a voting
+  3B beats the 7B by 9.3 points, p = 0.0042 (F47), so "the largest model that fits on average" is
+  wrong there. No rule that predicts the best method for any limit was found (F46).
+- **Now:** protocols 3 and 4 are finished and written down. Next: step 7, the paper. No GPU.
 
 ## State of the files
 
-Everything up to the frozen protocol 4 is committed on the branch `protocol-3`, not merged into
+Everything up to the result of protocol 4 (F47) is committed on the branch `protocol-3`, not merged into
 `main`. There is no git remote, so the only copy is on this disk.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
@@ -52,17 +53,10 @@ Outcome section in PROTOCOL3.md, F44, CLAIMS.md, ROADMAP.md, RESEARCH_PLAN.md an
 
 ## Step 6: H3 on this GPU
 
-[PROTOCOL4.md](PROTOCOL4.md): at 5 s per question, a vote of the 3B against the stored answers of the 7B.
-Runner, pilot and judge are done.
+Done 2026-12-31 in the short form of [PROTOCOL4.md](PROTOCOL4.md): `results/h3_verdict.json`, F47.
 
-1. Rules frozen on 2026-12-31: do not change the arms, rules, runner or judge.
-2. Two sessions of about 14 minutes of GPU, plus about 2 minutes of loading each:
-
-```powershell
-.venv\Scripts\python.exe bench\h3_run.py --model 3b --arm V --set test --minutes 14
-```
-
-3. Judge once (`bench/h3_judge.py`, no GPU) and write it down. Do not compute accuracy before.
+Optional later, in short sessions: ask the 7B for a final answer when time runs out, which is the
+strongest objection to F47.
 
 Tests are kept short: reuse stored answers and compute the sample size first.
 

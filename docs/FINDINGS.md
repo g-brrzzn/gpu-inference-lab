@@ -1559,3 +1559,29 @@ reduced clocks nor other programs slowed it. A hard limit per question, as in F4
   per process avoids it.
 - Expected decode times (F45) were 2.5 and 3.5 s for the 3B; 2.7 and 5.4 s were measured in all.
   Votes on this harder task take longer to reach 3 equal answers.
+
+## F47. Confirmatory test 4: with a hard limit of 5 s per question a voting 3B beats the 7B by 9.3 points; from 6 s on the lead is gone
+
+Rules frozen first ([PROTOCOL4.md](PROTOCOL4.md), commit 7f66443), 300 MMLU-Pro questions,
+`bench/h3_run.py`, `bench/h3_judge.py`, `results/h3_verdict.json`. A question without an answer at the
+limit counts as wrong. The 3B (INT8, engine) votes with 8 answers; the 7B (Q4_K_M, llama.cpp) answers
+once with a 0.5B draft, from the stored answers of F44.
+
+| Share right, % | 3 s | 4 s | **5 s (the test)** | 6 s | 7 s | 8-12 s |
+|---|---|---|---|---|---|---|
+| 3B, vote | 30.3 | 45.3 | **47.7** | 50.7 | 51.0 | 51.3 |
+| 7B, one drafted answer | 14.0 | 26.0 | 38.3 | 50.0 | 53.7 | 55.7 |
+
+- **At 5 s: 9.3 points** (95% interval 3.3-15.3), 59 questions against 31, p = 0.0042. The 7B fits that
+  limit on average (4.8 s), so the rule "largest model that fits on average" picks the worse method.
+- **Why:** the 7B is done within 5 s on 171 of 300 questions, the 3B's vote on 229, and a vote that
+  is cut still has finished answers to count.
+- **From 6 s on** the two are not told apart; the 7B leads by 4.3 points from 8 s (p = 0.19).
+
+**It depends on speed** (exploratory, `bench/h3_robust.py`, `results/h3_robust.json`): with the 3B's times
+1.2x longer the result stands (47.3 against 38.3, p = 0.006), at 1.35x, the speed of the pilot, it does not
+(43.3, p = 0.12). If the 7B were 10% faster the two would tie (47.7 against 48.0). The advantage is
+therefore confined to limits near or below the 7B's average time.
+
+Limits: the 7B's answers were known when the limit was chosen; two runtimes and two precisions; one
+task; asking for a final answer when time runs out was not tried, and could help the 7B.

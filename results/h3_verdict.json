@@ -1,0 +1,114 @@
+{
+ "questions": 300,
+ "limit_s": 5.0,
+ "right_A": 47.7,
+ "right_B": 38.3,
+ "gap_points": 9.3,
+ "gap_95": [
+  3.3,
+  15.3
+ ],
+ "only_A_right": 59,
+ "only_B_right": 31,
+ "sign_test_p": 0.00417,
+ "verdict": "rule M fails at this limit",
+ "other_limits": {
+  "3": {
+   "right_A": 30.3,
+   "right_B": 14.0,
+   "gap_points": 16.3,
+   "gap_95": [
+    11.3,
+    21.3
+   ],
+   "only_A_right": 58,
+   "only_B_right": 9,
+   "sign_test_p": 0.0
+  },
+  "4": {
+   "right_A": 45.3,
+   "right_B": 26.0,
+   "gap_points": 19.3,
+   "gap_95": [
+    13.0,
+    25.3
+   ],
+   "only_A_right": 79,
+   "only_B_right": 21,
+   "sign_test_p": 0.0
+  },
+  "6": {
+   "right_A": 50.7,
+   "right_B": 50.0,
+   "gap_points": 0.7,
+   "gap_95": [
+    -5.0,
+    6.3
+   ],
+   "only_A_right": 39,
+   "only_B_right": 37,
+   "sign_test_p": 0.90878
+  },
+  "7": {
+   "right_A": 51.0,
+   "right_B": 53.7,
+   "gap_points": -2.7,
+   "gap_95": [
+    -8.3,
+    3.0
+   ],
+   "only_A_right": 36,
+   "only_B_right": 44,
+   "sign_test_p": 0.43404
+  },
+  "8": {
+   "right_A": 51.3,
+   "right_B": 55.7,
+   "gap_points": -4.3,
+   "gap_95": [
+    -10.3,
+    1.7
+   ],
+   "only_A_right": 35,
+   "only_B_right": 48,
+   "sign_test_p": 0.18746
+  },
+  "10": {
+   "right_A": 51.3,
+   "right_B": 55.7,
+   "gap_points": -4.3,
+   "gap_95": [
+    -10.3,
+    1.7
+   ],
+   "only_A_right": 35,
+   "only_B_right": 48,
+   "sign_test_p": 0.18746
+  },
+  "12": {
+   "right_A": 51.3,
+   "right_B": 55.7,
+   "gap_points": -4.3,
+   "gap_95": [
+    -10.3,
+    1.7
+   ],
+   "only_A_right": 35,
+   "only_B_right": 48,
+   "sign_test_p": 0.18746
+  }
+ },
+ "mean_s": {
+  "A": 4.01,
+  "B": 4.8
+ },
+ "clock_states": {
+  "A": {
+   "mixed": 5,
+   "full": 295
+  },
+  "B": {
+   "full": 300
+  }
+ }
+}

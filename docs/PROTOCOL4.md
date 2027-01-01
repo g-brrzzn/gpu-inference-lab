@@ -56,3 +56,19 @@ points, 0.51-0.61 for 8, 0.23-0.29 for 5. The pilot's gap is 7 points, so "undec
 - Asking the model for a final answer when time runs out, as in the EMNLP 2025 study of
   [RELATED_WORK.md](RELATED_WORK.md), could help B and is not tested.
 - One task, one limit, one seed. The model is loaded beforehand.
+
+## Outcome (added after the run; everything above is unchanged)
+
+Run on 2026-12-31 in two sessions, 20 minutes of questions in all. `results/h3_test_3b_V.json`,
+`results/h3_verdict.json`.
+
+- **Verdict: rule M fails at this limit.** At 5 s the voting 3B has 47.7% right and the 7B 38.3%: gap
+  9.3 points (95% interval 3.3-15.3), only A right on 59 questions, only B on 31, p = 0.0042.
+- **Other limits** (A / B, %): 3 s 30.3 / 14.0; 4 s 45.3 / 26.0; 6 s 50.7 / 50.0; 7 s 51.0 / 53.7; 8 to
+  12 s 51.3 / 55.7. From 6 s on the two are not told apart.
+- **Times:** 4.01 s per question for A and 4.80 s for B. A was done within 5 s on 229 questions, B on
+  171. The memory clock was full throughout on 295 questions for A and on all 300 for B.
+
+A took 4.0 s per question and not the 5.4 s of the pilot: its steps took 8.8 ms instead of 12.0. Less of
+the GPU memory was in use by other programs (about 0.5 GB at the start, against about 1.2 GB or more
+around the pilot), which is the likely cause.
