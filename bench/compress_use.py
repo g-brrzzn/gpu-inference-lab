@@ -172,8 +172,8 @@ def main():
         release()
         torch.cuda.empty_cache()
         assert torch.cuda.mem_get_info()[0] > 4e9, "memory was not freed"
-    (ROOT / "results" / "compress_use.json").write_text(json.dumps({"gpu": torch.cuda.get_device_name(0), "rows": rows}, indent=1))
+    return rows
 
 
 if __name__ == "__main__":
-    main()
+    (ROOT / "results" / "compress_use.json").write_text(json.dumps({"gpu": torch.cuda.get_device_name(0), "rows": main()}, indent=1))
