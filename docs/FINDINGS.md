@@ -1901,3 +1901,5 @@ third day.
   The good state reaches 1905-1920. The state was therefore probably back before llama-server showed it.
 - **A suspect, not tested:** Windows Task Manager, which reads the use of the GPU all the time, was started at 10:47, six minutes before the first slow run was recorded, and was still open at 18:10. It was also open at 11:32, when the
   clocks were full. If it matters, it may depend on its window being visible or on the page it shows.
+- **Tested a few minutes later: not Task Manager, at least not alone.** With it closed, a run of 40 s stayed at 5001 MHz and 780 MHz in all ten requests, 16.3-25.3 ms per token. It was not tested whether the
+  state outlives the program that sets it off. A first start of this run ended with an error before any request; the cause was not recorded.

@@ -42,7 +42,8 @@ Not planned, with the reason:
 - Models of 14B and more: they do not fit, and streaming them was estimated at 1.3 times the speed of the CPU (F33).
 
 When the slow clocks come back (F51): one minute of `bench/clock_states.py`, before anything else.
-They were back on 2027-01-01 at 18:08 (F59). Next check: the same run with Windows Task Manager closed, open, and closed again.
+They were back on 2027-01-01 at 18:08 (F59). With Windows Task Manager closed they stayed. Next check: compare the
+programs and services of the slow state (stored locally, `.cache/clock_states/`) with those of a good state, and look again right after the restart that phase 3 needs.
 
 ## State of the files
 
