@@ -1752,3 +1752,51 @@ read at 558 GB/s, zeros at 3262.
 indices, counters, positions, sparse data in blocks. Quantized weights are none of these (F49). NVIDIA's documents say only that the hardware picks
 "between several possible compression algorithms"; no source with these rules was found. Limits: one card, the rules are inferred from
 speed alone, offsets near the limit (13-15 bits, 64-bit words) were not tried.
+
+## F53. Programs that do not know about the compression gain 1.1-2.4x from it on sorted ids and sparse matrices, by changing only how the memory is allocated; NVIDIA's own sparse library gains little
+
+`bench/compress_use.py`, `results/compress_use.json`, exploratory, one run with 10 counted rounds per case, normal and compressible memory taking turns.
+67 million entries. The rival packs the ids in software: a 32-bit base per 32 ids and offsets of 8 or 16 bits. Gains against normal memory:
+
+| Case | Compressible memory, same program | Packed in software, other program |
+|---|---|---|
+| Scan of sorted ids, mean gap 2 | 2.29x | **3.00x** (8 bits) |
+| Scan, mean gap 32 | 1.63x | **1.75x** (16 bits) |
+| Scan, mean gap 120 | 1.66x | **1.75x** |
+| Scan, mean gap 1000 | 1.25x | did not fit 16 bits |
+| Matrix times vector, random values, columns within 1000 | 1.23x | 1.19x |
+| Same, within 3000 | 1.22x | 1.23x |
+| Same, within 20000 | 1.09x | 0.97x |
+| Same, all values one, within 1000 | **2.16x** | 1.17x |
+| Same, all values one, within 3000 | **2.44x** | 1.25x |
+
+- **The gain is free of code:** data of 32 bits, direct access and the program stay the same. It needs the copy of F49 and gives no memory back.
+- **Software packing is at least as good on plain lists.** The hardware wins where the values compress too. A program that knew that all
+  values are one would not read them at all, which was not measured.
+- **`torch.mv`, which calls cuSPARSE, gained only 1.06-1.09x** in four of six cases. In the last two cases (1.41x and 1.29x) all times were about
+  twice as long, so the card was probably at reduced clocks (not recorded); the last row of the table is from the same period.
+- Limits: one card, made-up matrices, rows aligned to the blocks of 128 bytes in our kernels, one run.
+
+## F54. Both defects of F42 are still in llama-server b13893 (2027-01-01), and the source shows where they come from
+
+`bench/llama_defects.py` (needs only Python, a server and a model), `results/llama_defects_{b13554,b13893}.json`. Qwen2.5-7B Q4_K_M, 8 slots of 2048 tokens.
+
+| b13893 | One request for 8 answers | 8 requests |
+|---|---|---|
+| Pairs of answers with the same first token, sampling on the CPU | 1.5% | 1.5% |
+| Same, with `--backend-sampling` | **100%** | 1.4% |
+
+| ms per step, b13893 | slot 0 | slot 1 | slot 7 | 8 requests |
+|---|---|---|---|---|
+| sampling on the CPU | 17.0 | **27.2** | **26.9** | 17.7 |
+| `--backend-sampling` | 13.9 | **26.6** | **24.3** | 14.0 |
+| `--kv-unified` | 17.2 | 17.2 | 17.4 | 17.5 |
+
+- **Same first token.** When the prompt is done, `copy_state_to` in `tools/server/server-context.cpp` gives every further answer the output index
+  of the first one (`other.i_batch = i_batch`). With sampling on the GPU one token has already been drawn for that output, and
+  `common_sampler_sample` returns it to all of them. Read in the source; not confirmed by a change to it.
+- **Slow outside slot 0.** `iterate` handles the slot that received the request first and its further answers after it, so the batch holds the sequences in
+  the order 1, 0, 2, ... `split_equal` with `sequential` accepts only rising numbers in a row and makes two passes of it. With `--kv-unified`
+  another split is used, and the slowdown disappeared as predicted.
+- The lines of the server are the same in b13554 and b13893. `split_equal` was read in b13554 only. No issue about either was found in the tracker. Until they are fixed: 8 separate requests,
+  or `--kv-unified` for the speed.

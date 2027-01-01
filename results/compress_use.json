@@ -1,0 +1,228 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3070 Ti",
+ "rows": [
+  {
+   "program": "scan",
+   "mean_gap": 2,
+   "packed_bits": 8,
+   "ms": {
+    "normal": 0.498,
+    "compressible": 0.217,
+    "packed in software": 0.166
+   },
+   "gain": {
+    "compressible": 2.29,
+    "packed in software": 3.0
+   }
+  },
+  {
+   "program": "scan",
+   "mean_gap": 32,
+   "packed_bits": 16,
+   "ms": {
+    "normal": 0.509,
+    "compressible": 0.312,
+    "packed in software": 0.291
+   },
+   "gain": {
+    "compressible": 1.63,
+    "packed in software": 1.75
+   }
+  },
+  {
+   "program": "scan",
+   "mean_gap": 120,
+   "packed_bits": 16,
+   "ms": {
+    "normal": 0.5,
+    "compressible": 0.302,
+    "packed in software": 0.286
+   },
+   "gain": {
+    "compressible": 1.66,
+    "packed in software": 1.75
+   }
+  },
+  {
+   "program": "scan",
+   "mean_gap": 1000,
+   "packed_bits": 0,
+   "ms": {
+    "normal": 0.505,
+    "compressible": 0.403
+   },
+   "gain": {
+    "compressible": 1.25
+   }
+  },
+  {
+   "program": "library",
+   "window": 1000,
+   "values": "random",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.338,
+    "compressible": 1.254
+   },
+   "gain": {
+    "compressible": 1.07
+   }
+  },
+  {
+   "program": "rows",
+   "packed_bits": 16,
+   "window": 1000,
+   "values": "random",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.035,
+    "compressible": 0.838,
+    "packed in software": 0.869
+   },
+   "gain": {
+    "compressible": 1.23,
+    "packed in software": 1.19
+   }
+  },
+  {
+   "program": "library",
+   "window": 3000,
+   "values": "random",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.29,
+    "compressible": 1.198
+   },
+   "gain": {
+    "compressible": 1.08
+   }
+  },
+  {
+   "program": "rows",
+   "packed_bits": 16,
+   "window": 3000,
+   "values": "random",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.015,
+    "compressible": 0.835,
+    "packed in software": 0.822
+   },
+   "gain": {
+    "compressible": 1.22,
+    "packed in software": 1.23
+   }
+  },
+  {
+   "program": "library",
+   "window": 20000,
+   "values": "random",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.193,
+    "compressible": 1.124
+   },
+   "gain": {
+    "compressible": 1.06
+   }
+  },
+  {
+   "program": "rows",
+   "packed_bits": 16,
+   "window": 20000,
+   "values": "random",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.023,
+    "compressible": 0.938,
+    "packed in software": 1.058
+   },
+   "gain": {
+    "compressible": 1.09,
+    "packed in software": 0.97
+   }
+  },
+  {
+   "program": "library",
+   "window": 1000,
+   "values": "ones",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.424,
+    "compressible": 1.311
+   },
+   "gain": {
+    "compressible": 1.09
+   }
+  },
+  {
+   "program": "rows",
+   "packed_bits": 16,
+   "window": 1000,
+   "values": "ones",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.019,
+    "compressible": 0.471,
+    "packed in software": 0.868
+   },
+   "gain": {
+    "compressible": 2.16,
+    "packed in software": 1.17
+   }
+  },
+  {
+   "program": "library",
+   "window": 3000,
+   "values": "ones",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 2.348,
+    "compressible": 1.667
+   },
+   "gain": {
+    "compressible": 1.41
+   }
+  },
+  {
+   "program": "rows",
+   "packed_bits": 16,
+   "window": 3000,
+   "values": "ones",
+   "uneven_rows": false,
+   "entries": 67108864,
+   "ms": {
+    "normal": 1.866,
+    "compressible": 0.764,
+    "packed in software": 1.494
+   },
+   "gain": {
+    "compressible": 2.44,
+    "packed in software": 1.25
+   }
+  },
+  {
+   "program": "library",
+   "window": 3000,
+   "values": "ones",
+   "uneven_rows": true,
+   "entries": 67107614,
+   "ms": {
+    "normal": 2.211,
+    "compressible": 1.71
+   },
+   "gain": {
+    "compressible": 1.29
+   }
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "version": "version: 1.3.0-dev (build 13893, commit 02c61cb39)",
+ "sampling on the CPU": {
+  "pairs_with_same_first_token": {
+   "one request": 0.015,
+   "8 requests": 0.015
+  },
+  "slots": {
+   "8 requests": {
+    "median_ms_per_step": 17.7,
+    "runs": [
+     16.7,
+     19.4,
+     17.7
+    ]
+   },
+   "one request, slot 7": {
+    "median_ms_per_step": 26.9,
+    "runs": [
+     26.6,
+     26.9,
+     27.4
+    ]
+   },
+   "one request, slot 1": {
+    "median_ms_per_step": 27.2,
+    "runs": [
+     26.6,
+     27.2,
+     27.2
+    ]
+   },
+   "one request, slot 0": {
+    "median_ms_per_step": 17.0,
+    "runs": [
+     17.0,
+     16.9,
+     18.4
+    ]
+   }
+  }
+ },
+ "--backend-sampling": {
+  "pairs_with_same_first_token": {
+   "one request": 1.0,
+   "8 requests": 0.014
+  },
+  "slots": {
+   "8 requests": {
+    "median_ms_per_step": 14.0,
+    "runs": [
+     13.9,
+     14.1,
+     14.0
+    ]
+   },
+   "one request, slot 7": {
+    "median_ms_per_step": 24.3,
+    "runs": [
+     24.3,
+     25.8,
+     24.3
+    ]
+   },
+   "one request, slot 1": {
+    "median_ms_per_step": 26.6,
+    "runs": [
+     27.0,
+     26.6,
+     25.9
+    ]
+   },
+   "one request, slot 0": {
+    "median_ms_per_step": 13.9,
+    "runs": [
+     14.3,
+     13.9,
+     13.8
+    ]
+   }
+  }
+ },
+ "--kv-unified": {
+  "pairs_with_same_first_token": {
+   "one request": 0.015,
+   "8 requests": 0.013
+  },
+  "slots": {
+   "8 requests": {
+    "median_ms_per_step": 17.5,
+    "runs": [
+     17.5,
+     17.8,
+     17.5
+    ]
+   },
+   "one request, slot 7": {
+    "median_ms_per_step": 17.4,
+    "runs": [
+     17.4,
+     17.2,
+     18.1
+    ]
+   },
+   "one request, slot 1": {
+    "median_ms_per_step": 17.2,
+    "runs": [
+     17.0,
+     17.2,
+     18.7
+    ]
+   },
+   "one request, slot 0": {
+    "median_ms_per_step": 17.2,
+    "runs": [
+     16.9,
+     17.2,
+     17.8
+    ]
+   }
+  }
+ }
+}

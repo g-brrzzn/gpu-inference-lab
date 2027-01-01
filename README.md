@@ -3,8 +3,13 @@
 **What is confirmed, exploratory or rejected:** [docs/CLAIMS.md](docs/CLAIMS.md).
 **What comes next and why:** [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md).
 
-**Write-up with figures:** [docs/STUDY.md](docs/STUDY.md) (figures: `bench/plots.py` -> `docs/figures/`;
-the same text as a page: `docs/study_page/index.html`, served beside `docs/figures/` as `figures/`).
+**Reports:**
+
+- [docs/STUDY.md](docs/STUDY.md): where the time of one token goes, and a small engine that is faster than llama.cpp on three small models
+  (figures: `bench/plots.py`; the same text as a page: `docs/study_page/index.html`, served beside `docs/figures/` as `figures/`).
+- [docs/PAPER.md](docs/PAPER.md): a larger model, a draft model or a vote within a time limit, in five tests with rules fixed beforehand.
+- [docs/CARD.md](docs/CARD.md): memory compression on an RTX 3070 Ti, and a remedy for clocks that drop under llama-server
+  ([scripts/keep_clocks.py](scripts/keep_clocks.py)).
 
 How close can batch-1 LLM decoding get to the hardware limit on a consumer GPU?
 
@@ -229,12 +234,9 @@ powershell -ExecutionPolicy Bypass -File scripts\compare_fp16.ps1   # head to he
 
 ## Status and roadmap
 
-Phases 0 (baselines), 1 (profiling) and 2 (engine + Triton kernels) are done; phase 3
-has weight-only INT8 (group-scaled), the RoPE/KV and attention fusions, and a
-comparison with ExLlamaV3 done. Prior work and how this compares: docs/RELATED_WORK.md.
-Next: INT4 (judged against Marlin and Q4_K_M), a second model to test generality, then
-a persistent kernel per token. See
-[docs/ROADMAP.md](docs/ROADMAP.md).
+The engine covers FP16 and INT8 weights, speculative decoding and parallel answers on the Qwen2.5 and Llama-3.2 models listed in the
+reports. Five tests with fixed rules are finished. What comes next is in [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md), and every measured result, including the
+ones that failed, in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 Profiling: `scripts\profile_llama.ps1` and `scripts\profile_engine.ps1` (need Nsight
 Systems, see docs/SETUP.md).

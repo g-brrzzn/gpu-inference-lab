@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F52 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F54 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -22,16 +22,13 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F52 are the latest results),
 
 In this order. GPU time in all: about 15 minutes, in sessions of 5 or less.
 
-| # | Step | GPU | Done when | Stop if |
-|---|---|---|---|---|
-| A | A real use of the memory compression (F52): index lists and a sparse matrix, with code that does not know about it | about 5 min | measured against normal memory and against indices packed in software | the gain is below 1.2x, or packing in software wins everywhere |
-| B | Are the two llama-server defects of F42 still in the current version? Needs a download | about 5 min | reproduced or gone, with a short script | they are gone |
-| C | Short report on this card: F49, F51, F52, and A if it holds | none | every number checked against `results/` | |
-| D | The five tests (PAPER.md) as a technical report: finish reading three related works, review the text | none | no claim of novelty beyond RELATED_WORK.md | |
-| E | Publish: a remote repository, the reports, the defects of B. Ask others to run the scripts on other cards | none | results from at least one other card | |
-
-Estimate for A: in a sparse matrix with 32-bit values and indices the values do not compress, so at most about 1.26x; lists of indices alone
-reach 1.6-1.7x. Packing 12-bit offsets in software reads 2.7x less, but needs its own code and loses direct access.
+| # | Step | State |
+|---|---|---|
+| A | A real use of the memory compression | done: F53, 1.1-2.4x for unchanged kernels, little for `torch.mv` |
+| B | Defects of F42 in the current llama-server | done: both are still there, causes found (F54). Their bug form forbids pasted text from language models, so the reports have to be written by hand from F54 |
+| C | Report on this card | draft: [CARD.md](CARD.md) |
+| D | The five tests as a technical report | draft rewritten: [PAPER.md](PAPER.md) |
+| E | Publish | open: needs a licence, author names and a remote repository |
 
 When the slow clocks come back (F51): one minute of `bench/clock_states.py`, before anything else.
 

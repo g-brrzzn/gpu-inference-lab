@@ -269,3 +269,5 @@ Short dated entries: what was done, what was learned, what is next.
   clocks for about 10 s. Run `scripts/keep_clocks.py` beside llama-server for 1.5-1.7x speed, not during runs of a frozen protocol.
 - 2027-01-01: F51 corrected: the slow clocks belong to a state of the machine (cores mostly at 1770 MHz or less), which ended by itself. F52: rules of the
   memory compression. Two findings specific to this card are worth finishing before looking for more.
+- 2027-01-01: F53 (use of the compression), F54 (two llama-server defects, causes found), CARD.md and PAPER.md as reports. llama.cpp's bug form forbids
+  pasted text from language models. Next: publish (licence, authors, remote).

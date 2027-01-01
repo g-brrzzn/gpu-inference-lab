@@ -35,6 +35,15 @@ class Prop(C.Structure):  # CUmemAllocationProp
                 ("compression", C.c_ubyte), ("rdma", C.c_ubyte), ("usage", C.c_ushort), ("reserved", C.c_ubyte * 4)]
 
 
+def release():
+    """Frees every buffer made so far; no tensor over them may be used afterwards."""
+    cu = C.WinDLL("nvcuda.dll")
+    torch.cuda.synchronize()
+    for _, _, ptr, h, size in KEEP:
+        assert cu.cuMemUnmap(ptr, size) == 0 and cu.cuMemAddressFree(ptr, size) == 0 and cu.cuMemRelease(h) == 0
+    KEEP.clear()
+
+
 class Access(C.Structure):  # CUmemAccessDesc
     _fields_ = [("loc_type", C.c_int), ("loc_id", C.c_int), ("flags", C.c_int)]
 
@@ -53,7 +62,7 @@ KEEP = []
 
 
 def buffer(n_bytes: int, compressible: bool) -> torch.Tensor:
-    """An int32 tensor over its own mapping of virtual memory; lives until the process ends."""
+    """An int32 tensor over its own mapping of virtual memory; lives until release() or the end of the process."""
     cu = C.WinDLL("nvcuda.dll")
 
     def call(name, *a):
@@ -69,7 +78,7 @@ def buffer(n_bytes: int, compressible: bool) -> torch.Tensor:
     call("cuMemSetAccess", ptr, size, C.byref(Access(1, 0, 3)), C.c_size_t(1))
     shape = (C.c_int64 * 1)(n_bytes // 4)
     m = DLManaged(DLTensor(ptr.value, 2, 0, 1, 0, 32, 1, shape, None, 0), None, None)
-    KEEP.append((shape, m))
+    KEEP.append((shape, m, ptr, h, size))
     new = C.pythonapi.PyCapsule_New
     new.restype, new.argtypes = C.py_object, [C.c_void_p, C.c_char_p, C.c_void_p]
     return torch.utils.dlpack.from_dlpack(new(C.addressof(m), b"dltensor", None))
