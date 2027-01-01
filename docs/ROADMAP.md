@@ -55,7 +55,7 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
       INT8 1.11-1.15x Q8_0 and ahead of Q4_K_M, at lower perplexity (F17)
 - [x] Replace run-time `triton.autotune` with an offline config sweep
       (`bench/tune_gemv.py` -> `engine/gemv_configs.json`, F17)
-- [ ] INT4 (group-wise, e.g. 32 or 128) GEMV; compare with llama.cpp Q4_K_M
+- [x] INT4 (group-wise, e.g. 32 or 128) GEMV; compare with llama.cpp Q4_K_M: dropped by an estimate (F60)
 - [x] RoPE + KV write in the QKV GEMV epilogue; attention split + combine in one
       launch (last block merges): 173 -> 125 launches, INT8 1.17-1.23x Q8_0 (F19)
 - [x] Small-matrix GEMVs: single-tile path issuing all loads first (F18); they are

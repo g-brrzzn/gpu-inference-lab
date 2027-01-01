@@ -1,0 +1,41 @@
+{
+ "Qwen2.5-0.5B-Instruct": {
+  "int8_GB": 0.502,
+  "int8_tok_s": 788,
+  "q4_k_m_tok_s": 579.5,
+  "q4_k_m_loss_%": 2.0,
+  "share_in_8_bits": 0.85,
+  "mix_GB": 0.49,
+  "mix_tok_s": 804,
+  "mix_gain": 1.39,
+  "all4_GB": 0.28,
+  "all4_tok_s": 1142,
+  "all4_gain": 1.97
+ },
+ "Qwen2.5-1.5B-Instruct": {
+  "int8_GB": 1.568,
+  "int8_tok_s": 312,
+  "q4_k_m_tok_s": 345.5,
+  "q4_k_m_loss_%": 5.0,
+  "share_in_8_bits": 0.31,
+  "mix_GB": 1.1,
+  "mix_tok_s": 418,
+  "mix_gain": 1.21,
+  "all4_GB": 0.87,
+  "all4_tok_s": 506,
+  "all4_gain": 1.46
+ },
+ "Qwen2.5-7B-Instruct": {
+  "int8_GB": 7.181,
+  "int8_tok_s": 76,
+  "q4_k_m_tok_s": 101.4,
+  "q4_k_m_loss_%": null,
+  "share_in_8_bits": 0.31,
+  "mix_GB": 5.06,
+  "mix_tok_s": 107,
+  "mix_gain": 1.06,
+  "all4_GB": 3.98,
+  "all4_tok_s": 134,
+  "all4_gain": 1.32
+ }
+}

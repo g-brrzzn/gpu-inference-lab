@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use these measurements or this code, please cite the repository."
+title: "gpu-inference-lab: language models on one 8 GB graphics card"
+type: software
+authors:
+  - alias: g-brrzzn
+repository-code: "https://github.com/g-brrzzn/gpu-inference-lab"
+license: MIT
+date-released: 2027-01-01

@@ -5,7 +5,7 @@ to do with the arithmetic that stays idle, how to spend a limited time per quest
 documented.
 
 Everything ran on one machine: RTX 3070 Ti 8 GB, Ryzen 5 7600, Windows 11, driver 610.88. Each number comes from a script in `bench/` and a
-file in `results/`, and has an entry (F1 to F59) in [docs/FINDINGS.md](docs/FINDINGS.md).
+file in `results/`, and has an entry (F1 to F60) in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Results
 
@@ -18,7 +18,7 @@ file in `results/`, and has an entry (F1 to F59) in [docs/FINDINGS.md](docs/FIND
 | Why does llama-server sometimes slow down? | The card drops to lower clocks. A new CUDA context restores them, for 1.5 to 1.7 times the speed. The cause is unknown |
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[One user, one card] --> B{Does a larger model<br/>fit in memory?}
     B -- yes --> C[Take it, with a<br/>small draft model]
     B -- no --> C2[Keep the model,<br/>add a draft model]
@@ -153,6 +153,7 @@ in F54, and [`bench/llama_defects.py`](bench/llama_defects.py) checks any build 
 | One persistent kernel for the whole step | At most 4 to 7% to gain on this generation of cards |
 | Calling the larger model only when votes disagree | No better than the larger model alone, on two tasks |
 | A rule that picks the method from times alone | Good on old data, up to 22.5 points worse than the best method on the next task |
+| 4-bit weights in the engine | About 6% faster than llama.cpp on the 7B at equal quality, by estimate. Not built |
 | Streaming a model larger than the GPU memory | 1.3 times the speed of the CPU, by estimate |
 | More precision only where weights need it, through compression | 1% better on one model, worse on the other |
 
@@ -189,7 +190,7 @@ Results from other cards are the most useful addition, above all for `bench/comp
 | Folder | Content |
 |---|---|
 | `engine/` | the engine, speculative decoding, parallel answers |
-| `bench/` | one script per question |
+| [`bench/`](bench/README.md) | one script per question, with an index |
 | `results/` | the output of those scripts |
 | `docs/` | findings, test rules, reports |
 | `scripts/` | setup, comparisons, `keep_clocks.py` |

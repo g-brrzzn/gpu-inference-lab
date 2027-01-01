@@ -1903,3 +1903,20 @@ third day.
   clocks were full. If it matters, it may depend on its window being visible or on the page it shows.
 - **Tested a few minutes later: not Task Manager, at least not alone.** With it closed, a run of 40 s stayed at 5001 MHz and 780 MHz in all ten requests, 16.3-25.3 ms per token. It was not tested whether the
   state outlives the program that sets it off. A first start of this run ended with an error before any request; the cause was not recorded.
+
+## F60. INT4 in the engine is not worth building now: about 6% faster than llama.cpp on the 7B at equal quality, by estimate (2027-01-01)
+
+`bench/int4_estimate.py`, `results/int4_estimate.json`, from stored runs, no GPU. Speed from the time model of F39, quality from the simulated weights of F50. The mix gives the most sensitive matrices
+8 bits and the rest 4, until the loss of perplexity equals that of Q4_K_M.
+
+| Model | Q4_K_M in llama.cpp | Engine, INT8 | Engine, mix of equal quality | Engine, all 4 bits |
+|---|---|---|---|---|
+| 0.5B | 580 tok/s | 788 | 804 (1.39x) | 1142 (1.97x) |
+| 1.5B | 346 | 312 | 418 (**1.21x**) | 506 (1.46x) |
+| 7B | 101 | does not fit | 107 (**1.06x**) | 134 (1.32x) |
+
+- Plain rounding to 4 bits loses 21% of perplexity on the 1.5B (F50) against 5% for Q4_K_M, so about a third of the weights would need 8 bits. On the 0.5B it is 85%, which leaves nothing to gain over INT8.
+- The last column is a bound. It would need a quantizer that loses no more than Q4_K_M with every matrix at 4 bits. Such methods exist (GPTQ, AWQ), and none was tried here.
+- The estimate leans towards the engine. It assumes that INT4 kernels use the bandwidth as well as the INT8 ones do. The 7B was not run for quality; it gets the mix of the 1.5B. Its llama.cpp speed
+  includes sampling, those of the small models do not.
+- **Decision:** not built. It would take new kernels for a small gain, and fast INT4 kernels for this generation exist (Marlin). Worth another look with a tested 4-bit quantizer.

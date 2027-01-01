@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F59 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F60 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -30,7 +30,7 @@ elsewhere: repeated runs under other conditions, predictions written down before
 | 2 | **Compression: predict, then measure** | done | done: F57, 24 of 26 new data sets within 15% of predictions committed first. Open, optional: the way that compresses float32 values with zero low bytes |
 | 3 | **Repeat the findings about the card** | 2.5 min on each of 3 days | day 1 of 3 done, all parts pass (F59). Run `bench/card_repeat.py` on two more dates, one of them less than 2 hours after a restart ([PROTOCOL8.md](PROTOCOL8.md)) |
 | 4 | **How far do the results on votes reach?** | about 15 min | part 1 done: F58, a map from stored times. Part 2: one frozen test of vote against single answer on Llama-3.2, a family not used for votes so far |
-| 5 | **INT4 in the engine**, only if an estimate says so | estimate: none | the estimate compares the gain with llama.cpp's Q4_K_M at equal perplexity. It is the only way to run the 7B in the engine: at INT8 its weights alone take about 7.6 GB |
+| 5 | **INT4 in the engine** | none | done: dropped by the estimate (F60), 1.06x over llama.cpp on the 7B at equal quality and at most 1.32x |
 
 What this cannot replace: whether the compression behaves the same on other Ampere cards or on Ada stays unknown, and the reports have to say so. The scripts are
 public, so others can run them.
@@ -47,7 +47,7 @@ programs and services of the slow state (stored locally, `.cache/clock_states/`)
 
 ## State of the files
 
-Everything up to F59 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
+Everything up to F60 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
 `.cache/data/mmlu_pro/` (see [SETUP.md](SETUP.md)).

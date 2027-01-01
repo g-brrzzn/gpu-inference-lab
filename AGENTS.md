@@ -278,3 +278,4 @@ Short dated entries: what was done, what was learned, what is next.
 - 2027-01-01: MIT licence. Protocol 7 (F57): a model of the memory compressor, built on 249 probes, predicts new data with a mean error of 5.0%. Next: phase 3 of NEXT_STEPS.md.
 - 2027-01-01: F58, a map of the best method by time limit and cost of a vote (stored runs). Open in NEXT_STEPS.md: phase 3 (three days), phase 4 part 2 (Llama-3.2), phase 5 (estimate for INT4).
 - 2027-01-01: F59, repeat day 1 of 3 (`bench/card_repeat.py`, protocol 8) passes. Slow clocks back at 18:08; closing Windows Task Manager did not end them.
+- 2027-01-01: F60, INT4 dropped by an estimate. `bench/README.md` lists every script; add new ones there. Description, topics and CITATION.cff set. Open: phase 3 days 2 and 3, phase 4 part 2.
