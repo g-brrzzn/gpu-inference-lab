@@ -96,6 +96,9 @@ Steps 1 and 2 come first because they cost no GPU time and can end the idea.
 - **Step 4, done in part 2026-12-31 (F47).** At 5 s the voting 3B beats the 7B by 9.3 points
   (p = 0.0042), so the simple rule fails there. H3 as written, a prediction of the best method for any
   limit, is not shown: the one rule tried failed (F46). Next: step 5, the paper.
+- **Step 4, corrected 2027-01-01 (F48).** F47 does not survive a better rival: a 7B asked for its letter just before
+  the limit beats the voting 3B by 9.0 points at 5 s (p = 0.0024). On this task the simple rule holds from 3 to
+  8 s, provided the answer is asked for in time. By the plan's own terms, the rule is then the result.
 - **Open for H1:** repeat the 3B steps at 1 and 2 answers, the two worst cells of F39.
 
 ## Rules kept from now on

@@ -19,7 +19,8 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Voting also helps on ARC-Challenge: 76.0% vs 69.8% for 1.28x the time | F37, 500 unused questions, p = 0.0005 |
 | A 3B with a draft model is more accurate than the voting 1.5B on ARC-Challenge: 83.7% vs 77.1%, for 1.40x the time | F37, 1172 unused questions, p < 0.00001 |
 | A stopped vote of 8 from a 4-bit Qwen2.5-7B is more accurate on MMLU-Pro than its own single answer with a draft model: 60.6% vs 55.6%, for 2.23x the time. A gain below 3 points is not excluded | F44, 500 unused questions, p = 0.0066 |
-| With a hard limit of 5 s per question on MMLU-Pro, a voting 3B is right more often than the 7B answering once: 47.7% vs 38.3%. From 6 s on they are not told apart, and a 7B 10% faster would tie at 5 s | F47, 300 questions new to the 3B, p = 0.0042 |
+| With a hard limit of 5 s per question on MMLU-Pro, a 7B asked for its letter just before the limit is right more often than a voting 3B: 56.7% vs 47.7% | F48, 300 questions, p = 0.0024 |
+| If late answers are thrown away instead, the voting 3B is ahead at 5 s: 47.7% vs 38.3% | F47, same questions, p = 0.0042 |
 
 ## Measured
 
@@ -43,6 +44,8 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 |---|---|
 | Qwen2.5-7B Q4_K_M answering once is 3-5 points above the votes | 100 problems cannot resolve it (F34) |
 | When 3 of 8 answers do not agree, the answer is usually wrong (right 21% of the time) | 28 problems (F35); needs its own test as a confidence signal |
+| Creating a CUDA context every few seconds keeps the card at full clocks under llama-server: 1.46x for a drafted 7B answer, 1.6-1.7x for a vote | F51, switched off and on twice per setting, one machine and driver |
+| Compressible memory reads up to 6x faster on this card, if the data are written by a copy and not by a kernel | F49, two kernels tried; cause unknown |
 | The 7B vote gains mostly where the single answer gives no letter | Counted after the verdict of F44: 2.4 points where both gave one, p = 0.21. Needs a test with a longer token limit |
 | A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |
 
@@ -50,7 +53,8 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 
 | Idea | Why |
 |---|---|
-| For a hard time limit, take the largest model that fits on average | Loses 9.3 points to a voting 3B at 5 s (F47) |
+| Precision chosen by block of weights through compressible memory | About 1% better perplexity than by matrix on the 0.5B, worse on the 1.5B, and it needs 8-bit memory (F50) |
+| Under a hard time limit a voting smaller model is the better use of the card | Only if the larger model's late answers are thrown away (F47); asked for its letter in time, the 7B wins by 9.0 points (F48) |
 | Choosing the model for a hard time limit from the 90th percentile of the times alone | Good on the data that suggested it (F45), up to 22.5 points worse than the best method in the next pilot (F46) |
 | Voting takes the time of one answer | True only against plain decoding (F32); 1.43x against a sped-up answer (F35) |
 | A voting 1.5B is as good as a 3B with a draft model | 6.6 points worse on ARC-Challenge (F37); F35's near tie was on 250 arithmetic problems |

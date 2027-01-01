@@ -1585,3 +1585,126 @@ therefore confined to limits near or below the 7B's average time.
 
 Limits: the 7B's answers were known when the limit was chosen; two runtimes and two precisions; one
 task; asking for a final answer when time runs out was not tried, and could help the 7B.
+
+## F48. Confirmatory test 5: a 7B that is asked for its letter just before the limit beats the voting 3B at 5 s by 9.0 points; the result of F47 holds only if late answers are thrown away
+
+Rules frozen first ([PROTOCOL5.md](PROTOCOL5.md), commit 943de08), the 300 MMLU-Pro questions of F47,
+`bench/h3_close.py`, `results/h3_close_verdict.json`. An answer of the 7B that is not done at the limit is stopped
+0.1 s before it, "Time's up. Therefore, the final answer is" is added, and the 7B gives one letter.
+
+| Share right, % | 3 s | 4 s | **5 s (the test)** | 6 s | 7 s | 8 s |
+|---|---|---|---|---|---|---|
+| 3B, vote, cut | 30.3 | 45.3 | 47.7 | 50.7 | 51.0 | 51.3 |
+| 7B, cut (F47) | 14.0 | 26.0 | 38.3 | 50.0 | 53.7 | 55.7 |
+| **7B, asked for its letter** | **51.3** | **53.7** | **56.7** | **58.3** | **57.3** | **57.0** |
+
+- **At 5 s: 9.0 points for the 7B** (95% interval 3.7-14.7), 51 questions against 24, p = 0.0024. The same 7B was
+  9.3 points behind when it was cut.
+- **The question costs almost nothing:** 0.02 s, because the text so far is already in the cache.
+- **Exploratory:** asked at 3 s the 7B has 51.3%, as much as the 3B's vote with no limit. At 5 s it has 56.7%,
+  against 55.7% when it may finish (45 of its 500 full answers gave no letter, F44).
+- So the simple rule, the largest model that fits in memory, is the better choice at every limit from 3 to 8 s
+  looked at here, if the model is asked for its answer in time.
+
+Limits: the 3B's unfinished answers were not asked for a letter, which might help it too (its texts were not stored);
+the token reached at the cut is estimated; one closing phrase; multiple choice, where a guess is worth something. That
+asking early beats cutting is known (Sun et al., EMNLP 2025).
+
+## F49. The RTX 3070 Ti can read compressible memory up to 6x faster, but only data written by a copy, not by a kernel; quantized weights do not compress as they are
+
+`bench/compress_probe.py`, `results/compress_probe.json`, 256 MiB, exploratory. CUDA can allocate compressible memory
+(`CU_MEM_ALLOCATION_COMP_GENERIC`). The size in memory stays the same; only the traffic shrinks, and only for data that
+the hardware can compress. The driver grants it on this GeForce card.
+
+| Data, GB/s read | Normal memory | Compressible, written by a kernel | Written by a GPU copy | Written from the host |
+|---|---|---|---|---|
+| zeros | 544 | 543 | 3519 | 3339 |
+| one constant | 553 | 549 | 1469 | 1483 |
+| counting up, 32-bit | 557 | 550 | 1469 | 1469 |
+| zero and random blocks of 256 bytes | 558 | 561 | 966 | 963 |
+| 50% zero words | 548 | 552 | 627 | 631 |
+| 75% zero words | 562 | 556 | 1053 | 1059 |
+| 90% zero words | 561 | 554 | 1409 | 1478 |
+| 8-bit integers in 32-bit words | 560 | 548 | 915 | 960 |
+| 2-bit integers in bytes | 536 | 547 | 904 | 901 |
+| 4-bit integers in bytes | 547 | 551 | 549 | 547 |
+| real weights, INT8 in bytes | 555 | 553 | 553 | 556 |
+| real weights, INT4 packed | 536 | 546 | 537 | 542 |
+| real weights, BF16 | 555 | 551 | 551 | 552 |
+
+- **The way of writing decides.** With the two kernels tried (PyTorch's and one in Triton with 1024-word blocks) nothing was
+  compressed, zeros included. `cuMemcpyDtoD`, `cuMemcpyHtoD` and `cuMemsetD32` all work. Why is not known; other store
+  patterns were not tried.
+- **Weights as they are do not compress**, in any of the seven layouts tried. 2-bit values stored in bytes do, but reading
+  them packed would be faster.
+- **Zero blocks of 256 bytes are cheap** even between random ones: about 3700 GB/s for their share.
+- **New, as far as found:** two threads on NVIDIA's forum report no gain on an A100 and one a gain on an RTX 4090; a third
+  saw none with sparse solvers on an RTX 3090 and 4090. No source was found that shows a gain on a GeForce 30 card, compares
+  ways of writing, or uses this for the weights of a language model (four pages and two searches).
+
+**A possible use (an estimate, not measured).** Store 8-bit weights as two halves, the low 4 bits and the high 4 bits. Where
+a block needs only 4 bits its high half is zero and costs little to read, yet every address stays fixed: precision can then vary
+every 512 weights without an index. Reading would take 1.15x the time of packed 4-bit weights if no block uses 8 bits and 1.36x if a
+quarter does, against 2x for plain 8-bit. It needs the memory of 8-bit weights. It pays only if choosing the precision by block gives
+clearly better quality than choosing it by matrix, which needs no compression.
+
+## F50. Precision chosen by block of 512 weights does not clearly beat precision chosen by matrix, so the use of F49 for weights is dropped
+
+`bench/block_precision.py`, `results/block_precision{,_qwen2.5-1.5b}.json`. Simulated weights, WikiText-2 perplexity over 80 chunks
+(20480 scored tokens). Base of 4 bits with one scale per 32 weights; a share of the weights gets 8 bits, the ones with the largest
+estimated gain. Both ways are compared at the same reading time, with the cost of zero half-blocks from F49 included.
+
+| Reading time against 4 bits | 0.5B, by block | 0.5B, by matrix | 1.5B, by block | 1.5B, by matrix |
+|---|---|---|---|---|
+| 1.15x | 18.14 | 16.81 | 11.95 | 11.32 |
+| 1.25x | 16.56 | 16.64 | 10.75 | 10.55 |
+| 1.35x | 16.23 | 16.35 | 10.49 | 10.29 |
+| 1.5x | 15.80 | 15.96 | 10.24 | 10.16 |
+| 1.7x | 15.27 | 15.43 | 10.04 | 10.02 |
+
+All 4 bits: 18.53 and 11.97; all 8 bits: 14.88 and 9.90; FP16: 14.87 and 9.90.
+
+- **On the 0.5B blocks are about 1% better from 1.35x on; on the 1.5B they are worse at every point.** Reading the zero halves costs 15% and
+  eats what the finer choice gains. Blocks also need the memory of 8-bit weights.
+- The estimate behind the choice is crude (mean input and gradient squares, 16 chunks). A better one could change the small
+  differences, not the cost of the zero halves.
+- **By-product:** 1% of the blocks hold 63% (0.5B) and 69% (1.5B) of the estimated gain. So few blocks need no compression: a short list would do.
+  That a few weights matter much more than the rest is known.
+
+## F51. The driver takes a GPU busy with llama-server for idle and slows it down; creating a CUDA context brings full clocks back for about 10 s, and repeating that makes answers 1.5-1.7x faster
+
+`bench/clock_states.py`, `results/clock_states.json`, `scripts/keep_clocks.py`. Qwen2.5-7B Q4_K_M, llama.cpp b13554, RTX 3070 Ti,
+Windows 11, driver 610.88, 2027-01-01. The same request again and again, clocks read every 0.2 s.
+
+**What happens (F43 explained in part).** At reduced clocks the driver gives the reason `GpuIdle` (0x1), while it reports 75-96% use.
+A server starts at full clocks (P2, 9251 MHz) and falls to P3 (5001 MHz) after one to five requests.
+
+**What does not help**, each switched off and on twice beside the drafted answer:
+
+| Beside the server | ms per token, off | on |
+|---|---|---|
+| a tiny kernel every 5 ms | 17.3 | 17.6 |
+| tiny kernels always queued | 17.2 | 27.0 |
+| a small window redrawn 60 times a second | 17.0 | 17.8 |
+| Windows told not to throttle the server | 17.2 | 17.1 |
+
+**What helps.** When the second process started, the clocks went up for about 10 s by themselves. Creating a CUDA context and
+destroying it at once, every 4 s, kept them up in all 18 requests (two rounds): 11.6 ms per token against 16.9 without it, **1.46x**.
+Without it the clocks fell again within 10 s each time.
+
+**As a tool.** `scripts/keep_clocks.py` needs only Python, no administrator rights and no settings. Its first version renewed every 4 s:
+the vote took 13.4 ms per step instead of about 23 (**1.7x**), but one plain answer that already ran at full clocks became about
+10% slower. It now acts only when the memory clock has dropped:
+
+| Mean over the requests of a phase, two rounds | Without, once reduced | With the tool |
+|---|---|---|
+| Drafted answer, ms per token | 14.6-18.0 | 10.4 and 11.3 |
+| Vote of 8, ms per step | 23.0-24.4 | 14.1 and 14.1 |
+
+- **Cost:** the card works harder. In the vote it drew about 270 W instead of 115 and reached 83 degrees instead of 60 with the first version,
+  73 with the second in shorter runs.
+- **Plain answers** moved between both states by themselves, for reasons not found.
+- **Not known:** why the driver sees an idle card, why a new context changes its mind, and whether other cards, drivers or systems
+  behave the same. The results of F44-F48 are not affected: clocks were stored, and times compared at equal clocks.
+- **New, as far as found:** the slowdown is a known complaint (llama.cpp issue 17880), with other workarounds. Neither the `GpuIdle` reason nor
+  the effect of a new context was found in three searches.

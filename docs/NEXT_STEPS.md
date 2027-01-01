@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F47 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F48 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -13,15 +13,15 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F47 are the latest results),
 - **H2** (voting helps the largest model that fits): supported (F44). The 7B vote gains 5.0
   points on 500 MMLU-Pro questions, p = 0.0066, for 2.23x the time. A gain below 3 points is not
   excluded, and much of it is questions where the single answer gave no letter.
-- **H3** (the best choice for a time limit can be predicted): shown in part. At 5 s per question a voting
-  3B beats the 7B by 9.3 points, p = 0.0042 (F47), so "the largest model that fits on average" is
-  wrong there. No rule that predicts the best method for any limit was found (F46).
-- **Now:** protocols 3 and 4 are finished and written down. The paper has a first draft
-  ([PAPER.md](PAPER.md)). Next: step 7, its open points. No GPU needed.
+- **H3** (the best choice for a time limit can be predicted): the simple rule is the result on MMLU-Pro. A
+  voting 3B beats a 7B that is cut at 5 s (F47), but a 7B asked for its letter just before the limit beats the
+  3B by 9.0 points, p = 0.0024 (F48), and is ahead at every limit from 3 to 8 s.
+- **Now:** five confirmatory tests are finished. The paper has a draft ([PAPER.md](PAPER.md)) with the
+  corrected conclusion. Next: step 7.
 
 ## State of the files
 
-Everything up to the result of protocol 4 (F47) is committed on the branch `protocol-3`, not merged into
+Everything up to F51 is committed on the branch `protocol-3`, not merged into
 `main`. There is no git remote, so the only copy is on this disk.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
@@ -56,8 +56,7 @@ Outcome section in PROTOCOL3.md, F44, CLAIMS.md, ROADMAP.md, RESEARCH_PLAN.md an
 
 Done 2026-12-31 in the short form of [PROTOCOL4.md](PROTOCOL4.md): `results/h3_verdict.json`, F47.
 
-Optional later, in short sessions: ask the 7B for a final answer when time runs out, which is the
-strongest objection to F47.
+Then corrected by [PROTOCOL5.md](PROTOCOL5.md), 2027-01-01, F48: the 7B wins if it is asked for its letter in time.
 
 Tests are kept short: reuse stored answers and compute the sample size first.
 
@@ -68,9 +67,22 @@ First draft in [PAPER.md](PAPER.md), 2027-01-01. Its numbers were checked agains
 - Review of the text, the title and the order of the results.
 - Author names and where to publish it.
 - Related work: arXiv 2510.10964 (sections 5-8) and 2611.11201 (sections 5.4-8) were read only through a
-  summary, and the EMNLP 2025 study was searched, not read in full. The title of arXiv 2606.12935 is missing.
-- Optional, short GPU session: ask the 7B for a final answer when time runs out. It is the strongest
-  objection to section 5.4.
+  summary, and the EMNLP 2025 study was read only in part.
+- **How new it is** ([RELATED_WORK.md](RELATED_WORK.md), last section): little. Most results confirm known ones on
+  other hardware. Decide whether the text is a paper or a technical report.
+- Optional, short GPU session: ask the 3B's unfinished answers for a letter as well, so that both sides of F48 have
+  the same help. Its texts were not stored, so the vote has to run again.
+
+## Step 8: something new, specific to this card
+
+Started 2027-01-01. F49: compressible memory works on this card, which was not found documented. Its use for weights with
+precision by block was tested and dropped (F50). Left, in short sessions:
+
+1. **Reduced clocks: remedy found (F51)**, `scripts/keep_clocks.py`, 1.5-1.7x. Open: does it hold on other cards, drivers and programs
+   (Ollama, LM Studio)? Only others can test that, so it is worth publishing with the script. Also open: an hour-long run,
+   and the temperature in it.
+2. Which store patterns of a kernel get compressed (F49)? About 2 minutes.
+3. Texture units to decode weights: an estimate first, no GPU.
 
 ## Smaller open points
 

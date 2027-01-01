@@ -1,0 +1,111 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct",
+ "scored_tokens": 20480,
+ "zero_block_time": 0.149,
+ "rows": [
+  {
+   "method": "FP16",
+   "read_time": 4.0,
+   "share_8bit": 0,
+   "ppl": 9.904
+  },
+  {
+   "method": "all 4 bits",
+   "read_time": 1.0,
+   "share_8bit": 0,
+   "ppl": 11.974
+  },
+  {
+   "method": "all 8 bits",
+   "read_time": 2.0,
+   "share_8bit": 1,
+   "ppl": 9.903
+  },
+  {
+   "method": "by block",
+   "read_time": 1.15,
+   "share_8bit": 0.001,
+   "ppl": 11.948
+  },
+  {
+   "method": "by matrix",
+   "read_time": 1.15,
+   "share_8bit": 0.149,
+   "ppl": 11.317,
+   "block_minus_matrix_nll": [
+    0.05423,
+    0.00283
+   ]
+  },
+  {
+   "method": "by block",
+   "read_time": 1.25,
+   "share_8bit": 0.119,
+   "ppl": 10.751
+  },
+  {
+   "method": "by matrix",
+   "read_time": 1.25,
+   "share_8bit": 0.249,
+   "ppl": 10.548,
+   "block_minus_matrix_nll": [
+    0.01909,
+    0.00189
+   ]
+  },
+  {
+   "method": "by block",
+   "read_time": 1.35,
+   "share_8bit": 0.236,
+   "ppl": 10.487
+  },
+  {
+   "method": "by matrix",
+   "read_time": 1.35,
+   "share_8bit": 0.349,
+   "ppl": 10.29,
+   "block_minus_matrix_nll": [
+    0.01895,
+    0.00163
+   ]
+  },
+  {
+   "method": "by block",
+   "read_time": 1.5,
+   "share_8bit": 0.412,
+   "ppl": 10.243
+  },
+  {
+   "method": "by matrix",
+   "read_time": 1.5,
+   "share_8bit": 0.499,
+   "ppl": 10.162,
+   "block_minus_matrix_nll": [
+    0.00787,
+    0.00133
+   ]
+  },
+  {
+   "method": "by block",
+   "read_time": 1.7,
+   "share_8bit": 0.647,
+   "ppl": 10.045
+  },
+  {
+   "method": "by matrix",
+   "read_time": 1.7,
+   "share_8bit": 0.697,
+   "ppl": 10.019,
+   "block_minus_matrix_nll": [
+    0.0026,
+    0.00115
+   ]
+  }
+ ],
+ "gain_held_by_top_blocks": {
+  "0.01": 0.694,
+  "0.1": 0.83,
+  "0.25": 0.897,
+  "0.5": 0.951
+ }
+}

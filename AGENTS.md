@@ -255,3 +255,15 @@ Short dated entries: what was done, what was learned, what is next.
 - 2027-01-01: First draft of the paper, docs/PAPER.md, with a figure of the share right by time limit
   (`bench/plots.py deadline`). Every number was checked against `results/`. Next: review it and close
   its open points (docs/NEXT_STEPS.md, step 7).
+- 2027-01-01: Novelty search (docs/RELATED_WORK.md, last section): only F47 was not found elsewhere; arXiv
+  2612.40754 already plans model size and votes for an average time limit. Next: test F47 against a 7B
+  that is asked for its final answer just before the limit.
+- 2027-01-01: Protocol 5 run (F48): a 7B asked for its letter 0.1 s before the limit beats the voting 3B at 5 s by 9.0
+  points (p = 0.0024). F47 holds only if late answers are thrown away. Under a time limit, always give the
+  rival this option.
+- 2027-01-01: Search for something specific to this card (F49): compressible CUDA memory reads up to 6x faster, only for data
+  written by a copy or memset; weights as they are do not compress. Next: docs/NEXT_STEPS.md, step 8.
+- 2027-01-01: Precision by block through compressible memory dropped (F50). Next candidate: cause and remedy of the reduced
+  clocks (F43), docs/NEXT_STEPS.md, step 8.
+- 2027-01-01: F51: under llama-server the driver reports a busy card as idle and drops to P3. A new CUDA context restores full
+  clocks for about 10 s. Run `scripts/keep_clocks.py` beside llama-server for 1.5-1.7x speed, not during runs of a frozen protocol.

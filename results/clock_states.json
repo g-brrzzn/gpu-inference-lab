@@ -1,0 +1,4797 @@
+[
+ {
+  "when": "2027-01-01 10:53",
+  "test": "baseline",
+  "condition": "draft",
+  "rows": [
+   {
+    "ms": 16.44,
+    "mem": 5001,
+    "core": 780,
+    "power": 87,
+    "use": 86,
+    "use_mem": 61,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.78,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 87,
+    "use_mem": 63,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.95,
+    "mem": 5001,
+    "core": 780,
+    "power": 92,
+    "use": 86,
+    "use_mem": 61,
+    "temp": 57,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.61,
+    "mem": 5001,
+    "core": 780,
+    "power": 93,
+    "use": 85,
+    "use_mem": 60,
+    "temp": 57,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.51,
+    "mem": 5001,
+    "core": 780,
+    "power": 93,
+    "use": 85,
+    "use_mem": 61,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.18,
+    "mem": 5001,
+    "core": 780,
+    "power": 93,
+    "use": 86,
+    "use_mem": 62,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.07,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 84,
+    "use_mem": 59,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:53",
+  "test": "baseline",
+  "condition": "plain",
+  "rows": [
+   {
+    "ms": 10.7,
+    "mem": 9251,
+    "core": 1770,
+    "power": 175,
+    "use": 94,
+    "use_mem": 91,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 10.54,
+    "mem": 9251,
+    "core": 1770,
+    "power": 281,
+    "use": 94,
+    "use_mem": 91,
+    "temp": 81,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 10.83,
+    "mem": 9251,
+    "core": 1560,
+    "power": 273,
+    "use": 95,
+    "use_mem": 89,
+    "temp": 80,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 11.92,
+    "mem": 9251,
+    "core": 1275,
+    "power": 205,
+    "use": 94,
+    "use_mem": 78,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 13.73,
+    "mem": 5001,
+    "core": 1170,
+    "power": 164,
+    "use": 96,
+    "use_mem": 94,
+    "temp": 69,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.83,
+    "mem": 5001,
+    "core": 1140,
+    "power": 156,
+    "use": 95,
+    "use_mem": 90,
+    "temp": 68,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 18.26,
+    "mem": 5001,
+    "core": 1132,
+    "power": 131,
+    "use": 96,
+    "use_mem": 92,
+    "temp": 65,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 20.35,
+    "mem": 5001,
+    "core": 818,
+    "power": 131,
+    "use": 95,
+    "use_mem": 92,
+    "temp": 64,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:54",
+  "test": "baseline",
+  "condition": "vote",
+  "rows": [
+   {
+    "ms": 13.3,
+    "mem": 9251,
+    "core": 1770,
+    "power": 195,
+    "use": 90,
+    "use_mem": 79,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 22.79,
+    "mem": 5001,
+    "core": 930,
+    "power": 120,
+    "use": 95,
+    "use_mem": 85,
+    "temp": 63,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.74,
+    "mem": 5001,
+    "core": 780,
+    "power": 116,
+    "use": 94,
+    "use_mem": 82,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.88,
+    "mem": 5001,
+    "core": 780,
+    "power": 115,
+    "use": 94,
+    "use_mem": 81,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.42,
+    "mem": 5001,
+    "core": 795,
+    "power": 115,
+    "use": 95,
+    "use_mem": 82,
+    "temp": 60,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:55",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "none",
+  "on": false,
+  "rows": [
+   {
+    "ms": 12.28,
+    "mem": 9251,
+    "core": 1770,
+    "power": 139,
+    "use": 54,
+    "use_mem": 38,
+    "temp": 58,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 16.72,
+    "mem": 5001,
+    "core": 780,
+    "power": 95,
+    "use": 77,
+    "use_mem": 58,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.25,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 75,
+    "use_mem": 53,
+    "temp": 54,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.32,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 54,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.43,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 80,
+    "use_mem": 57,
+    "temp": 54,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:55",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "light",
+  "on": false,
+  "rows": [
+   {
+    "ms": 11.46,
+    "mem": 9251,
+    "core": 1770,
+    "power": 150,
+    "use": 64,
+    "use_mem": 45,
+    "temp": 58,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.06,
+    "mem": 9251,
+    "core": 1770,
+    "power": 151,
+    "use": 62,
+    "use_mem": 44,
+    "temp": 60,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.65,
+    "mem": 9251,
+    "core": 1770,
+    "power": 148,
+    "use": 58,
+    "use_mem": 41,
+    "temp": 60,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 17.56,
+    "mem": 5001,
+    "core": 780,
+    "power": 94,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:55",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "light",
+  "on": true,
+  "rows": [
+   {
+    "ms": 17.69,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 80,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.25,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 56,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.42,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:55",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "light",
+  "on": false,
+  "rows": [
+   {
+    "ms": 16.82,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.67,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 77,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.15,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 77,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:56",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "light",
+  "on": true,
+  "rows": [
+   {
+    "ms": 17.69,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 80,
+    "use_mem": 55,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.68,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 78,
+    "use_mem": 55,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.96,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 79,
+    "use_mem": 54,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:56",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tight",
+  "on": false,
+  "rows": [
+   {
+    "ms": 17.7,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 79,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.16,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 82,
+    "use_mem": 59,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.07,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 56,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:56",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tight",
+  "on": true,
+  "rows": [
+   {
+    "ms": 26.21,
+    "mem": 5001,
+    "core": 780,
+    "power": 82,
+    "use": 84,
+    "use_mem": 43,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 26.9,
+    "mem": 5001,
+    "core": 780,
+    "power": 80,
+    "use": 82,
+    "use_mem": 39,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:56",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tight",
+  "on": false,
+  "rows": [
+   {
+    "ms": 17.0,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 76,
+    "use_mem": 56,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.07,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 57,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.22,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 81,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:56",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tight",
+  "on": true,
+  "rows": [
+   {
+    "ms": 27.44,
+    "mem": 5001,
+    "core": 780,
+    "power": 80,
+    "use": 84,
+    "use_mem": 39,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 27.59,
+    "mem": 5001,
+    "core": 780,
+    "power": 80,
+    "use": 86,
+    "use_mem": 42,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:56",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "window",
+  "on": false,
+  "rows": [
+   {
+    "ms": 16.75,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 83,
+    "use_mem": 59,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.49,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 82,
+    "use_mem": 60,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.03,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 85,
+    "use_mem": 59,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:57",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "window",
+  "on": true,
+  "rows": [
+   {
+    "ms": 17.6,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 79,
+    "use_mem": 53,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.47,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 57,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.27,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 55,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:57",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "window",
+  "on": false,
+  "rows": [
+   {
+    "ms": 16.91,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 81,
+    "use_mem": 56,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.88,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 78,
+    "use_mem": 56,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.09,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 74,
+    "use_mem": 54,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:57",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "window",
+  "on": true,
+  "rows": [
+   {
+    "ms": 18.15,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 78,
+    "use_mem": 54,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 18.62,
+    "mem": 5001,
+    "core": 780,
+    "power": 87,
+    "use": 76,
+    "use_mem": 53,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.57,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 81,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:57",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "qos",
+  "on": false,
+  "rows": [
+   {
+    "ms": 16.75,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 56,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.57,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 77,
+    "use_mem": 54,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.24,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 77,
+    "use_mem": 54,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:57",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "qos",
+  "on": true,
+  "rows": [
+   {
+    "ms": 17.5,
+    "mem": 5001,
+    "core": 780,
+    "power": 88,
+    "use": 80,
+    "use_mem": 56,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.86,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 57,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.77,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 79,
+    "use_mem": 56,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:58",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "qos",
+  "on": false,
+  "rows": [
+   {
+    "ms": 16.94,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.57,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 75,
+    "use_mem": 53,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.33,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 83,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:58",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "qos",
+  "on": true,
+  "rows": [
+   {
+    "ms": 17.41,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 78,
+    "use_mem": 57,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.15,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.89,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 82,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:59",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "none",
+  "on": false,
+  "rows": [
+   {
+    "ms": 12.56,
+    "mem": 9251,
+    "core": 1770,
+    "power": 144,
+    "use": 50,
+    "use_mem": 34,
+    "temp": 59,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 15.84,
+    "mem": 5001,
+    "core": 780,
+    "power": 106,
+    "use": 78,
+    "use_mem": 57,
+    "temp": 56,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.11,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 57,
+    "temp": 54,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.88,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 57,
+    "temp": 54,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.08,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 77,
+    "use_mem": 56,
+    "temp": 54,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.8,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 78,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.74,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 82,
+    "use_mem": 59,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.32,
+    "mem": 5001,
+    "core": 780,
+    "power": 88,
+    "use": 79,
+    "use_mem": 56,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.84,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 82,
+    "use_mem": 59,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.19,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 56,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.21,
+    "mem": 5001,
+    "core": 780,
+    "power": 89,
+    "use": 81,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.58,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 10:59",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "renew",
+  "on": false,
+  "rows": [
+   {
+    "ms": 11.33,
+    "mem": 9251,
+    "core": 1770,
+    "power": 130,
+    "use": 66,
+    "use_mem": 46,
+    "temp": 59,
+    "pstates": [
+     "P2",
+     "P8"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 11.45,
+    "mem": 9251,
+    "core": 1770,
+    "power": 154,
+    "use": 68,
+    "use_mem": 46,
+    "temp": 61,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.9,
+    "mem": 9251,
+    "core": 1770,
+    "power": 152,
+    "use": 66,
+    "use_mem": 47,
+    "temp": 61,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 16.9,
+    "mem": 5001,
+    "core": 780,
+    "power": 95,
+    "use": 76,
+    "use_mem": 54,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.9,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.64,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 79,
+    "use_mem": 57,
+    "temp": 56,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 17.0,
+    "mem": 5001,
+    "core": 780,
+    "power": 90,
+    "use": 80,
+    "use_mem": 57,
+    "temp": 55,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:00",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "renew",
+  "on": true,
+  "rows": [
+   {
+    "ms": 11.8,
+    "mem": 9251,
+    "core": 1770,
+    "power": 138,
+    "use": 66,
+    "use_mem": 46,
+    "temp": 61,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.8,
+    "mem": 9251,
+    "core": 1770,
+    "power": 153,
+    "use": 67,
+    "use_mem": 47,
+    "temp": 62,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.3,
+    "mem": 9251,
+    "core": 1770,
+    "power": 154,
+    "use": 62,
+    "use_mem": 43,
+    "temp": 63,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.31,
+    "mem": 9251,
+    "core": 1770,
+    "power": 157,
+    "use": 64,
+    "use_mem": 45,
+    "temp": 63,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.84,
+    "mem": 9251,
+    "core": 1770,
+    "power": 151,
+    "use": 67,
+    "use_mem": 47,
+    "temp": 63,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.71,
+    "mem": 9251,
+    "core": 1770,
+    "power": 154,
+    "use": 70,
+    "use_mem": 47,
+    "temp": 63,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.57,
+    "mem": 9251,
+    "core": 1770,
+    "power": 155,
+    "use": 62,
+    "use_mem": 43,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.39,
+    "mem": 9251,
+    "core": 1770,
+    "power": 155,
+    "use": 63,
+    "use_mem": 45,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.54,
+    "mem": 9251,
+    "core": 1770,
+    "power": 158,
+    "use": 65,
+    "use_mem": 46,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:00",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "renew",
+  "on": false,
+  "rows": [
+   {
+    "ms": 11.85,
+    "mem": 9251,
+    "core": 1770,
+    "power": 155,
+    "use": 62,
+    "use_mem": 43,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.32,
+    "mem": 9251,
+    "core": 1770,
+    "power": 152,
+    "use": 62,
+    "use_mem": 45,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.74,
+    "mem": 5001,
+    "core": 1080,
+    "power": 149,
+    "use": 78,
+    "use_mem": 60,
+    "temp": 62,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.77,
+    "mem": 5001,
+    "core": 780,
+    "power": 97,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.92,
+    "mem": 5001,
+    "core": 780,
+    "power": 92,
+    "use": 79,
+    "use_mem": 56,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.89,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 76,
+    "use_mem": 54,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.97,
+    "mem": 5001,
+    "core": 780,
+    "power": 91,
+    "use": 77,
+    "use_mem": 57,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:01",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "renew",
+  "on": true,
+  "rows": [
+   {
+    "ms": 11.6,
+    "mem": 9251,
+    "core": 1770,
+    "power": 141,
+    "use": 66,
+    "use_mem": 47,
+    "temp": 62,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 12.15,
+    "mem": 9251,
+    "core": 1770,
+    "power": 153,
+    "use": 60,
+    "use_mem": 40,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.64,
+    "mem": 9251,
+    "core": 1770,
+    "power": 154,
+    "use": 66,
+    "use_mem": 46,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.45,
+    "mem": 9251,
+    "core": 1770,
+    "power": 155,
+    "use": 60,
+    "use_mem": 42,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.65,
+    "mem": 9251,
+    "core": 1770,
+    "power": 156,
+    "use": 65,
+    "use_mem": 46,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.35,
+    "mem": 9251,
+    "core": 1770,
+    "power": 156,
+    "use": 67,
+    "use_mem": 45,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.62,
+    "mem": 9251,
+    "core": 1770,
+    "power": 159,
+    "use": 67,
+    "use_mem": 47,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.09,
+    "mem": 9251,
+    "core": 1770,
+    "power": 161,
+    "use": 65,
+    "use_mem": 46,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.06,
+    "mem": 9251,
+    "core": 1770,
+    "power": 157,
+    "use": 67,
+    "use_mem": 47,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:02",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "none",
+  "on": false,
+  "rows": [
+   {
+    "ms": 12.97,
+    "mem": 9251,
+    "core": 1770,
+    "power": 215,
+    "use": 91,
+    "use_mem": 79,
+    "temp": 69,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 22.28,
+    "mem": 5001,
+    "core": 975,
+    "power": 116,
+    "use": 94,
+    "use_mem": 86,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.23,
+    "mem": 5001,
+    "core": 780,
+    "power": 113,
+    "use": 94,
+    "use_mem": 81,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.87,
+    "mem": 5001,
+    "core": 780,
+    "power": 114,
+    "use": 94,
+    "use_mem": 82,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.91,
+    "mem": 5001,
+    "core": 810,
+    "power": 115,
+    "use": 94,
+    "use_mem": 84,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.86,
+    "mem": 5001,
+    "core": 795,
+    "power": 114,
+    "use": 94,
+    "use_mem": 82,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.6,
+    "mem": 5001,
+    "core": 795,
+    "power": 114,
+    "use": 94,
+    "use_mem": 83,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.72,
+    "mem": 5001,
+    "core": 780,
+    "power": 114,
+    "use": 95,
+    "use_mem": 82,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.82,
+    "mem": 5001,
+    "core": 795,
+    "power": 114,
+    "use": 95,
+    "use_mem": 83,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.74,
+    "mem": 5001,
+    "core": 780,
+    "power": 114,
+    "use": 95,
+    "use_mem": 82,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:02",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 13.38,
+    "mem": 9251,
+    "core": 1770,
+    "power": 248,
+    "use": 90,
+    "use_mem": 77,
+    "temp": 70,
+    "pstates": [
+     "P2",
+     "P8"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 12.95,
+    "mem": 9251,
+    "core": 1770,
+    "power": 247,
+    "use": 90,
+    "use_mem": 79,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 15.09,
+    "mem": 9251,
+    "core": 1350,
+    "power": 241,
+    "use": 91,
+    "use_mem": 72,
+    "temp": 69,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.18,
+    "mem": 5001,
+    "core": 795,
+    "power": 115,
+    "use": 93,
+    "use_mem": 80,
+    "temp": 60,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.21,
+    "mem": 5001,
+    "core": 810,
+    "power": 114,
+    "use": 95,
+    "use_mem": 81,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.93,
+    "mem": 5001,
+    "core": 780,
+    "power": 114,
+    "use": 95,
+    "use_mem": 82,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:03",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 13.98,
+    "mem": 9251,
+    "core": 1770,
+    "power": 149,
+    "use": 88,
+    "use_mem": 78,
+    "temp": 65,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 12.96,
+    "mem": 9251,
+    "core": 1770,
+    "power": 261,
+    "use": 89,
+    "use_mem": 78,
+    "temp": 76,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.15,
+    "mem": 9251,
+    "core": 1770,
+    "power": 252,
+    "use": 90,
+    "use_mem": 79,
+    "temp": 76,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.61,
+    "mem": 9251,
+    "core": 1770,
+    "power": 263,
+    "use": 91,
+    "use_mem": 79,
+    "temp": 78,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.64,
+    "mem": 9251,
+    "core": 1770,
+    "power": 269,
+    "use": 91,
+    "use_mem": 80,
+    "temp": 79,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.73,
+    "mem": 9251,
+    "core": 1770,
+    "power": 254,
+    "use": 90,
+    "use_mem": 80,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.03,
+    "mem": 9251,
+    "core": 1770,
+    "power": 266,
+    "use": 90,
+    "use_mem": 80,
+    "temp": 79,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.73,
+    "mem": 9251,
+    "core": 1770,
+    "power": 264,
+    "use": 91,
+    "use_mem": 79,
+    "temp": 81,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:03",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 12.75,
+    "mem": 9251,
+    "core": 1770,
+    "power": 270,
+    "use": 88,
+    "use_mem": 77,
+    "temp": 80,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.15,
+    "mem": 9251,
+    "core": 1770,
+    "power": 269,
+    "use": 91,
+    "use_mem": 77,
+    "temp": 81,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 18.31,
+    "mem": 9251,
+    "core": 1185,
+    "power": 183,
+    "use": 91,
+    "use_mem": 77,
+    "temp": 69,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 25.45,
+    "mem": 5001,
+    "core": 780,
+    "power": 115,
+    "use": 94,
+    "use_mem": 74,
+    "temp": 63,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 27.54,
+    "mem": 5001,
+    "core": 780,
+    "power": 109,
+    "use": 95,
+    "use_mem": 76,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.09,
+    "mem": 5001,
+    "core": 780,
+    "power": 116,
+    "use": 94,
+    "use_mem": 81,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:04",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 14.45,
+    "mem": 9251,
+    "core": 1770,
+    "power": 237,
+    "use": 91,
+    "use_mem": 72,
+    "temp": 73,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 14.29,
+    "mem": 9251,
+    "core": 1770,
+    "power": 249,
+    "use": 90,
+    "use_mem": 74,
+    "temp": 76,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.72,
+    "mem": 9251,
+    "core": 1770,
+    "power": 251,
+    "use": 90,
+    "use_mem": 76,
+    "temp": 78,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.44,
+    "mem": 9251,
+    "core": 1770,
+    "power": 263,
+    "use": 91,
+    "use_mem": 77,
+    "temp": 80,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.56,
+    "mem": 9251,
+    "core": 1770,
+    "power": 262,
+    "use": 91,
+    "use_mem": 78,
+    "temp": 80,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 15.06,
+    "mem": 9251,
+    "core": 1770,
+    "power": 247,
+    "use": 89,
+    "use_mem": 74,
+    "temp": 79,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.4,
+    "mem": 9251,
+    "core": 1770,
+    "power": 265,
+    "use": 90,
+    "use_mem": 78,
+    "temp": 81,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.6,
+    "mem": 9251,
+    "core": 1890,
+    "power": 276,
+    "use": 90,
+    "use_mem": 79,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000004"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:05",
+  "test": "remedy",
+  "condition": "plain",
+  "remedy": "none",
+  "on": false,
+  "rows": [
+   {
+    "ms": 11.96,
+    "mem": 9251,
+    "core": 1770,
+    "power": 239,
+    "use": 84,
+    "use_mem": 81,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 19.31,
+    "mem": 5001,
+    "core": 870,
+    "power": 130,
+    "use": 95,
+    "use_mem": 95,
+    "temp": 64,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 19.59,
+    "mem": 5001,
+    "core": 810,
+    "power": 126,
+    "use": 93,
+    "use_mem": 92,
+    "temp": 63,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 20.07,
+    "mem": 5001,
+    "core": 788,
+    "power": 126,
+    "use": 93,
+    "use_mem": 93,
+    "temp": 63,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 18.76,
+    "mem": 5001,
+    "core": 855,
+    "power": 126,
+    "use": 96,
+    "use_mem": 94,
+    "temp": 63,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 13.93,
+    "mem": 5001,
+    "core": 1140,
+    "power": 134,
+    "use": 96,
+    "use_mem": 82,
+    "temp": 63,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 10.52,
+    "mem": 9251,
+    "core": 1470,
+    "power": 209,
+    "use": 97,
+    "use_mem": 89,
+    "temp": 71,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 10.11,
+    "mem": 9251,
+    "core": 1695,
+    "power": 272,
+    "use": 97,
+    "use_mem": 95,
+    "temp": 79,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.24,
+    "mem": 9251,
+    "core": 1815,
+    "power": 288,
+    "use": 97,
+    "use_mem": 95,
+    "temp": 81,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 9.89,
+    "mem": 9251,
+    "core": 1800,
+    "power": 289,
+    "use": 97,
+    "use_mem": 97,
+    "temp": 82,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.04,
+    "mem": 9251,
+    "core": 1800,
+    "power": 289,
+    "use": 98,
+    "use_mem": 97,
+    "temp": 82,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 9.85,
+    "mem": 9251,
+    "core": 1785,
+    "power": 289,
+    "use": 98,
+    "use_mem": 97,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.05,
+    "mem": 9251,
+    "core": 1800,
+    "power": 289,
+    "use": 97,
+    "use_mem": 96,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000004",
+     "0x0000000000000020",
+     "0x0000000000000024"
+    ]
+   },
+   {
+    "ms": 9.91,
+    "mem": 9251,
+    "core": 1785,
+    "power": 288,
+    "use": 97,
+    "use_mem": 97,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000004",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 9.9,
+    "mem": 9251,
+    "core": 1770,
+    "power": 289,
+    "use": 97,
+    "use_mem": 96,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 9.87,
+    "mem": 9251,
+    "core": 1770,
+    "power": 289,
+    "use": 98,
+    "use_mem": 97,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.15,
+    "mem": 9251,
+    "core": 1770,
+    "power": 288,
+    "use": 97,
+    "use_mem": 92,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 9.88,
+    "mem": 9251,
+    "core": 1770,
+    "power": 289,
+    "use": 98,
+    "use_mem": 96,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000020",
+     "0x0000000000000024"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:05",
+  "test": "remedy",
+  "condition": "plain",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 9.79,
+    "mem": 9251,
+    "core": 1815,
+    "power": 218,
+    "use": 97,
+    "use_mem": 97,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.1,
+    "mem": 9251,
+    "core": 1830,
+    "power": 288,
+    "use": 97,
+    "use_mem": 96,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.01,
+    "mem": 9251,
+    "core": 1800,
+    "power": 289,
+    "use": 96,
+    "use_mem": 96,
+    "temp": 79,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.01,
+    "mem": 9251,
+    "core": 1815,
+    "power": 289,
+    "use": 97,
+    "use_mem": 96,
+    "temp": 80,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 9.89,
+    "mem": 9251,
+    "core": 1800,
+    "power": 287,
+    "use": 97,
+    "use_mem": 97,
+    "temp": 80,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 9.89,
+    "mem": 9251,
+    "core": 1800,
+    "power": 289,
+    "use": 97,
+    "use_mem": 97,
+    "temp": 81,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.07,
+    "mem": 9251,
+    "core": 1800,
+    "power": 287,
+    "use": 97,
+    "use_mem": 97,
+    "temp": 82,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 9.85,
+    "mem": 9251,
+    "core": 1785,
+    "power": 290,
+    "use": 97,
+    "use_mem": 97,
+    "temp": 82,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 9.94,
+    "mem": 9251,
+    "core": 1800,
+    "power": 289,
+    "use": 98,
+    "use_mem": 97,
+    "temp": 82,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.09,
+    "mem": 9251,
+    "core": 1785,
+    "power": 285,
+    "use": 98,
+    "use_mem": 97,
+    "temp": 82,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000004"
+    ]
+   },
+   {
+    "ms": 10.2,
+    "mem": 9251,
+    "core": 1755,
+    "power": 284,
+    "use": 97,
+    "use_mem": 94,
+    "temp": 82,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000004"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:06",
+  "test": "remedy",
+  "condition": "plain",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 11.28,
+    "mem": 9251,
+    "core": 1770,
+    "power": 281,
+    "use": 95,
+    "use_mem": 88,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000004",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 11.07,
+    "mem": 9251,
+    "core": 1778,
+    "power": 283,
+    "use": 96,
+    "use_mem": 85,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 11.05,
+    "mem": 9251,
+    "core": 1785,
+    "power": 286,
+    "use": 95,
+    "use_mem": 86,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.85,
+    "mem": 9251,
+    "core": 1770,
+    "power": 288,
+    "use": 96,
+    "use_mem": 91,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 11.04,
+    "mem": 9251,
+    "core": 1770,
+    "power": 284,
+    "use": 96,
+    "use_mem": 86,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 11.04,
+    "mem": 9251,
+    "core": 1778,
+    "power": 287,
+    "use": 96,
+    "use_mem": 86,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 11.41,
+    "mem": 9251,
+    "core": 1770,
+    "power": 283,
+    "use": 96,
+    "use_mem": 86,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.85,
+    "mem": 9251,
+    "core": 1770,
+    "power": 288,
+    "use": 95,
+    "use_mem": 94,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020",
+     "0x0000000000000024"
+    ]
+   },
+   {
+    "ms": 11.25,
+    "mem": 9251,
+    "core": 1778,
+    "power": 285,
+    "use": 96,
+    "use_mem": 88,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.69,
+    "mem": 9251,
+    "core": 1770,
+    "power": 287,
+    "use": 96,
+    "use_mem": 96,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000020"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:06",
+  "test": "remedy",
+  "condition": "plain",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 10.83,
+    "mem": 9251,
+    "core": 1770,
+    "power": 284,
+    "use": 96,
+    "use_mem": 85,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.47,
+    "mem": 9251,
+    "core": 1770,
+    "power": 287,
+    "use": 97,
+    "use_mem": 89,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 9.77,
+    "mem": 9251,
+    "core": 1770,
+    "power": 289,
+    "use": 97,
+    "use_mem": 96,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000020",
+     "0x0000000000000024"
+    ]
+   },
+   {
+    "ms": 10.28,
+    "mem": 9251,
+    "core": 1770,
+    "power": 285,
+    "use": 97,
+    "use_mem": 87,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.63,
+    "mem": 9251,
+    "core": 1770,
+    "power": 286,
+    "use": 97,
+    "use_mem": 91,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.54,
+    "mem": 9251,
+    "core": 1755,
+    "power": 286,
+    "use": 95,
+    "use_mem": 91,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 12.83,
+    "mem": 9251,
+    "core": 1425,
+    "power": 232,
+    "use": 88,
+    "use_mem": 74,
+    "temp": 79,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.59,
+    "mem": 7126,
+    "core": 1102,
+    "power": 178,
+    "use": 89,
+    "use_mem": 82,
+    "temp": 72,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 20.13,
+    "mem": 5001,
+    "core": 990,
+    "power": 135,
+    "use": 96,
+    "use_mem": 90,
+    "temp": 68,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:07",
+  "test": "remedy",
+  "condition": "plain",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 12.12,
+    "mem": 9251,
+    "core": 1770,
+    "power": 191,
+    "use": 94,
+    "use_mem": 90,
+    "temp": 77,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 10.89,
+    "mem": 9251,
+    "core": 1770,
+    "power": 283,
+    "use": 93,
+    "use_mem": 88,
+    "temp": 83,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.89,
+    "mem": 9251,
+    "core": 1770,
+    "power": 283,
+    "use": 94,
+    "use_mem": 89,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 10.94,
+    "mem": 9251,
+    "core": 1770,
+    "power": 282,
+    "use": 94,
+    "use_mem": 88,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 11.26,
+    "mem": 9251,
+    "core": 1770,
+    "power": 279,
+    "use": 94,
+    "use_mem": 89,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 11.03,
+    "mem": 9251,
+    "core": 1770,
+    "power": 284,
+    "use": 94,
+    "use_mem": 89,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 12.0,
+    "mem": 9251,
+    "core": 1770,
+    "power": 281,
+    "use": 92,
+    "use_mem": 84,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 12.15,
+    "mem": 9251,
+    "core": 1770,
+    "power": 275,
+    "use": 90,
+    "use_mem": 81,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 12.41,
+    "mem": 9251,
+    "core": 1770,
+    "power": 278,
+    "use": 89,
+    "use_mem": 77,
+    "temp": 85,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   },
+   {
+    "ms": 12.15,
+    "mem": 9251,
+    "core": 1770,
+    "power": 262,
+    "use": 88,
+    "use_mem": 78,
+    "temp": 84,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000020"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:08",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "none",
+  "on": false,
+  "rows": [
+   {
+    "ms": 11.38,
+    "mem": 9251,
+    "core": 1365,
+    "power": 133,
+    "use": 79,
+    "use_mem": 53,
+    "temp": 60,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 14.33,
+    "mem": 5001,
+    "core": 780,
+    "power": 103,
+    "use": 91,
+    "use_mem": 67,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.2,
+    "mem": 5001,
+    "core": 780,
+    "power": 100,
+    "use": 81,
+    "use_mem": 59,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.44,
+    "mem": 5001,
+    "core": 780,
+    "power": 93,
+    "use": 90,
+    "use_mem": 61,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.2,
+    "mem": 5001,
+    "core": 780,
+    "power": 98,
+    "use": 85,
+    "use_mem": 62,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.55,
+    "mem": 5001,
+    "core": 780,
+    "power": 93,
+    "use": 84,
+    "use_mem": 61,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.21,
+    "mem": 5001,
+    "core": 780,
+    "power": 92,
+    "use": 80,
+    "use_mem": 58,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 14.44,
+    "mem": 5001,
+    "core": 780,
+    "power": 98,
+    "use": 89,
+    "use_mem": 65,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.2,
+    "mem": 5001,
+    "core": 780,
+    "power": 102,
+    "use": 90,
+    "use_mem": 65,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.69,
+    "mem": 5001,
+    "core": 780,
+    "power": 93,
+    "use": 82,
+    "use_mem": 59,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 14.72,
+    "mem": 5001,
+    "core": 780,
+    "power": 94,
+    "use": 87,
+    "use_mem": 64,
+    "temp": 58,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.42,
+    "mem": 5001,
+    "core": 780,
+    "power": 99,
+    "use": 87,
+    "use_mem": 64,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:08",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 10.2,
+    "mem": 9251,
+    "core": 1770,
+    "power": 131,
+    "use": 75,
+    "use_mem": 50,
+    "temp": 62,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 9.8,
+    "mem": 9251,
+    "core": 1770,
+    "power": 164,
+    "use": 75,
+    "use_mem": 54,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 9.95,
+    "mem": 9251,
+    "core": 1770,
+    "power": 166,
+    "use": 71,
+    "use_mem": 48,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.68,
+    "mem": 5001,
+    "core": 855,
+    "power": 137,
+    "use": 89,
+    "use_mem": 66,
+    "temp": 60,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.62,
+    "mem": 5001,
+    "core": 780,
+    "power": 100,
+    "use": 85,
+    "use_mem": 60,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 14.59,
+    "mem": 5001,
+    "core": 780,
+    "power": 96,
+    "use": 90,
+    "use_mem": 65,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 14.57,
+    "mem": 5001,
+    "core": 780,
+    "power": 101,
+    "use": 90,
+    "use_mem": 64,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 14.67,
+    "mem": 5001,
+    "core": 780,
+    "power": 102,
+    "use": 92,
+    "use_mem": 63,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:09",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 10.31,
+    "mem": 9251,
+    "core": 1770,
+    "power": 150,
+    "use": 80,
+    "use_mem": 53,
+    "temp": 65,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 9.58,
+    "mem": 9251,
+    "core": 1770,
+    "power": 168,
+    "use": 70,
+    "use_mem": 50,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 10.04,
+    "mem": 9251,
+    "core": 1770,
+    "power": 171,
+    "use": 75,
+    "use_mem": 52,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.07,
+    "mem": 9251,
+    "core": 1568,
+    "power": 165,
+    "use": 74,
+    "use_mem": 48,
+    "temp": 65,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 9.54,
+    "mem": 9251,
+    "core": 1770,
+    "power": 172,
+    "use": 78,
+    "use_mem": 56,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 9.46,
+    "mem": 9251,
+    "core": 1770,
+    "power": 173,
+    "use": 76,
+    "use_mem": 54,
+    "temp": 67,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 10.94,
+    "mem": 9251,
+    "core": 1770,
+    "power": 168,
+    "use": 74,
+    "use_mem": 51,
+    "temp": 66,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 11.24,
+    "mem": 9251,
+    "core": 1770,
+    "power": 138,
+    "use": 74,
+    "use_mem": 48,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.67,
+    "mem": 9251,
+    "core": 1770,
+    "power": 161,
+    "use": 70,
+    "use_mem": 46,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:09",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 10.22,
+    "mem": 9251,
+    "core": 1770,
+    "power": 164,
+    "use": 71,
+    "use_mem": 50,
+    "temp": 67,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 16.65,
+    "mem": 5001,
+    "core": 780,
+    "power": 100,
+    "use": 88,
+    "use_mem": 57,
+    "temp": 61,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 15.52,
+    "mem": 5001,
+    "core": 780,
+    "power": 99,
+    "use": 90,
+    "use_mem": 61,
+    "temp": 60,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 18.0,
+    "mem": 5001,
+    "core": 780,
+    "power": 97,
+    "use": 89,
+    "use_mem": 59,
+    "temp": 60,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.49,
+    "mem": 5001,
+    "core": 780,
+    "power": 92,
+    "use": 88,
+    "use_mem": 59,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 16.25,
+    "mem": 5001,
+    "core": 780,
+    "power": 93,
+    "use": 89,
+    "use_mem": 60,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:09",
+  "test": "remedy",
+  "condition": "draft",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 11.56,
+    "mem": 9251,
+    "core": 1770,
+    "power": 123,
+    "use": 70,
+    "use_mem": 48,
+    "temp": 64,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 10.61,
+    "mem": 9251,
+    "core": 1770,
+    "power": 162,
+    "use": 73,
+    "use_mem": 48,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.25,
+    "mem": 9251,
+    "core": 1770,
+    "power": 159,
+    "use": 69,
+    "use_mem": 47,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.15,
+    "mem": 9251,
+    "core": 1485,
+    "power": 135,
+    "use": 76,
+    "use_mem": 46,
+    "temp": 64,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 10.52,
+    "mem": 9251,
+    "core": 1770,
+    "power": 163,
+    "use": 72,
+    "use_mem": 50,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 11.08,
+    "mem": 9251,
+    "core": 1770,
+    "power": 164,
+    "use": 67,
+    "use_mem": 48,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.79,
+    "mem": 9251,
+    "core": 1770,
+    "power": 137,
+    "use": 65,
+    "use_mem": 47,
+    "temp": 64,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 10.5,
+    "mem": 9251,
+    "core": 1770,
+    "power": 161,
+    "use": 72,
+    "use_mem": 52,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:10",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "none",
+  "on": false,
+  "rows": [
+   {
+    "ms": 12.86,
+    "mem": 9251,
+    "core": 1732,
+    "power": 236,
+    "use": 91,
+    "use_mem": 80,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.17,
+    "mem": 5001,
+    "core": 1125,
+    "power": 119,
+    "use": 94,
+    "use_mem": 84,
+    "temp": 62,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 18.93,
+    "mem": 7126,
+    "core": 1178,
+    "power": 122,
+    "use": 95,
+    "use_mem": 78,
+    "temp": 62,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 20.41,
+    "mem": 5001,
+    "core": 1125,
+    "power": 124,
+    "use": 95,
+    "use_mem": 86,
+    "temp": 62,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.97,
+    "mem": 5001,
+    "core": 915,
+    "power": 116,
+    "use": 95,
+    "use_mem": 83,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 21.97,
+    "mem": 5001,
+    "core": 1080,
+    "power": 119,
+    "use": 95,
+    "use_mem": 86,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.59,
+    "mem": 5001,
+    "core": 975,
+    "power": 118,
+    "use": 96,
+    "use_mem": 85,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 20.36,
+    "mem": 5001,
+    "core": 1088,
+    "power": 119,
+    "use": 95,
+    "use_mem": 86,
+    "temp": 61,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.15,
+    "mem": 5001,
+    "core": 885,
+    "power": 116,
+    "use": 95,
+    "use_mem": 82,
+    "temp": 60,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:11",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 15.03,
+    "mem": 9251,
+    "core": 1770,
+    "power": 192,
+    "use": 80,
+    "use_mem": 70,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 12.41,
+    "mem": 9251,
+    "core": 1770,
+    "power": 263,
+    "use": 91,
+    "use_mem": 81,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 16.01,
+    "mem": 9251,
+    "core": 1418,
+    "power": 235,
+    "use": 91,
+    "use_mem": 80,
+    "temp": 68,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.86,
+    "mem": 5001,
+    "core": 780,
+    "power": 113,
+    "use": 95,
+    "use_mem": 82,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 23.94,
+    "mem": 5001,
+    "core": 780,
+    "power": 112,
+    "use": 94,
+    "use_mem": 79,
+    "temp": 59,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:11",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 13.45,
+    "mem": 9251,
+    "core": 1770,
+    "power": 227,
+    "use": 91,
+    "use_mem": 79,
+    "temp": 72,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 12.95,
+    "mem": 9251,
+    "core": 1770,
+    "power": 258,
+    "use": 91,
+    "use_mem": 79,
+    "temp": 76,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 16.34,
+    "mem": 9251,
+    "core": 1530,
+    "power": 237,
+    "use": 91,
+    "use_mem": 76,
+    "temp": 72,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 13.44,
+    "mem": 9251,
+    "core": 1770,
+    "power": 248,
+    "use": 91,
+    "use_mem": 79,
+    "temp": 75,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.5,
+    "mem": 9251,
+    "core": 1770,
+    "power": 256,
+    "use": 90,
+    "use_mem": 78,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 15.17,
+    "mem": 9251,
+    "core": 1590,
+    "power": 198,
+    "use": 90,
+    "use_mem": 75,
+    "temp": 72,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:12",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": false,
+  "rows": [
+   {
+    "ms": 13.64,
+    "mem": 9251,
+    "core": 1770,
+    "power": 254,
+    "use": 90,
+    "use_mem": 78,
+    "temp": 78,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.68,
+    "mem": 9251,
+    "core": 1770,
+    "power": 262,
+    "use": 90,
+    "use_mem": 77,
+    "temp": 78,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 22.98,
+    "mem": 5001,
+    "core": 960,
+    "power": 120,
+    "use": 95,
+    "use_mem": 84,
+    "temp": 64,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 24.08,
+    "mem": 5001,
+    "core": 780,
+    "power": 115,
+    "use": 95,
+    "use_mem": 79,
+    "temp": 62,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 24.39,
+    "mem": 5001,
+    "core": 780,
+    "power": 114,
+    "use": 94,
+    "use_mem": 79,
+    "temp": 61,
+    "pstates": [
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2027-01-01 11:12",
+  "test": "remedy",
+  "condition": "vote",
+  "remedy": "tool",
+  "on": true,
+  "rows": [
+   {
+    "ms": 13.54,
+    "mem": 9251,
+    "core": 1770,
+    "power": 196,
+    "use": 90,
+    "use_mem": 77,
+    "temp": 74,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 13.55,
+    "mem": 9251,
+    "core": 1770,
+    "power": 254,
+    "use": 90,
+    "use_mem": 77,
+    "temp": 76,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 15.43,
+    "mem": 9251,
+    "core": 1402,
+    "power": 218,
+    "use": 92,
+    "use_mem": 74,
+    "temp": 70,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   },
+   {
+    "ms": 13.48,
+    "mem": 9251,
+    "core": 1770,
+    "power": 261,
+    "use": 90,
+    "use_mem": 78,
+    "temp": 79,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 13.3,
+    "mem": 9251,
+    "core": 1770,
+    "power": 261,
+    "use": 90,
+    "use_mem": 78,
+    "temp": 80,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ]
+   },
+   {
+    "ms": 15.37,
+    "mem": 9251,
+    "core": 1485,
+    "power": 209,
+    "use": 88,
+    "use_mem": 73,
+    "temp": 73,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ]
+   }
+  ]
+ }
+]

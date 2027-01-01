@@ -1,0 +1,140 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3070 Ti",
+ "buffer_MiB": 256,
+ "unit": "GB/s",
+ "rows": [
+  {
+   "data": "zeros",
+   "normal": 544,
+   "kernel": 543,
+   "gpu copy": 3519,
+   "host copy": 3339
+  },
+  {
+   "data": "one constant",
+   "normal": 553,
+   "kernel": 549,
+   "gpu copy": 1469,
+   "host copy": 1483
+  },
+  {
+   "data": "counting up, 32-bit",
+   "normal": 557,
+   "kernel": 550,
+   "gpu copy": 1469,
+   "host copy": 1469
+  },
+  {
+   "data": "zero and random blocks of 256 bytes",
+   "normal": 558,
+   "kernel": 561,
+   "gpu copy": 966,
+   "host copy": 963
+  },
+  {
+   "data": "random words",
+   "normal": 565,
+   "kernel": 554,
+   "gpu copy": 555,
+   "host copy": 554
+  },
+  {
+   "data": "50% zero words",
+   "normal": 548,
+   "kernel": 552,
+   "gpu copy": 627,
+   "host copy": 631
+  },
+  {
+   "data": "75% zero words",
+   "normal": 562,
+   "kernel": 556,
+   "gpu copy": 1053,
+   "host copy": 1059
+  },
+  {
+   "data": "90% zero words",
+   "normal": 561,
+   "kernel": 554,
+   "gpu copy": 1409,
+   "host copy": 1478
+  },
+  {
+   "data": "16-bit integers in 32-bit words",
+   "normal": 555,
+   "kernel": 561,
+   "gpu copy": 548,
+   "host copy": 558
+  },
+  {
+   "data": "8-bit integers in 32-bit words",
+   "normal": 560,
+   "kernel": 548,
+   "gpu copy": 915,
+   "host copy": 960
+  },
+  {
+   "data": "6-bit integers in bytes",
+   "normal": 551,
+   "kernel": 551,
+   "gpu copy": 534,
+   "host copy": 542
+  },
+  {
+   "data": "4-bit integers in bytes",
+   "normal": 547,
+   "kernel": 551,
+   "gpu copy": 549,
+   "host copy": 547
+  },
+  {
+   "data": "2-bit integers in bytes",
+   "normal": 536,
+   "kernel": 547,
+   "gpu copy": 904,
+   "host copy": 901
+  },
+  {
+   "data": "real weights, BF16",
+   "normal": 555,
+   "kernel": 551,
+   "gpu copy": 551,
+   "host copy": 552
+  },
+  {
+   "data": "real weights, FP16",
+   "normal": 561,
+   "kernel": 558,
+   "gpu copy": 560,
+   "host copy": 560
+  },
+  {
+   "data": "real weights, BF16, high and low bytes apart",
+   "normal": 561,
+   "kernel": 552,
+   "gpu copy": 558,
+   "host copy": 552
+  },
+  {
+   "data": "real weights, INT8 in bytes",
+   "normal": 555,
+   "kernel": 553,
+   "gpu copy": 553,
+   "host copy": 556
+  },
+  {
+   "data": "real weights, INT4 in bytes",
+   "normal": 555,
+   "kernel": 558,
+   "gpu copy": 569,
+   "host copy": 564
+  },
+  {
+   "data": "real weights, INT4 packed",
+   "normal": 536,
+   "kernel": 546,
+   "gpu copy": 537,
+   "host copy": 542
+  }
+ ]
+}

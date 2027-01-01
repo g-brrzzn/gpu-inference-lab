@@ -9,14 +9,15 @@ When a language model serves one user, most of the GPU's arithmetic is idle: tim
 weights. That arithmetic can check the guesses of a draft model, which makes one answer faster, or
 produce several answers at once and take a vote, which makes the result more accurate. Memory permitting,
 a larger model is a third option. We compare the three by wall-clock time on one consumer card (RTX 3070 Ti,
-8 GB) with Qwen2.5 models of 1.5B, 3B and 7B, in four tests whose rules were committed before the run.
+8 GB) with Qwen2.5 models of 1.5B, 3B and 7B, in five tests whose rules were committed before the run.
 (1) A vote of 8 answers, stopped when 3 agree, beats one answer of the same model in all three cases tested,
 by 5.0 to 7.6 points, but takes 1.28 to 2.23 times as long as an answer sped up by a draft model. (2) If time is
 counted on average, a 3B with a draft model beats a voting 1.5B by 6.6 points for 1.40 times the time. (3) If
-each question has a hard limit, the order can reverse: at 5 s a voting 3B has 47.7% right and a 7B 38.3%,
-although the 7B needs only 4.8 s on average. From 6 s on the two are not told apart. Average time is therefore a poor
-guide when late answers are useless. A rule that chose the method from times alone looked good on old
-data and failed on a new task.
+each question has a hard limit and late answers are thrown away, the order can reverse: at 5 s a voting 3B has 47.7%
+right and a 7B 38.3%, although the 7B needs only 4.8 s on average. (4) The reversal is an artefact of throwing answers
+away: a 7B that is asked for its answer 0.1 s before the limit has 56.7% right, 9.0 points more than the 3B, and is ahead at
+every limit from 3 to 8 s. On this card the plain advice holds: use the largest model that fits, speed it up with a draft
+model, and ask for the answer before time runs out. Votes are worth adding only when more time is acceptable.
 
 ## 1. Introduction
 
@@ -34,14 +35,14 @@ All three are known. What a person with one card needs is the choice between the
 limit, which one gives the most right answers?** Work on this question mostly counts tokens, operations or
 memory, or reports average latency on other hardware (section 2).
 
-Contributions:
+That parallel answers are cheap, that votes help, and that averages mislead under deadlines is known. Contributions:
 
-1. Wall-clock comparisons of the three options on a consumer GPU, where the rival of each method is also
-   sped up as far as we could.
-2. Four tests with rules, questions and expected outcome committed before the run, including the
+1. Wall-clock comparisons of the three options on a consumer GPU, where a single answer is always sped up by
+   a draft model. Against that rival a vote costs more than it seems.
+2. Five tests with rules, questions and expected outcome committed before the run, including the
    outcomes that went against expectations.
-3. Evidence that the answer depends on how the limit is read: as an average, the larger model wins;
-   as a hard cut per question, a smaller model that votes can win.
+3. A warning for comparisons under a time limit: a smaller model that votes beat a larger one only because the larger
+   one's unfinished answers were thrown away. Asking for the answer in time reversed the result.
 
 ## 2. Related work
 
@@ -57,10 +58,20 @@ read, time per question is not compared between votes and single answers.
 **When votes hurt.** Yang et al. [8] find that votes of 5 from models of 0.5B and 1B can turn right answers
 into wrong ones, and lose about 3 points to a single answer in one setting. They count passes, not time.
 
-**Model size under a time budget.** Sun et al. [9] cut 30 models at token budgets, map those to latency on
-an A800, and find medium sizes best under strict limits. EdgeReasoning [10] measures sizes, token budgets
-and parallel votes on a Jetson AGX Orin, by average latency. These two are the closest to section 5.4. We
-found in them no draft models as an option, no vote of a small model against one answer of a larger one at
+**Choosing for a time limit.** "Probe, Predict, Plan" [11] is the closest work. On Apple laptops it predicts decode time from
+a short hardware probe and picks model size, reasoning budget and number of votes for a limit. At about equal
+estimated time a single answer of a 4B beats a vote of a 1.7B by 8.7 to 11.9 points, in line with section 5.2. Its
+limits hold on average over questions, and it has no draft models. On phones, a study of mobile NPUs [12] finds
+that small models with parallel samples scored by a reward model can beat larger ones at lower average latency.
+
+**Deadlines.** "Late but Valuable" [13] shows, for thinking and fast modes of hosted models, that on-time rate and
+answer quality reported separately overstate the value of slow answers. It does not compare model sizes or votes.
+
+**Model size under a token budget.** Sun et al. [9] cut 30 models at token budgets, map those to latency on
+an A800, and find medium sizes best under strict limits. They also find that asking for a final answer just before the
+limit beats a plain cut. EdgeReasoning [10] measures sizes, token budgets
+and parallel votes on a Jetson AGX Orin, by average latency. We
+found in these two no draft models as an option, no vote of a small model against one answer of a larger one at
 equal time, and no time percentiles.
 
 Our search was short. Parts of [7] and [8] were read through a summary, and [9] was searched for these points
@@ -84,10 +95,10 @@ Time is wall time per question, prompt included, with the model already loaded. 
 tokens, and to 1024 on MMLU-Pro. An answer from which no number or letter can be read counts as wrong.
 
 **Tests.** For each one a file with the arms, questions and decision rules was committed first
-([1](PROTOCOL.md), [2](PROTOCOL2.md), [3](PROTOCOL3.md), [4](PROTOCOL4.md)). Accuracy is compared with a two-sided sign test on the
+([1](PROTOCOL.md), [2](PROTOCOL2.md), [3](PROTOCOL3.md), [4](PROTOCOL4.md), [5](PROTOCOL5.md)). Accuracy is compared with a two-sided sign test on the
 questions where only one arm is right; intervals are 95% bootstrap intervals. In tests 1 to 3 no arm had seen
 the questions. In test 4 the answers of the 7B came from test 3 and were known when the limit was
-chosen; only the 3B's were new.
+chosen; only the 3B's were new. In test 5 only the closing letters were new.
 
 ## 4. What a vote costs
 
@@ -135,7 +146,7 @@ On ARC-Challenge at 1.5 s, the 3B has 53.4% right and the voting 1.5B 75.4%, on 
 on average (F45, stored runs). The common rule "the largest model that fits the limit" fails there if "fits" means on
 average.
 
-### 5.4 Test: at 5 s per question a voting 3B beats the 7B
+### 5.4 Test: if late answers are thrown away, a voting 3B beats the 7B at 5 s
 
 | Limit | 3 s | 4 s | **5 s** | 6 s | 7 s | 8-12 s |
 |---|---|---|---|---|---|---|
@@ -150,7 +161,24 @@ The lead is narrow in time. From 6 s on the two are not told apart, and from 8 s
 also depends on speed (calculated afterwards from the same runs): with the 3B 1.2 times slower the result stands, with it 1.35 times slower it does
 not (p = 0.12), and with the 7B 10% faster the two are level.
 
+### 5.5 Test: a 7B that is asked in time wins
+
+Cutting an unfinished answer wastes the reasoning already written. Here the 7B is stopped 0.1 s before the limit, the words
+"Time's up. Therefore, the final answer is" are added, and it gives one letter. This takes 0.02 s, since the text so far is
+already in the cache. The questions are the same 300.
+
+| Limit | 3 s | 4 s | **5 s** | 6 s | 7 s | 8 s |
+|---|---|---|---|---|---|---|
+| 3B, vote | 30.3% | 45.3% | **47.7%** | 50.7% | 51.0% | 51.3% |
+| 7B, asked in time | 51.3% | 53.7% | **56.7%** | 58.3% | 57.3% | 57.0% |
+
+At 5 s the 7B is 9.0 points ahead (3.7 to 14.7), 51 questions against 24, p = 0.0024. We had expected the two to be level. Of the
+129 answers closed this way 55 were right. Section 5.4 therefore says more about the cost of throwing answers away than about votes.
+That asking beats cutting was known for single answers [9]; here it decides between a larger model and a vote.
+
 ## 6. What did not work
+
+- **A voting small model as the answer to hard time limits**: sections 5.4 and 5.5.
 
 - **A rule from times alone.** "The largest model that finishes 90% of questions in time, with a vote if that fits
   too" came within 2.2 points of the best method on stored data (F45). In the next pilot it was up to 22.5
@@ -168,18 +196,17 @@ not (p = 0.12), and with the 7B 10% faster the two are level.
 - The 7B runs in another program and at 4 bits. Tests that include it compare ways to use the card, not models.
 - One sampling seed per question.
 - Votes also differ from the single answer by sampling instead of greedy decoding. We did not separate the two.
-- Asking a model for its final answer when the time runs out, as in [9], could help the 7B in section 5.4. We did
-  not test it, and it is the strongest objection to that result.
+- In section 5.5 only the 7B is asked for its answer. The 3B's unfinished answers were not, which might help its vote too.
+- The tasks are multiple choice or a number. Where a guess is worth nothing, asking early may help less.
 - The driver sometimes halves the memory clock under llama.cpp (F43). Section 5.1 compares the 7B's times only at equal
   clocks, and section 5.4 uses only questions on which the 7B was not slowed.
 
 ## 8. Conclusion
 
-On this card the idle arithmetic is worth using, and the best use depends on what the time limit means. If some
-questions may take longer, take the largest model that fits in memory and give it a draft model; add a vote
-if about twice the time is acceptable. If an answer after the limit is useless, do not choose by average time:
-near a model's average, a smaller model that votes can have more questions right, because it has an answer
-ready when the time ends.
+On this card the idle arithmetic is worth using, and the plain advice survived our tests: take the largest model that fits in
+memory and give it a draft model; add a vote if about twice the time is acceptable. Under a hard limit, do not trust the
+average time and do not throw away unfinished answers: ask for the answer just before the limit. Without that step our own
+comparison pointed to the wrong method.
 
 ## Reproducing
 
@@ -190,6 +217,7 @@ ready when the time ends.
 | 5.1, MMLU-Pro | `bench/protocol3.py`, `bench/protocol3_judge.py` | `protocol3_verdict_test.json` |
 | 5.3 | `bench/h3_map.py`, `bench/plots.py deadline` | `h3_map.json` |
 | 5.4 | `bench/h3_run.py`, `bench/h3_judge.py`, `bench/h3_robust.py` | `h3_verdict.json`, `h3_robust.json` |
+| 5.5 | `bench/h3_close.py` | `h3_close_verdict.json` |
 | 4 | `bench/predict_time.py`, `bench/predict_round.py` | `predict_time.json` |
 
 ## References
@@ -197,7 +225,7 @@ ready when the time ends.
 1. Leviathan et al., "Fast Inference from Transformers via Speculative Decoding", arXiv 2211.17192.
 2. Wang et al., "Self-Consistency Improves Chain of Thought Reasoning in Language Models", arXiv 2203.11171.
 3. Li et al., "Speculative Decoding for Multi-Sample Inference", arXiv 2503.05330.
-4. MARS, arXiv 2606.12935.
+4. "MARS: Margin-Adversarial Risk-controlled Stopping for Parallel LLM Test-time Scaling", arXiv 2606.12935.
 5. Wang et al., "Faster and Better LLMs via Latency-Aware Test-Time Scaling", arXiv 2505.19634.
 6. Hassid et al., arXiv 2404.00725.
 7. Kim et al., "Not All Bits Are Equal: Scale-Dependent Memory Optimization Strategies for Reasoning Models", arXiv
@@ -207,3 +235,6 @@ ready when the time ends.
 9. Sun et al., "An Empirical Study of LLM Reasoning Ability Under Strict Output Length Constraint", EMNLP 2025,
    pages 7652-7671.
 10. Kubwimana and Huang, "EdgeReasoning: Characterizing Reasoning LLM Deployment on Edge GPUs", arXiv 2511.01866.
+11. Deshmukh, "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices", arXiv 2612.40754.
+12. "Scaling LLM Test-Time Compute with Mobile NPU on Smartphones", EuroSys 2026, arXiv 2509.23324.
+13. "Late but Valuable: Why Deadlines Change the Measured Value of LLM Reasoning", arXiv 2611.11910.

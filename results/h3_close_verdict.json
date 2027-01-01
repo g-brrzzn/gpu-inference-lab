@@ -1,0 +1,93 @@
+{
+ "3.0": {
+  "right_A": 30.3,
+  "right_B": 51.3,
+  "gap_points": -21.0,
+  "gap_95": [
+   -27.0,
+   -15.0
+  ],
+  "only_A_right": 17,
+  "only_B_right": 80,
+  "sign_test_p": 0.0,
+  "closed": 252,
+  "closed_right": 112,
+  "closed_late": 0
+ },
+ "4.0": {
+  "right_A": 45.3,
+  "right_B": 53.7,
+  "gap_points": -8.3,
+  "gap_95": [
+   -14.3,
+   -2.3
+  ],
+  "only_A_right": 32,
+  "only_B_right": 57,
+  "sign_test_p": 0.01055,
+  "closed": 197,
+  "closed_right": 83,
+  "closed_late": 0
+ },
+ "5.0": {
+  "right_A": 47.7,
+  "right_B": 56.7,
+  "gap_points": -9.0,
+  "gap_95": [
+   -14.7,
+   -3.7
+  ],
+  "only_A_right": 24,
+  "only_B_right": 51,
+  "sign_test_p": 0.00244,
+  "closed": 129,
+  "closed_right": 55,
+  "closed_late": 0
+ },
+ "6.0": {
+  "right_A": 50.7,
+  "right_B": 58.3,
+  "gap_points": -7.7,
+  "gap_95": [
+   -13.7,
+   -1.7
+  ],
+  "only_A_right": 31,
+  "only_B_right": 54,
+  "sign_test_p": 0.01651,
+  "closed": 68,
+  "closed_right": 25,
+  "closed_late": 0
+ },
+ "7.0": {
+  "right_A": 51.0,
+  "right_B": 57.3,
+  "gap_points": -6.3,
+  "gap_95": [
+   -12.0,
+   -0.7
+  ],
+  "only_A_right": 31,
+  "only_B_right": 50,
+  "sign_test_p": 0.04483,
+  "closed": 42,
+  "closed_right": 11,
+  "closed_late": 0
+ },
+ "8.0": {
+  "right_A": 51.3,
+  "right_B": 57.0,
+  "gap_points": -5.7,
+  "gap_95": [
+   -11.7,
+   0.0
+  ],
+  "only_A_right": 33,
+  "only_B_right": 50,
+  "sign_test_p": 0.07842,
+  "closed": 15,
+  "closed_right": 4,
+  "closed_late": 0
+ },
+ "verdict": "the 7B is ahead at 5 s"
+}

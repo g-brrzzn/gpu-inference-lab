@@ -110,3 +110,36 @@ baselines that differ from ours. Sources were read on 2026-12-21; arXiv items ma
   - Seen in search results only: TimeBill, arXiv 2512.21859 (hard time budgets for one model);
     arXiv 2509.09864 (latency-aware test-time compute); LMEdge, arXiv 2607.17175 (choice of model
     and precision per query on edge clusters).
+
+## How new are the results? (search of 2027-01-01)
+
+Eight searches, three papers read nearly in full (HTML), one searched in its PDF. "Not found" means not
+found in these searches.
+
+| Result here | Already known | What is left |
+|---|---|---|
+| Parallel answers are cheap at batch 1 (F30) | Yes: arXiv 2505.19634, 2605.30851, 2509.23324, 2612.40754 | Numbers for this card |
+| Step times follow from a few hardware constants (F39) | Yes, and further: 2612.40754 predicts from a 2-minute probe and tests it on other Macs (7.5-18.8% error) | Nothing beyond a CUDA example |
+| A stopped vote beats one answer (F35, F37, F44) | Yes as a method (self-consistency; short-m@k, 2505.17813; 2606.12935) | Its cost against an answer sped up by a draft model: not found elsewhere |
+| On average time a larger model beats a voting smaller one (F37) | Yes: 2612.40754 finds 8.7-11.9 points for Qwen3-4B over a voting 1.7B at about equal estimated time. 2509.23324 finds the opposite on phones, with a reward model instead of a vote | Measured times, drafted rival, rules fixed first |
+| Small models can win under strict limits | Yes for single answers: Sun et al., EMNLP 2025 | |
+| Averages mislead under a hard deadline (F45) | Yes in general: 2611.11910, for thinking against fast modes of hosted models | The choice between model size and votes |
+| At a hard limit near the larger model's average time, a voting smaller model beats it (F47) | Not found | Little: it reverses when the larger model is asked for its answer in time (F48) |
+| A larger model asked for its answer in time beats a voting smaller one at every limit from 3 to 8 s (F48) | In part: that asking beats cutting is Sun et al., EMNLP 2025 | The comparison with votes: not found |
+
+- **"Probe, Predict, Plan"**, arXiv 2612.40754 (24 Dec 2026), is the closest work: it picks model size, reasoning
+  budget and number of votes for a time limit on personal machines (Apple, MLX), with rules fixed in
+  advance. Its limit is the mean time over questions; late questions are not counted as wrong. No draft
+  models, no stopping on agreement in the text read. It does much of what H3 set out to do.
+- **Threat to F47:** Sun et al. find that stopping early and asking for the final answer beats a plain cut on all
+  their models and both tasks. The 7B in F47 is cut without that. Tested in F48: the result reverses.
+
+## Ideas specific to this card (search of 2027-01-01)
+
+- **Compute data compression** (F49): documented by NVIDIA for Hopper as inline compression. Forum threads report no gain on an
+  A100 (264173, 160474), a gain on an RTX 4090, and none for sparse solvers on an RTX 3090 and 4090 (302504). Nothing found
+  on a gain on GeForce 30 cards, on the way of writing or on the weights of language models.
+- **Reduced clocks under llama-server** (F43): known as a complaint (ggml-org/llama.cpp issue 17880, RTX 3060, 3080 Ti, 3090 on
+  Windows 11), cause not found there. Reported workarounds: a monitoring program left open, or "CUDA - Force P2 State" off.
+  Tools that set the performance state exist (nvidia-pstated). A new CUDA context as the remedy (F51): not found.
+- **Texture units to decode block-compressed weights:** no use for language models found in one search; not tested here.

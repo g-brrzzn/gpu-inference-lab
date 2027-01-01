@@ -53,3 +53,14 @@ about 52%, against 47.7% for the 3B.
 
 `results/h3_close_trial.json`: questions 388-412, which are not in the test, with 0.3 s set aside. The letter took
 0.02 s in the median and 0.05 s at most, so the time set aside was lowered to 0.1 s, which favours C.
+
+## Outcome (added after the run; everything above is unchanged)
+
+Run on 2027-01-01, `results/h3_close_test.json`, `results/h3_close_verdict.json`.
+
+- **Verdict: the 7B is ahead at 5 s.** C has 56.7% right and A 47.7%: 9.0 points for C (95% interval 3.7-14.7), only C
+  right on 51 questions, only A on 24, p = 0.0024.
+- **Closing letters:** 55 of 129 right. They took 0.02 s in the median and 0.05 s at most; none was late.
+- **Other limits** (C / A, %): 3 s 51.3 / 30.3; 4 s 53.7 / 45.3; 6 s 58.3 / 50.7; 7 s 57.3 / 51.0; 8 s 57.0 / 51.3.
+
+The expected outcome was wrong: "not told apart" was expected, with a third of the closing letters right. It was 43%.
