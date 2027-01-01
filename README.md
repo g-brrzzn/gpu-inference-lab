@@ -5,30 +5,40 @@ to do with the arithmetic that stays idle, how to spend a limited time per quest
 documented.
 
 Everything ran on one machine: RTX 3070 Ti 8 GB, Ryzen 5 7600, Windows 11, driver 610.88. Each number comes from a script in `bench/` and a
-file in `results/`, and has an entry (F1 to F60) in [docs/FINDINGS.md](docs/FINDINGS.md).
+file in `results/`, and has an entry (F1 to F61) in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Results
 
 | Question | Answer |
 |---|---|
 | How fast can a small model get? | A small engine written for this card decodes 1.02 to 1.50 times as fast as llama.cpp in FP16 and 1.14 to 1.45 times in INT8, on three models of 0.5B to 1.5B |
-| Does a vote of several answers help? | Yes, by 5.0 to 7.6 points in three tests. It takes 1.28 to 2.23 times as long as one answer with a draft model |
+| Does a vote of several answers help? | Yes, by 5.0 to 12.7 points in four tests, on two families of models. On the three Qwen models it takes 1.28 to 2.23 times as long as one answer with a draft model |
 | A small model that votes, or a larger one? | The larger one. It won on average time, for 1.4 times the time, and within a 5 s limit once it was asked for its answer before the end |
 | Can the card read memory faster than its bandwidth? | Yes, up to 6 times faster for data that compress, and a simple model predicts which ones do. Dense model weights do not |
 | Why does llama-server sometimes slow down? | The card drops to lower clocks. A new CUDA context restores them, for 1.5 to 1.7 times the speed. The cause is unknown |
 
+## Which setup should you use?
+
+This is the practical advice from sections 2 and 3, for one person who runs a language model on their own graphics card. It uses three ideas:
+
+- **Model size.** 3B means 3 billion learned numbers. Larger models are usually right more often, but they need more memory and more time.
+- **Draft model.** A tiny second model guesses the next words, and the main model checks several guesses at once. The quality stays the same and the answer comes sooner.
+- **Vote.** The model answers the same question up to 8 times, and the most common answer wins. This takes longer and is right more often.
+
 ```mermaid
 flowchart TD
-    A[One user, one card] --> B{Does a larger model<br/>fit in memory?}
-    B -- yes --> C[Take it, with a<br/>small draft model]
-    B -- no --> C2[Keep the model,<br/>add a draft model]
-    C --> D{Time limit<br/>per question?}
-    C2 --> D
-    D -- hard limit --> E[Ask for the answer<br/>just before time runs out]
-    D -- twice the time<br/>is acceptable --> F[Let it vote:<br/>8 answers, stop at 3 alike]
+    S1["<b>Step 1</b><br/>Pick the largest model that fits<br/>in the memory of your card"] --> S2["<b>Step 2</b><br/>Add a draft model<br/>to get answers sooner"]
+    S2 --> Q{"<b>Step 3</b><br/>What matters<br/>most to you?"}
+    Q -- "a quick answer" --> A["<b>One answer</b><br/>Nothing else to do"]
+    Q -- "an answer by<br/>a fixed time" --> B["<b>Ask in time</b><br/>Just before the limit, tell the<br/>model to give its final answer"]
+    Q -- "the best answer, even if<br/>it takes twice as long" --> C["<b>Vote</b><br/>Up to 8 answers, stop<br/>as soon as 3 agree"]
+    classDef step fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef goal fill:#dcfce7,stroke:#16a34a,color:#111827
+    class S1,S2,Q step
+    class A,B,C goal
 ```
 
-The chart sums up sections 2 and 3. It rests on multiple-choice questions and short math problems.
+*Blue: what to do and decide. Green: where you end up.* The tests behind it used multiple-choice questions and short math problems, so other tasks may differ.
 
 ## 1. How fast can one answer get?
 
@@ -57,14 +67,14 @@ While the weights stream in, most of the arithmetic units wait. One step that pr
 step that produces one. That room can go to a draft model, which makes one answer faster, or to several answers and a vote, which makes the
 result more accurate.
 
-Six tests compared the options. The rules, the questions and the expected outcome of each were committed before it ran.
+Seven tests compared the options. The rules, the questions and the expected outcome of each were committed before it ran.
 
-![Accuracy gaps of the six tests](docs/figures/tests.svg)
+![Accuracy gaps of the seven tests](docs/figures/tests.svg)
 
-*Each line is one comparison, with the vote on the right. The second test holds two of them. In the last three rows both models had 5 seconds per question.*
+*Each line is one comparison, with the vote on the right. The test on ARC-Challenge holds two of them. In the last three rows both models had 5 seconds per question.*
 
-Votes helped the same model in all three tests. In older runs with every answer stored, the gain came from counting the answers, and stopping at 3 alike cost at most one
-point (F55). They look almost free next to an answer decoded token by token. Against an answer with a draft
+Votes helped the same model in all four tests, most of all a small Llama, which rose from 43.9% to 56.6%. The gain came from counting the answers, and stopping at 3 alike cost at most about one
+point (F55, F61). Votes look almost free next to an answer decoded token by token. Against an answer with a draft
 model, which is the fair rival, they cost 28 to 123% more time.
 
 A larger model was the better use of the card when it fit. On 1172 questions of ARC-Challenge a 3B with a draft model had 83.7% right, and a voting
@@ -168,7 +178,7 @@ effect of how the data are written, or a new CUDA context as a remedy for the dr
 
 ## Limits
 
-One card, one driver and one operating system. The votes were tested on one family of models and three tasks with short answers. The 7B ran in llama.cpp at 4
+One card, one driver and one operating system. The votes were tested mostly on Qwen2.5, once on Llama-3.2, and on three tasks with short answers. The 7B ran in llama.cpp at 4
 bits and the smaller models in our engine at 8 bits, so those tests compare ways to use the card. Apart from the model of the compression, the measurements of sections 4 and 5 are
 exploratory, without rules fixed beforehand.
 
@@ -200,10 +210,10 @@ Results from other cards are the most useful addition, above all for `bench/comp
 | Document | For |
 |---|---|
 | [STUDY.md](docs/STUDY.md), [ENGINE.md](docs/ENGINE.md) | where the time of one token goes, and the engine in detail |
-| [PAPER.md](docs/PAPER.md) | the six tests on models, votes and time limits |
+| [PAPER.md](docs/PAPER.md) | the seven tests on models, votes and time limits |
 | [CARD.md](docs/CARD.md) | memory compression and clocks |
 | [FINDINGS.md](docs/FINDINGS.md) | every result in order, failures included |
-| Test rules [1](docs/PROTOCOL.md), [2](docs/PROTOCOL2.md), [3](docs/PROTOCOL3.md), [4](docs/PROTOCOL4.md), [5](docs/PROTOCOL5.md), [6](docs/PROTOCOL6.md), [7](docs/PROTOCOL7.md) | what was fixed before each test, and its outcome |
+| Test rules [1](docs/PROTOCOL.md), [2](docs/PROTOCOL2.md), [3](docs/PROTOCOL3.md), [4](docs/PROTOCOL4.md), [5](docs/PROTOCOL5.md), [6](docs/PROTOCOL6.md), [7](docs/PROTOCOL7.md), [8](docs/PROTOCOL8.md), [9](docs/PROTOCOL9.md) | what was fixed before each test, and its outcome |
 | [NEXT_STEPS.md](docs/NEXT_STEPS.md) | what is open |
 
 ## Licence

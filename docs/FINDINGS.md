@@ -1920,3 +1920,20 @@ third day.
 - The estimate leans towards the engine. It assumes that INT4 kernels use the bandwidth as well as the INT8 ones do. The 7B was not run for quality; it gets the mix of the 1.5B. Its llama.cpp speed
   includes sampling, those of the small models do not.
 - **Decision:** not built. It would take new kernels for a small gain, and fast INT4 kernels for this generation exist (Marlin). Worth another look with a tested 4-bit quantizer.
+
+## F61. A vote helps a model of another family even more: Llama-3.2-1B rises from 43.9% to 56.6% on GSM8K (2027-01-01, confirmatory)
+
+[PROTOCOL9.md](PROTOCOL9.md), `bench/llama_vote.py`, `results/llama_vote_verdict.json`. 519 problems, engine with INT8 weights, vote of 8 stopped when 3 agree against one greedy answer.
+
+| | Right | Step | Points, 95% interval |
+|---|---|---|---|
+| one greedy answer | 43.9% | | |
+| one sampled answer | 42.7% | sampling | -1.2 (-4.5 to 1.8) |
+| most common of 8 | 57.0% | counting | **+14.3 (12.0 to 16.8)** |
+| vote stopped at 3 alike | 56.6% | stopping | -0.4 (-1.5 to 0.6) |
+
+- The vote is 12.7 points ahead (8.9 to 16.6), 92 problems against 26, p < 0.000001. This is the largest gain of a vote measured here.
+- **The split of F55 holds on new data and another family:** counting brings the gain, sampling alone does nothing clear, and stopping early costs next to nothing.
+- The vote took 1.19 times as long as an answer without a draft model. No smaller Llama 3.2 exists to draft for it, so this ratio cannot be set beside the 1.28 to 2.23 of the Qwen tests.
+- Yang et al. report that votes can hurt models of 1B and less. That did not happen here. Their votes had 5 answers, and their models and settings differ.
+- Limits: one model, one task with numbers as answers, one seed.

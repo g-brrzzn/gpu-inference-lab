@@ -7,10 +7,10 @@ Technical report, draft of 2027-01-01. Numbers come from the files in `results/`
 When a language model serves one user, the GPU spends its time reading weights and most of its arithmetic is idle. A draft model can use
 that arithmetic to make one answer faster. Writing several answers at once and taking a vote uses it to make the answer more accurate. If
 memory allows, a larger model is a third option. This report compares the three by wall-clock time on an RTX 3070 Ti with 8 GB, using Qwen2.5
-models of 1.5B, 3B and 7B, in six tests whose rules were committed before the run.
+models of 1.5B, 3B and 7B and a Llama-3.2 of 1B, in seven tests whose rules were committed before the run.
 
-A vote of 8 answers, stopped when 3 agree, beat one answer of the same model in the three cases tested, by 5.0 to 7.6 points. It took 1.28 to
-2.23 times as long as an answer sped up by a draft model. Counting average time, a 3B with a draft model beat a voting 1.5B by 6.6 points and
+A vote of 8 answers, stopped when 3 agree, beat one answer of the same model in the four cases tested, by 5.0 to 12.7 points. On the three Qwen
+models it took 1.28 to 2.23 times as long as an answer sped up by a draft model. Counting average time, a 3B with a draft model beat a voting 1.5B by 6.6 points and
 took 1.40 times as long. With a hard limit of 5 s per question and late answers thrown away, a voting 3B had 47.7% right and a 7B 38.3%,
 although the 7B needs only 4.8 s on average. That order reversed once the 7B was asked for its answer 0.1 s before the limit: it then
 had 56.7% right. It stayed ahead, by 6.3 points (p = 0.040), when the vote's unfinished answers were asked for as well. In these tests the best use of a time limit was the larger model with a draft model, asked for its answer before time
@@ -30,7 +30,7 @@ gives the most right answers within a time limit. Most work on this counts token
 other hardware (section 2).
 
 This report adds wall-clock comparisons on a consumer GPU in which the single answer always has a draft model. Against that rival a vote
-costs more than it first seems. The rules, questions and expected outcome of the six tests were committed before each run, and two of the
+costs more than it first seems. The rules, questions and expected outcome of the seven tests were committed before each run, and two of the
 outcomes went against expectations. One of the tests also shows how a comparison can go wrong: a smaller model that votes beat a larger one only
 because the larger one's unfinished answers were thrown away.
 
@@ -79,8 +79,8 @@ Time is wall time per question, prompt included, with the model already loaded. 
 tokens, and to 1024 on MMLU-Pro. An answer from which no number or letter can be read counts as wrong.
 
 For each test a file with the arms, questions and decision rules was committed first
-([1](PROTOCOL.md), [2](PROTOCOL2.md), [3](PROTOCOL3.md), [4](PROTOCOL4.md), [5](PROTOCOL5.md), [6](PROTOCOL6.md)). Accuracy is compared with a two-sided sign test on the
-questions where only one arm is right; intervals are 95% bootstrap intervals. In tests 1 to 3 no arm had seen
+([1](PROTOCOL.md), [2](PROTOCOL2.md), [3](PROTOCOL3.md), [4](PROTOCOL4.md), [5](PROTOCOL5.md), [6](PROTOCOL6.md), [7](PROTOCOL9.md)). Accuracy is compared with a two-sided sign test on the
+questions where only one arm is right; intervals are 95% bootstrap intervals. In tests 1 to 3 and 7 no arm had seen
 the questions. In test 4 the answers of the 7B came from test 3 and were known when the limit was
 chosen; only the 3B's were new. In test 5 only the closing letters were new, and in test 6 only the 71 questions on which the
 3B had been late. Tests 4 to 6 share the same 300 questions.
@@ -103,8 +103,12 @@ measured (F39).
 | Model | Task | Questions | One answer | Vote | Gap | p | Time |
 |---|---|---|---|---|---|---|---|
 | 1.5B | GSM8K | 250 | 71.6% | 79.2% | 7.6 | 0.0009 | 1.43x |
+| Llama-3.2-1B | GSM8K | 519 | 43.9% | 56.6% | 12.7 | < 0.000001 | 1.19x, no draft model |
 | 1.5B | ARC-Challenge | 500 | 69.8% | 76.0% | 6.2 | 0.0005 | 1.28x |
 | 7B | MMLU-Pro | 500 | 55.6% | 60.6% | 5.0 | 0.0066 | 2.23x |
+
+In the test on Llama all 8 answers were stored, so the gain can be taken apart. Counting brought 14.3 points (12.0 to 16.8). Sampling instead of greedy decoding changed the result by -1.2 (-4.5 to
+1.8), and stopping at 3 alike by -0.4 (-1.5 to 0.6).
 
 For the 7B the interval of the gap is 1.6 to 8.4 points, so a small gain is not excluded. Part of it comes from
 answers that never ended: one answer gave no letter on 45 questions, the vote on 10. Where both gave a letter
@@ -194,7 +198,7 @@ the GPU's memory was estimated at 1.3 times the speed of the CPU and dropped (F3
 
 ## 7. Limitations
 
-- One GPU, one operating system, one family of models, three tasks with short answers that can be compared.
+- One GPU, one operating system, mostly one family of models, three tasks with short answers that can be compared.
 - The 7B runs in another program and at 4 bits. Tests that include it compare ways to use the card, not models.
 - One sampling seed per question.
 - A vote differs from the single answer in two ways: it samples, and it counts. The confirmatory runs cannot separate them. In five older sets with all 8
@@ -217,6 +221,7 @@ guide to a hard limit: at 5 s the 7B, with an average of 4.8 s, had finished onl
 |---|---|---|
 | 5.1, GSM8K | `bench/confirm_vote.py` | `confirm_vote_qwen2.5-1.5b.json` |
 | 5.1, 5.2, ARC | `bench/arc_test.py`, `bench/arc_judge.py` | `arc_verdict_test.json` |
+| 5.1, Llama | `bench/llama_vote.py` | `llama_vote_verdict.json` |
 | 5.1, MMLU-Pro | `bench/protocol3.py`, `bench/protocol3_judge.py` | `protocol3_verdict_test.json` |
 | 5.3 | `bench/h3_map.py`, `bench/plots.py deadline` | `h3_map.json` |
 | 5.4 | `bench/h3_run.py`, `bench/h3_judge.py`, `bench/h3_robust.py` | `h3_verdict.json`, `h3_robust.json` |

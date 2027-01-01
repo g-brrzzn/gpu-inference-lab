@@ -20,6 +20,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | A 3B with a draft model is more accurate than the voting 1.5B on ARC-Challenge: 83.7% vs 77.1%, for 1.40x the time | F37, 1172 unused questions, p < 0.00001 |
 | A stopped vote of 8 from a 4-bit Qwen2.5-7B is more accurate on MMLU-Pro than its own single answer with a draft model: 60.6% vs 55.6%, for 2.23x the time. A gain below 3 points is not excluded | F44, 500 unused questions, p = 0.0066 |
 | A model of the memory compressor of this card (differences per byte lane, counts of nonzero words and bytes) predicts the reading speed of new kinds of data | F57, 24 of 26 sets within 15%, mean error 5.0% against 19.8% for the older rule |
+| A stopped vote of 8 from Llama-3.2-1B is more accurate on GSM8K than its own greedy answer: 56.6% vs 43.9% | F61, 519 problems, p < 0.000001 |
 | With a hard limit of 5 s per question on MMLU-Pro, a 7B asked for its letter just before the limit is right more often than a voting 3B: 56.7% vs 50.3% when the vote may close its answers too, 47.7% when it is cut | F56 (p = 0.040) and F48 (p = 0.0024), the same 300 questions |
 | If late answers are thrown away instead, the voting 3B is ahead at 5 s: 47.7% vs 38.3% | F47, same questions, p = 0.0042 |
 
@@ -32,7 +33,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 | Checking 8 (0.5B) to 16 (1.5B) tokens costs about one weight read | F27 |
 | Speculative decoding on the GPU: 1.29x over 8 prompts, up to 1.55x | F29 |
 | 16 parallel answers cost 1.5x the step time of one | F30 |
-| The gain of a vote of 8 over greedy comes from counting the answers (+2.4 to +9.5 points), and stopping at 3 alike changes it by 0 to -1 point | F55, stored answers of five used sets; sampling alone had no steady effect |
+| The gain of a vote of 8 over greedy comes from counting the answers, and stopping at 3 alike costs at most about one point | F61 on 519 problems (counting +14.3, stopping -0.4); F55 on five used sets (+2.4 to +9.5) |
 | Stopping at 3 of 8 agreeing saves 21-22% of the vote's time | F31, problems not used to choose the rule |
 | Parallel answers drafting for each other decode 1.28-1.31x faster | F32 |
 | 32-row steps are 11% faster with launch configs tuned at that width and one-kernel sampling | F33 |

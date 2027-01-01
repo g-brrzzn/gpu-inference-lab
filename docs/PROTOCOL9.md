@@ -49,3 +49,14 @@ Problems 0 to 29 (`results/llama_vote_trial.json`): 10 right for S and 13 for V.
 
 Check of the vote path: with sampling almost switched off (temperature 0.0001) all 8 answers equalled the greedy one on 6 of 7 problems. On the seventh they split at a word where the two best scores were almost equal
 (26.67 and 26.64).
+
+## Outcome (added after the run; everything above is unchanged)
+
+Run on 2027-01-01 in three sessions, `results/llama_vote_test.json`, `results/llama_vote_verdict.json`.
+
+- **Verdict: the vote helps.** V has 56.6% right and S 43.9%: 12.7 points (95% interval 8.9 to 16.6), only V right on 92 problems, only S on 26, p < 0.000001.
+- **Parts of the gain:** counting +14.3 (12.0 to 16.8), sampling alone -1.2 (-4.5 to 1.8), stopping at 3 alike -0.4 (-1.5 to 0.6).
+- **Times:** 0.64 s for S and 0.76 s for V. S had no draft model.
+- 94 of the 4152 sampled answers reached the limit of 512 tokens.
+
+The direction was expected, the size was not: 5 to 10 points were expected.

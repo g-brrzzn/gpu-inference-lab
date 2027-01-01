@@ -20,7 +20,7 @@ One script per question. Each writes a file of the same name to `results/`, unle
 
 | Script | Question |
 |---|---|
-| `confirm_vote.py`, `arc_test.py`, `protocol3.py`, `h3_run.py`, `h3_close.py`, `h3_close_vote.py` | The six tests with fixed rules |
+| `confirm_vote.py`, `arc_test.py`, `protocol3.py`, `h3_run.py`, `h3_close.py`, `h3_close_vote.py`, `llama_vote.py` | The seven tests with fixed rules |
 | `arc_judge.py`, `protocol3_judge.py`, `h3_judge.py` | The judges of three of them. The others judge themselves |
 | `parallel_votes.py`, `early_vote.py`, `vote_parts.py` | What does a vote gain, and from which step? |
 | `h3_map.py`, `h3_robust.py`, `vote_cost_map.py` | How do the results change with the time limit and the speed? |

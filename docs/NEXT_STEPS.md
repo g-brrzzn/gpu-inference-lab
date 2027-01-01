@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F60 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F61 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -16,7 +16,7 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F60 are the latest results),
 - **H3** (the best choice for a time limit can be predicted): the simple rule is the result on MMLU-Pro. A
   voting 3B beats a 7B that is cut at 5 s (F47), but a 7B asked for its letter just before the limit beats the
   3B by 9.0 points, p = 0.0024 (F48), and is ahead at every limit from 3 to 8 s.
-- **Now:** seven confirmatory tests are finished and the paper has a draft. Next: the plan below.
+- **Now:** eight confirmatory tests are finished and the paper has a draft. Next: the plan below.
 
 ## Plan (2027-01-01, for one card)
 
@@ -29,7 +29,7 @@ elsewhere: repeated runs under other conditions, predictions written down before
 | 1 | **Close the holes of the reports** | done | done: the vote got the same help as the 7B (F56) and the speed tables say what they include, MIT licence |
 | 2 | **Compression: predict, then measure** | done | done: F57, 24 of 26 new data sets within 15% of predictions committed first. Open, optional: the way that compresses float32 values with zero low bytes |
 | 3 | **Repeat the findings about the card** | 2.5 min on each of 3 days | day 1 of 3 done, all parts pass (F59). Run `bench/card_repeat.py` on two more dates, one of them less than 2 hours after a restart ([PROTOCOL8.md](PROTOCOL8.md)) |
-| 4 | **How far do the results on votes reach?** | about 15 min | part 1 done: F58, a map from stored times. Part 2: one frozen test of vote against single answer on Llama-3.2, a family not used for votes so far |
+| 4 | **How far do the results on votes reach?** | done | done: a map from stored times (F58) and a frozen test on Llama-3.2-1B, where a vote gains 12.7 points (F61) |
 | 5 | **INT4 in the engine** | none | done: dropped by the estimate (F60), 1.06x over llama.cpp on the 7B at equal quality and at most 1.32x |
 
 What this cannot replace: whether the compression behaves the same on other Ampere cards or on Ada stays unknown, and the reports have to say so. The scripts are
@@ -47,7 +47,7 @@ programs and services of the slow state (stored locally, `.cache/clock_states/`)
 
 ## State of the files
 
-Everything up to F60 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
+Everything up to F61 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
 `.cache/data/mmlu_pro/` (see [SETUP.md](SETUP.md)).
@@ -121,7 +121,7 @@ precision by block was tested and dropped (F50). Left, in short sessions:
 ## Unused data (keep it that way until a frozen protocol uses it)
 
 - MMLU-Pro test, fixed order of `bench/pilot_vote_7b.py`: positions 588-12003 free.
-- GSM8K test 1050-1318. ARC-Challenge is used up.
+- GSM8K and ARC-Challenge are used up.
 
 ## Working rules that are easy to miss
 
