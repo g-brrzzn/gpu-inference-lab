@@ -97,3 +97,14 @@ baselines that differ from ours. Sources were read on 2026-12-21; arXiv items ma
 - Predicting latency on GPUs not seen before: KernelSight-LM, arXiv 2606.28565; WattGPU,
   arXiv 2607.02391. Hardware-aware search of speculative settings: SpecSearch, arXiv
   2611.22296. None of them chooses between model size, drafts and votes by accuracy.
+- Model size against a time budget, the closest to H3 (read for F45, 2026-12-31):
+  - "An Empirical Study of LLM Reasoning Ability Under Strict Output Length Constraint" (EMNLP
+    2025, main 389): 30 models cut at token budgets that are mapped to latency on an A800; medium
+    sizes win under strict limits and larger ones when they are relaxed. Searched for voting and
+    draft models as arms and for time percentiles: none found.
+  - EdgeReasoning, arXiv 2511.01866: sizes, token budgets and parallel votes on a Jetson AGX Orin,
+    by mean latency, with a latency model checked on held-out questions. No draft models, no vote
+    of a small model against one answer of a larger one at equal time, no percentiles.
+  - Seen in search results only: TimeBill, arXiv 2512.21859 (hard time budgets for one model);
+    arXiv 2509.09864 (latency-aware test-time compute); LMEdge, arXiv 2607.17175 (choice of model
+    and precision per query on edge clusters).

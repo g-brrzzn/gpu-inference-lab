@@ -1497,3 +1497,65 @@ Rules frozen first ([PROTOCOL3.md](PROTOCOL3.md)), 500 unused MMLU-Pro questions
 
 Limits: one model, one task, one seed per answer. The test does not separate voting from sampling
 instead of greedy decoding.
+
+## F45. With a hard limit per question, a rule that looks only at times stays within 2.2 points of the best method on stored data; choosing by mean time loses up to 22
+
+Exploratory, stored runs, no GPU (`bench/h3_map.py`, `results/h3_map.json`). A question without an
+answer at the limit counts as wrong; a vote cut there gives the most common letter among the
+answers already finished. ARC-Challenge: the 500 questions of F37 that all three arms answered.
+MMLU-Pro: the 434 questions of F44 at full clocks in both arms.
+
+Share right by the limit, in %:
+
+| ARC-Challenge | 1.0 s | 1.25 s | 1.5 s | 1.75 s | 2.0 s | 4.0 s |
+|---|---|---|---|---|---|---|
+| 1.5B, one drafted answer | **59.4** | 68.6 | 69.4 | 69.8 | 69.8 | 69.8 |
+| 1.5B, vote | 57.2 | **70.8** | **75.4** | **75.6** | 76.0 | 76.0 |
+| 3B, one drafted answer | 4.8 | 26.0 | 53.4 | 73.2 | **79.6** | **83.2** |
+
+| MMLU-Pro | 5 s | 8 s | 12 s | 15 s | 20 s |
+|---|---|---|---|---|---|
+| 7B, one drafted answer | **35.7** | **53.7** | **55.5** | 55.5 | 55.5 |
+| 7B, vote | 10.1 | 33.4 | 53.2 | **57.6** | **60.4** |
+
+- **A mean time is a poor guide to a hard limit.** The 3B takes 1.47 s on average on ARC, but at
+  1.5 s it has 53.4% right, against 75.4% for the voting 1.5B.
+- **Three rules, most points lost to the best arm over 10 limits (ARC) and 12 (MMLU-Pro):**
+
+| Rule | ARC | MMLU-Pro |
+|---|---|---|
+| Largest model whose drafted answer fits on average | 22.0 | 4.9 |
+| Same, fits on 90% of questions | 6.0 | 4.9 |
+| Same, and it votes if its vote fits on 90% too | **2.2** | **2.1** |
+
+Limits: the rules were compared on the data that suggested them; the losses are for the limits
+looked at only; when each answer of the 7B vote ended is estimated from its length; MMLU-Pro has one
+model only. [PROTOCOL4.md](PROTOCOL4.md) is the draft of a test.
+
+## F46. Pilot on MMLU-Pro: the rule from times alone (F45) does not carry over; at 4-6 s a voting 3B looks at least as good as the 7B
+
+Exploratory (`bench/h3_run.py`, `bench/h3_pilot.py`, `results/h3_pilot*.json`). The 1.5B and 3B ran on
+40 used questions (0-39). The 7B's numbers are its answers of F44 on the 300 questions where neither
+reduced clocks nor other programs slowed it. A hard limit per question, as in F45.
+
+| Share right, % | Mean s | 90% done by | 2 s | 4 s | 5 s | 6 s | 8 s | 12 s | 20 s |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.5B, drafted answer | 2.0 | 3.2 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| 1.5B, vote | 3.4 | 5.5 | 15 | 28 | 30 | 30 | 30 | 30 | 30 |
+| 3B, drafted answer | 2.7 | 4.2 | **20** | 30 | 30 | 33 | 33 | 33 | 33 |
+| 3B, vote | 5.4 | 9.9 | 0 | **35** | **45** | **50** | 53 | 55 | 58 |
+| 7B, drafted answer | 4.8 | 7.3 | 4 | 26 | 38 | **50** | **56** | **56** | 56 |
+| 7B, vote | 11.2 | 18.1 | 0 | 2 | 7 | 11 | 26 | 48 | **61** |
+
+- **The rule of F45 fails here.** At 6 s it picks one answer of the 3B (33%) where the 7B has 50%,
+  because the 7B is done on only 75-80% of questions. On a hard task a larger model that is often late
+  beats a smaller one that is on time.
+- **The 3B's vote is the candidate** at 4-6 s: it can be cut at any moment and still has answers to
+  count.
+- With 40 questions the 3B's numbers carry an error of about 8 points, and the two sets of questions
+  differ. The 3B's vote and the 7B are not told apart at any limit from 4 to 12 s.
+- **Memory.** With its draft and the caches of a vote loaded together the 3B reserved 7.4 GB, and one
+  answer took about twice as long as with the vote left out (4.4 against 1.8 s, one question). One arm
+  per process avoids it.
+- Expected decode times (F45) were 2.5 and 3.5 s for the 3B; 2.7 and 5.4 s were measured in all.
+  Votes on this harder task take longer to reach 3 equal answers.

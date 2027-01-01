@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2026-12-31, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44 is the latest result),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F46 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -13,12 +13,13 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44 is the latest result),
 - **H2** (voting helps the largest model that fits): supported (F44). The 7B vote gains 5.0
   points on 500 MMLU-Pro questions, p = 0.0066, for 2.23x the time. A gain below 3 points is not
   excluded, and much of it is questions where the single answer gave no letter.
-- **H3** (the best choice for a time limit can be predicted): not started.
-- **Now:** protocol 3 is finished and written down. Next: step 6, the design of H3.
+- **H3** (the best choice for a time limit can be predicted): a rule from times alone failed in the
+  pilot (F46). Protocol 4 is a short test of one case, frozen on 2026-12-31.
+- **Now:** protocol 3 is finished and written down. Next: step 6, run protocol 4 (0 of 300 questions done).
 
 ## State of the files
 
-F40-F43 and the frozen protocol 3 are committed on the branch `protocol-3`, not merged into
+Everything up to the frozen protocol 4 is committed on the branch `protocol-3`, not merged into
 `main`. There is no git remote, so the only copy is on this disk.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
@@ -51,18 +52,19 @@ Outcome section in PROTOCOL3.md, F44, CLAIMS.md, ROADMAP.md, RESEARCH_PLAN.md an
 
 ## Step 6: H3 on this GPU
 
-Not designed in detail. Outline:
+[PROTOCOL4.md](PROTOCOL4.md): at 5 s per question, a vote of the 3B against the stored answers of the 7B.
+Runner, pilot and judge are done.
 
-1. List the configurations: 1.5B, 3B and 7B, each with one drafted answer or a stopped vote.
-2. Predict the time of each from H1. The constants of F39 are for the engine with INT8 weights;
-   the 7B runs in llama.cpp at 4 bits and needs its own.
-3. Take accuracy per model from a small set of used questions.
-4. For several time limits, write down the predicted best choice and commit it.
-5. Run on questions or a task not used before.
-6. Compare with the simple rule: the largest model that fits the memory and the time limit,
-   answering once with a draft. If the prediction only repeats that rule, the rule is the result.
+1. Rules frozen on 2026-12-31: do not change the arms, rules, runner or judge.
+2. Two sessions of about 14 minutes of GPU, plus about 2 minutes of loading each:
 
-Known risk: on ARC-Challenge the simple rule loses only for limits between about 1.05 and 1.47 s.
+```powershell
+.venv\Scripts\python.exe bench\h3_run.py --model 3b --arm V --set test --minutes 14
+```
+
+3. Judge once (`bench/h3_judge.py`, no GPU) and write it down. Do not compute accuracy before.
+
+Tests are kept short: reuse stored answers and compute the sample size first.
 
 ## Step 7: the paper
 

@@ -244,3 +244,7 @@ Short dated entries: what was done, what was learned, what is next.
   gave no letter. MMLU-Pro is unused from position 588. `server()` in `bench/speed_7b.py` goes on
   after about 2 minutes even if the model is not loaded, and the first request then fails: rerun.
   Next: design H3 (docs/NEXT_STEPS.md, step 6).
+- 2026-12-31: H3: a rule from times alone looked good on stored runs (F45) and failed in the pilot
+  (F46). Protocol 4 is frozen: 3B vote against the 7B at 5 s, about 27 minutes of GPU. Keep tests
+  short: reuse stored answers and compute the sample size first. Never load the 3B with its draft and
+  a vote in one process: it does not fit next to the desktop.

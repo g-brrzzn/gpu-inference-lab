@@ -133,6 +133,9 @@ Targets come from F8/F9 ("Current hypothesis" in FINDINGS.md).
 - [x] Protocol 3 rehearsed with the clocks left to the driver (F43): the vote takes 2.4x the time
 - [x] Freeze protocol 3
 - [x] Protocol 3 on unused MMLU-Pro questions: the 7B vote gains 5.0 points for 2.23x the time (F44)
+- [x] Map of methods by time limit from stored runs, and a rule from times alone (F45)
+- [x] Pilot of H3: that rule fails on MMLU-Pro (F46)
+- [x] Protocol 4 frozen, short form: 3B vote against the 7B at 5 s (docs/PROTOCOL4.md)
 - [ ] H3 on this GPU, against the simple rule "largest model that fits, with a draft"
 - [ ] Next steps in order, with the condition that ends each: docs/RESEARCH_PLAN.md
 - [ ] Does voting on the largest model that fits beat that model answering once? The case

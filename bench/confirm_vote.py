@@ -35,12 +35,14 @@ N, AGREE, CHECK_V, CHECK_S = 8, 3, 16, 4
 
 
 class Runner:
-    def __init__(self, model: str, suffix: str = SUFFIX, extract=extract, vote_arm: bool = True):
+    def __init__(self, model: str, suffix: str = SUFFIX, extract=extract, vote_arm: bool = True,
+                 max_ctx: int = 1024, max_new: int = MAX_NEW, single_arm: bool = True):
+        self.max_new = max_new
         self.suffix, self.extract = suffix, extract
         self.tok = AutoTokenizer.from_pretrained(model_dir(model))
         self.eos = self.tok.eos_token_id
-        self.t = Qwen2Engine(model_dir(model), max_ctx=1024, backend="triton", weights="int8")
-        self.d = Qwen2Engine(model_dir(DRAFT), max_ctx=1024, backend="triton", weights="int8")
+        self.t = Qwen2Engine(model_dir(model), max_ctx=max_ctx, backend="triton", weights="int8")
+        self.d = Qwen2Engine(model_dir(DRAFT), max_ctx=max_ctx, backend="triton", weights="int8") if single_arm else None
         self.spec: dict[int, SpecDecoder] = {}
         self.sampler = ParallelSampler(self.t, N, 0.7, draft=1, stop_ids=(self.eos,)) if vote_arm else None
 
@@ -60,13 +62,13 @@ class Runner:
         torch.cuda.synchronize()
         t1 = time.perf_counter()
         seen, cut = 0, None
-        while cut is None and seen < MAX_NEW:
+        while cut is None and seen < self.max_new:
             for _ in range(CHECK_S):
                 sd.graph.replay()
             row = self.t.out_tokens[L:int(self.t.pos)].tolist()
             cut = next((j for j in range(seen, len(row)) if row[j] == self.eos), None)
             seen = len(row)
-        row = row[:MAX_NEW] if cut is None else row[:cut + 1]
+        row = row[:self.max_new] if cut is None else row[:cut + 1]
         ans = self.extract(self.tok.decode(row))
         t2 = time.perf_counter()
         return {"answer": ans, "s": t2 - t0, "prefill_s": t1 - t0, "tokens": len(row),
@@ -90,7 +92,7 @@ class Runner:
         self.sampler.start(prompt)
         torch.cuda.synchronize()
         t1 = time.perf_counter()
-        seqs, steps = self.sampler.run(MAX_NEW, [self.eos], CHECK_V, stop_when=agreed)
+        seqs, steps = self.sampler.run(self.max_new, [self.eos], CHECK_V, stop_when=agreed)
         if agreed({}):
             ans = Counter(a for a in answers.values() if a is not None).most_common(1)[0][0]
             fired = True

@@ -42,6 +42,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 |---|---|
 | Qwen2.5-7B Q4_K_M answering once is 3-5 points above the votes | 100 problems cannot resolve it (F34) |
 | When 3 of 8 answers do not agree, the answer is usually wrong (right 21% of the time) | 28 problems (F35); needs its own test as a confidence signal |
+| Under a hard limit of 4-6 s on MMLU-Pro, a voting 3B is at least as good as the 7B answering once | F46, 40 questions for the 3B; needs protocol 4 |
 | The 7B vote gains mostly where the single answer gives no letter | Counted after the verdict of F44: 2.4 points where both gave one, p = 0.21. Needs a test with a longer token limit |
 | A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |
 
@@ -49,6 +50,7 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 
 | Idea | Why |
 |---|---|
+| Choosing the model for a hard time limit from the 90th percentile of the times alone | Good on the data that suggested it (F45), up to about 20 points worse than the best method in the next pilot (F46) |
 | Voting takes the time of one answer | True only against plain decoding (F32); 1.43x against a sped-up answer (F35) |
 | A voting 1.5B is as good as a 3B with a draft model | 6.6 points worse on ARC-Challenge (F37); F35's near tie was on 250 arithmetic problems |
 | A megakernel for the whole step | Bounded at 4-7% (F22, F24) |

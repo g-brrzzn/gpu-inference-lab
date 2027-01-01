@@ -89,6 +89,10 @@ Steps 1 and 2 come first because they cost no GPU time and can end the idea.
 - **Step 3, done 2026-12-31 (F44).** H2 is supported: the 7B vote gains 5.0 points (95% interval
   1.6-8.4, p = 0.0066) at 2.23x the time. The interval reaches below 3 points, so the size named
   in H2 is not proven. Next: step 4, H3.
+- **Step 4, drafted 2026-12-31** ([PROTOCOL4.md](PROTOCOL4.md)). The limit is read as a hard cut per
+  question. A rule from times alone looked good on stored runs (F45) and failed in the pilot (F46). The
+  protocol now asks one short question: does a voting 3B beat the 7B at 5 s, where the simple rule
+  picks the 7B?
 - **Open for H1:** repeat the 3B steps at 1 and 2 answers, the two worst cells of F39.
 
 ## Rules kept from now on
