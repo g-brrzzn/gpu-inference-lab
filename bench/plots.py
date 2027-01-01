@@ -1,13 +1,14 @@
-"""Figures for docs/STUDY.md and docs/PAPER.md, drawn from the results/*.json files (no numbers typed in).
+"""Figures for README.md, docs/STUDY.md and docs/PAPER.md, drawn from the results/*.json files (no numbers typed in).
 
 Writes docs/figures/*.svg. Static images, light surface; categorical slots and text
 inks from the reference palette of the dataviz method (validated adjacent pairs).
-Usage: python bench/plots.py [figure, e.g. deadline]
+Usage: python bench/plots.py [figures, e.g. deadline tests]
 """
 
 from __future__ import annotations
 
 import json
+import random
 import statistics as st
 import sys
 from collections import Counter, defaultdict
@@ -230,7 +231,7 @@ def right_by(rows, t):
 
 
 def fig_deadline():
-    """Share right against a hard limit per question (F45, F47). Color: model; dashes: vote."""
+    """Share right against a hard limit per question (F45, F47, F48). Color: model; dashes: vote; points: asked in time."""
     arc = {k: {r["i"]: r for r in load(f"arc_test_{k}.json")["rows"]} for k in "ABC"}
     both = sorted(arc["C"])
     vote3 = {r["i"]: r for r in load("h3_test_3b_V.json")["rows"]}
@@ -258,6 +259,9 @@ def fig_deadline():
         ax.set_ylim(0, 90)
         ax.set_xlabel("time limit per question (s)")
         ax.set_title(title, fontsize=10, loc="left")
+    asked = {float(t): r["right_B"] for t, r in load("h3_close_verdict.json").items() if t != "verdict"}
+    axes[1].plot(list(asked), list(asked.values()), ":", color=THIRD, linewidth=1.5, marker="o", markersize=6, markeredgecolor="white")
+    axes[1].annotate("7B, asked for its\nanswer in time", (8, asked[8.0]), xytext=(2, 10), textcoords="offset points", ha="left", va="bottom", fontsize=8.5, color=TEXT)
     axes[1].axvline(5, color=TEXT2, linewidth=1)
     axes[1].annotate("tested limit, 5 s", (5, 82), xytext=(5, 0), textcoords="offset points", fontsize=8.5, color=TEXT2)
     axes[0].set_ylabel("answered right within the limit (%)")
@@ -265,9 +269,103 @@ def fig_deadline():
     save(fig, "deadline.svg")
 
 
+def fig_tests():
+    """Accuracy gaps of the five tests with fixed rules (F35, F37, F44, F47, F48), with 95% intervals."""
+    rows = load("confirm_vote_qwen2.5-1.5b.json")["rows"]
+    d = [(r["V"]["answer"] == r["gold"]) - (r["S"]["answer"] == r["gold"]) for r in rows]
+    rng = random.Random(0)
+    boot = sorted(100 * sum(rng.choices(d, k=len(d))) / len(d) for _ in range(4000))
+    arc, p3, h3, close = (load(f) for f in ("arc_verdict_test.json", "protocol3_verdict_test.json", "h3_verdict.json", "h3_close_verdict.json"))
+    c, a, r5 = arc["A_vs_C"], arc["A_vs_B"], close["5.0"]
+    items = [("1.5B: vote or one answer", "GSM8K, 250 questions, 1.43x the time", 100 * sum(d) / len(d), (boot[100], boot[3899])),
+             ("1.5B: vote or one answer", "ARC-Challenge, 500 questions, 1.28x the time", 100 * c["gap"], [100 * x for x in c["gap_ci95"]]),
+             ("7B: vote or one answer", "MMLU-Pro, 500 questions, 2.23x the time", p3["gap_points"], p3["gap_95"]),
+             ("Voting 1.5B or 3B", "ARC-Challenge, 1172 questions, 0.71x the time", 100 * a["gap"], [100 * x for x in a["gap_ci95"]]),
+             ("Voting 3B or 7B, cut at 5 s", "MMLU-Pro, 300 questions", h3["gap_points"], h3["gap_95"]),
+             ("Voting 3B or 7B, asked before 5 s", "MMLU-Pro, 300 questions", r5["gap_points"], r5["gap_95"])]
+    fig, ax = plt.subplots(figsize=(8.2, 3.9))
+    for y, (name, note, gap, (lo, hi)) in enumerate(items):
+        color = ENGINE if gap > 0 else LLAMA
+        ax.plot([lo, hi], [y, y], color=color, linewidth=2)
+        ax.plot(gap, y, "o", color=color, markersize=9, markeredgecolor="white", markeredgewidth=1.5)
+        ax.annotate(f"{gap:+.1f}", (gap, y), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=9, color=TEXT)
+        ax.text(-0.02, y - 0.13, name, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.5, color=TEXT)
+        ax.text(-0.02, y + 0.22, note, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8, color=TEXT2)
+    ax.axvline(0, color=TEXT2, linewidth=1)
+    ax.set_ylim(len(items) - 0.5, -0.7)
+    ax.set_xlim(-18, 18)
+    ax.set_yticks([])
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("gap in points, with 95% interval")
+    ax.text(0.25, 1.02, "the other side is better", transform=ax.transAxes, ha="center", fontsize=9, color=TEXT2)
+    ax.text(0.75, 1.02, "the vote is better", transform=ax.transAxes, ha="center", fontsize=9, color=TEXT2)
+    save(fig, "tests.svg")
+
+
+def fig_compression():
+    """Reading speed of compressible memory by kind of data (F49), and gains of unchanged kernels (F53)."""
+    data = {r["data"]: r for r in load("compress_probe.json")["rows"]}
+    kinds = [("zeros", "zeros"), ("one constant", "one constant"), ("90% zero words", "90% zero words"), ("75% zero words", "75% zero words"),
+             ("8-bit integers in 32-bit words", "8-bit integers\nin 32-bit words"), ("real weights, INT8 in bytes", "model weights,\nINT8"), ("random words", "random")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 4.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    for y, (key, _) in enumerate(kinds):
+        for k, (way, color, label) in enumerate([("gpu copy", ENGINE, "written by a copy"), ("kernel", LLAMA, "written by a kernel")]):
+            v = data[key][way]
+            a1.barh(y + (k - 0.5) * 0.36, v, height=0.32, color=color, label=label if y == 0 else None)
+            if way == "gpu copy":
+                a1.text(v + 40, y - 0.18, f"{v}", va="center", fontsize=8.5, color=TEXT)
+    a1.axvline(data["random words"]["normal"], color=TEXT2, linewidth=1, linestyle="--")
+    a1.set_yticks(range(len(kinds)), [n for _, n in kinds], color=TEXT)
+    a1.invert_yaxis()
+    a1.set_xlim(0, 4000)
+    a1.set_xlabel("GB/s read (dashed line: normal memory)")
+    a1.grid(axis="y", visible=False)
+    a1.legend(frameon=False, fontsize=8.5, loc="lower right")
+    a1.set_title("Reading speed by kind of data", fontsize=10, loc="left")
+    use = load("compress_use.json")["rows"]
+
+    def gain(program, **want):
+        return next(r["gain"]["compressible"] for r in use if r["program"] == program and all(r[k] == v for k, v in want.items()))
+    cases = [("sorted ids, mean gap 2", gain("scan", mean_gap=2)), ("sorted ids, mean gap 120", gain("scan", mean_gap=120)),
+             ("sorted ids, mean gap 1000", gain("scan", mean_gap=1000)), ("sparse matrix, values one", gain("rows", window=1000, values="ones")),
+             ("sparse matrix, random values", gain("rows", window=1000, values="random")), ("same matrix, cuSPARSE", gain("library", window=1000, values="random"))]
+    for y, (_, v) in enumerate(cases):
+        a2.barh(y, v - 1, left=1, height=0.5, color=ENGINE)
+        a2.text(v + 0.03, y, f"{v:.2f}x", va="center", fontsize=8.5, color=TEXT)
+    a2.set_yticks(range(len(cases)), [n for n, _ in cases], color=TEXT)
+    a2.invert_yaxis()
+    a2.set_xlim(1, 2.7)
+    a2.set_xlabel("speed against normal memory (x)")
+    a2.grid(axis="y", visible=False)
+    a2.set_title("Gain of unchanged programs", fontsize=10, loc="left")
+    fig.tight_layout(w_pad=2)
+    save(fig, "compression.svg")
+
+
+def fig_clocks():
+    """Time per token of request after request while a new CUDA context is created every 4 s, off and on twice (F51)."""
+    phases = [e for e in load("clock_states.json") if e.get("remedy") == "renew" or (e.get("remedy") == "none" and e["when"].endswith("10:59"))]
+    fig, ax = plt.subplots(figsize=(8.6, 3.1))
+    n = 0
+    for e in phases:
+        ms = [r["ms"] for r in e["rows"]]
+        if e["on"]:
+            ax.axvspan(n - 0.5, n + len(ms) - 0.5, color=ENGINE, alpha=0.1, linewidth=0)
+        ax.text(n + len(ms) / 2 - 0.5, 20.3, "remedy on" if e["on"] else "off", ha="center", fontsize=9, color=TEXT2)
+        ax.plot(range(n, n + len(ms)), ms, "o", color=ENGINE if e["on"] else LLAMA, markersize=6.5, markeredgecolor="white")
+        n += len(ms)
+    ax.set_xlim(-0.5, n - 0.5)
+    ax.set_ylim(0, 22)
+    ax.set_xlabel("request, in order")
+    ax.set_ylabel("ms per token")
+    ax.grid(axis="x", visible=False)
+    save(fig, "clocks.svg")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    figures = (fig_speedup, fig_long_context, fig_breakdown, fig_persistent, fig_roofline, fig_votes, fig_deadline)
+    figures = (fig_speedup, fig_long_context, fig_breakdown, fig_persistent, fig_roofline, fig_votes, fig_deadline, fig_tests, fig_compression, fig_clocks)
     for fig in figures:
-        if not sys.argv[1:] or fig.__name__ == f"fig_{sys.argv[1]}":
+        if not sys.argv[1:] or fig.__name__[4:] in sys.argv[1:]:
             fig()

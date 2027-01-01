@@ -28,14 +28,14 @@ In this order. GPU time in all: about 15 minutes, in sessions of 5 or less.
 | B | Defects of F42 in the current llama-server | done: both are still there, causes found (F54). Their bug form forbids pasted text from language models, so the reports have to be written by hand from F54 |
 | C | Report on this card | draft: [CARD.md](CARD.md) |
 | D | The five tests as a technical report | draft rewritten: [PAPER.md](PAPER.md) |
-| E | Publish | open: needs a licence, author names and a remote repository |
+| E | Publish | private repository on GitHub since 2027-01-01, README written as an article. Open: a licence, author names, making it public |
 
 When the slow clocks come back (F51): one minute of `bench/clock_states.py`, before anything else.
 
 ## State of the files
 
-Everything up to F51 is committed on the branch `protocol-3`, not merged into
-`main`. There is no git remote, so the only copy is on this disk.
+Everything up to F54 is committed on the branch `protocol-3`, not merged into
+`main`. Both branches are on GitHub, in a private repository.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
 `.cache/data/mmlu_pro/` (see [SETUP.md](SETUP.md)).

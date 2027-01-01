@@ -123,7 +123,7 @@ answers already finished.
 
 ![Share of questions answered right within a time limit](figures/deadline.svg)
 
-*Share of questions answered right within the limit. Colors: model. Dashed: vote. For the 7B's vote, the time at
+*Share of questions answered right within the limit. Colors: model. Dashed: vote. Points: the 7B asked for its answer just before the limit (section 5.5). For the 7B's vote, the time at
 which each answer ended is estimated from its length.*
 
 On ARC-Challenge at 1.5 s, the 3B has 53.4% right and the voting 1.5B 75.4%, on the same 500 questions, although the 3B needs 1.47 s
