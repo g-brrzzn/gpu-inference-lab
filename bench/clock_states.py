@@ -15,7 +15,9 @@ reasons the driver gives, every 0.2 s. Conditions, each in its own server:
   tool     scripts/keep_clocks.py runs beside the server (a process of its own, no PyTorch)
   qos      Windows is told not to throttle the server process (SetProcessInformation, no administrator rights)
 
-Usage: python bench/clock_states.py [--conditions draft,plain,vote] [--seconds 20]
+--after-idle waits until nobody has used the keyboard or mouse for that many seconds (one hour at most), then starts.
+
+Usage: python bench/clock_states.py [--conditions draft,plain,vote] [--seconds 20] [--after-idle 180]
        python bench/clock_states.py --remedies context,light,tight,window,qos --conditions draft --seconds 8
 Writes results/clock_states.json (appends one entry per run).
 """
@@ -37,13 +39,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bench.speed_7b import DRAFT, post, server  # noqa: E402
 from engine.models import ROOT  # noqa: E402
 
-FIELDS = "pstate,clocks.mem,clocks.gr,power.draw,utilization.gpu,utilization.memory,temperature.gpu,clocks_event_reasons.active"
+FIELDS = "pstate,clocks.mem,clocks.gr,power.draw,utilization.gpu,utilization.memory,temperature.gpu,clocks_event_reasons.active,utilization.decoder"
 SERVER = {"plain": ["-c", "2048", "-np", "1"],
           "draft": ["-c", "2048", "-np", "1", "--spec-type", "draft-simple", "-md", str(DRAFT), "-ngld", "99", "--spec-draft-n-max", "4"],
           "vote": ["-c", "16384", "-np", "8", "--backend-sampling"]}
 PROMPT = ("<|im_start|>user\nExplain in detail how a refrigerator works, step by step, with the physics of each part."
           "<|im_end|>\n<|im_start|>assistant\n")
 OUT = ROOT / "results" / "clock_states.json"
+
+
+def seconds_without_input():
+    """Seconds since the keyboard or mouse was last used."""
+    class Info(ctypes.Structure):
+        _fields_ = [("size", ctypes.c_uint), ("tick", ctypes.c_uint)]
+    i = Info(8, 0)
+    ctypes.windll.user32.GetLastInputInfo(ctypes.byref(i))
+    return ((ctypes.windll.kernel32.GetTickCount() - i.tick) & 0xFFFFFFFF) / 1000
 
 
 class Log:
@@ -55,15 +66,16 @@ class Log:
 
     def read(self):
         for line in self.proc.stdout:
-            p, mem, core, power, use, use_mem, temp, why = (x.strip() for x in line.split(","))
-            self.rows.append((time.perf_counter(), p, int(mem), int(core), float(power), int(use), int(use_mem), int(temp), why))
+            p, mem, core, power, use, use_mem, temp, why, video = (x.strip() for x in line.split(","))
+            self.rows.append((time.perf_counter(), p, int(mem), int(core), float(power), int(use), int(use_mem), int(temp), why, int(video), seconds_without_input()))
 
     def span(self, t0, t1):
         r = [x for x in list(self.rows) if t0 + 0.3 <= x[0] <= t1]
         if not r:
             return {}
         mid = [round(statistics.median(x[j] for x in r)) for j in range(2, 8)]
-        return {**dict(zip(("mem", "core", "power", "use", "use_mem", "temp"), mid)), "pstates": sorted({x[1] for x in r}), "reasons": sorted({x[8] for x in r})}
+        return {**dict(zip(("mem", "core", "power", "use", "use_mem", "temp"), mid)), "pstates": sorted({x[1] for x in r}), "reasons": sorted({x[8] for x in r}),
+                "video_decoder": max(x[9] for x in r), "no_input_s": round(r[-1][10])}
 
 
 def request(condition, n=200):
@@ -188,10 +200,16 @@ def main():
     ap.add_argument("--conditions", default="draft,plain,vote")
     ap.add_argument("--seconds", type=float, default=20)
     ap.add_argument("--remedies")
+    ap.add_argument("--after-idle", type=float, default=0)
     ap.add_argument("--helper", action="store_true")
     args = ap.parse_args()
     if args.helper:
         return helper()
+    give_up = time.perf_counter() + 3600
+    while seconds_without_input() < args.after_idle:
+        if time.perf_counter() > give_up:
+            sys.exit("the PC was in use for an hour; nothing was measured")
+        time.sleep(5)
     log = Log()
     try:
         if args.remedies:

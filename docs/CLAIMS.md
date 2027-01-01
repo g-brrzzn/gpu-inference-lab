@@ -44,7 +44,8 @@ Everything holds for one GPU (RTX 3070 Ti, Windows) and models of 0.5-7B.
 |---|---|
 | Qwen2.5-7B Q4_K_M answering once is 3-5 points above the votes | 100 problems cannot resolve it (F34) |
 | When 3 of 8 answers do not agree, the answer is usually wrong (right 21% of the time) | 28 problems (F35); needs its own test as a confidence signal |
-| Creating a CUDA context every few seconds keeps the card at full clocks under llama-server: 1.46x for a drafted 7B answer, 1.6-1.7x for a vote | F51, switched off and on twice per setting, one machine and driver |
+| Creating a CUDA context every few seconds keeps the card at full clocks under llama-server: 1.46x for a drafted 7B answer, 1.6-1.7x for a vote | F51, switched off and on twice per setting, one machine and driver; only while the machine is in its slow state, whose cause is unknown |
+| Memory compression on this card: blocks of 128 bytes, a base plus offsets of up to about 12 bits per 32-bit word | F52, inferred from reading speed |
 | Compressible memory reads up to 6x faster on this card, if the data are written by a copy and not by a kernel | F49, two kernels tried; cause unknown |
 | The 7B vote gains mostly where the single answer gives no letter | Counted after the verdict of F44: 2.4 points where both gave one, p = 0.21. Needs a test with a longer token limit |
 | A split vote marks a likely wrong answer: 64% right against 89% for unanimous ones | AUC 0.72 on ARC (F38), found after the fact |

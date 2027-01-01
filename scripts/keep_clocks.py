@@ -1,7 +1,7 @@
 """Keeps an NVIDIA GPU at full clocks while it works, without administrator rights (Windows, see F51 in docs/FINDINGS.md).
 
-Under llama-server the driver can take a busy GPU for idle and drop it to P3 (memory at 5001 instead of 9251 MHz on an
-RTX 3070 Ti), which makes answers 1.5x slower. Creating a CUDA context brings the full clocks back for about 10 s. This
+At times, for reasons not known, the driver drops a GPU that is busy with llama-server to P3 (memory at 5001 instead of
+9251 MHz on an RTX 3070 Ti), which makes answers 1.5x slower. Creating a CUDA context brings the full clocks back for about 10 s. This
 program looks at the GPU twice a second and, when it is in use and its memory clock has dropped, creates a context and
 destroys it at once. An idle card can still rest, and a card at full clocks is left alone (each context costs
 the running program about 0.1 s). At full clocks the card draws more power and gets hotter. It needs only Python and

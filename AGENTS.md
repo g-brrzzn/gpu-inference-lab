@@ -265,5 +265,7 @@ Short dated entries: what was done, what was learned, what is next.
   written by a copy or memset; weights as they are do not compress. Next: docs/NEXT_STEPS.md, step 8.
 - 2027-01-01: Precision by block through compressible memory dropped (F50). Next candidate: cause and remedy of the reduced
   clocks (F43), docs/NEXT_STEPS.md, step 8.
-- 2027-01-01: F51: under llama-server the driver reports a busy card as idle and drops to P3. A new CUDA context restores full
+- 2027-01-01: F51: at times the card drops to P3 under llama-server. A new CUDA context restores full
   clocks for about 10 s. Run `scripts/keep_clocks.py` beside llama-server for 1.5-1.7x speed, not during runs of a frozen protocol.
+- 2027-01-01: F51 corrected: the slow clocks belong to a state of the machine (cores mostly at 1770 MHz or less), which ended by itself. F52: rules of the
+  memory compression. Two findings specific to this card are worth finishing before looking for more.

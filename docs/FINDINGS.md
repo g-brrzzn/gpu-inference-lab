@@ -1671,12 +1671,13 @@ All 4 bits: 18.53 and 11.97; all 8 bits: 14.88 and 9.90; FP16: 14.87 and 9.90.
 - **By-product:** 1% of the blocks hold 63% (0.5B) and 69% (1.5B) of the estimated gain. So few blocks need no compression: a short list would do.
   That a few weights matter much more than the rest is known.
 
-## F51. The driver takes a GPU busy with llama-server for idle and slows it down; creating a CUDA context brings full clocks back for about 10 s, and repeating that makes answers 1.5-1.7x faster
+## F51. At times the driver slows down a GPU that is busy with llama-server; creating a CUDA context brings full clocks back for about 10 s, and repeating that makes answers 1.5-1.7x faster
 
 `bench/clock_states.py`, `results/clock_states.json`, `scripts/keep_clocks.py`. Qwen2.5-7B Q4_K_M, llama.cpp b13554, RTX 3070 Ti,
 Windows 11, driver 610.88, 2027-01-01. The same request again and again, clocks read every 0.2 s.
 
-**What happens (F43 explained in part).** At reduced clocks the driver gives the reason `GpuIdle` (0x1), while it reports 75-96% use.
+**What happens.** At reduced clocks the driver gives the reason `GpuIdle` (0x1), while it reports 75-96% use. That does not explain the
+slowdown: the same reason was later seen at full clocks too (below).
 A server starts at full clocks (P2, 9251 MHz) and falls to P3 (5001 MHz) after one to five requests.
 
 **What does not help**, each switched off and on twice beside the drafted answer:
@@ -1704,7 +1705,50 @@ the vote took 13.4 ms per step instead of about 23 (**1.7x**), but one plain ans
 - **Cost:** the card works harder. In the vote it drew about 270 W instead of 115 and reached 83 degrees instead of 60 with the first version,
   73 with the second in shorter runs.
 - **Plain answers** moved between both states by themselves, for reasons not found.
-- **Not known:** why the driver sees an idle card, why a new context changes its mind, and whether other cards, drivers or systems
+- **Not known:** why the clocks fall, why a new context raises them, and whether other cards, drivers or systems
   behave the same. The results of F44-F48 are not affected: clocks were stored, and times compared at equal clocks.
 - **New, as far as found:** the slowdown is a known complaint (llama.cpp issue 17880), with other workarounds. Neither the `GpuIdle` reason nor
   the effect of a new context was found in three searches.
+
+**Added to F51 later on 2027-01-01: the slowdown belongs to a state of the machine, not to llama-server alone.** About 10 minutes after the
+last slow run, with nothing changed on purpose, the same server stayed at full clocks (`bench/clock_cause.py`, `bench/idle_map.py`,
+`results/clock_cause_*.json`, `results/idle_map.json`):
+
+- Four servers of 24 s each, two of them from a copy of the file under another name: no drop, 8.7-9.6 ms per token. The name was not
+  tested in the slow state.
+- Artificial loads (kernels of 0.2, 2 and 10 ms, filling 100, 90, 75 or 50% of the time, 16 s each), alone or beside a silent server: no
+  drop. These also ran in the good state, so they say nothing about the slow one.
+- **The two states differ in the core clock too.** In the slow period the cores stayed at 1770 MHz or less in 126 of the 147 requests
+  that ran at full memory clock (at most 1890 in the others). In the good state they reach 1905-1920 MHz. 1770 MHz is the boost clock in the card's data sheet.
+- So answers are slower in the slow state even with the remedy: 11.6 ms per token against 8.7.
+- **Not the cause, tested in the good state:** a 1080p video in a browser (decoder in use, two runs of 24 s) and a 3D drawing in a browser
+  (one run). The clocks stayed full. The 3D drawing made answers slower (about 14-16 ms) by sharing the card. A PC that nobody had touched
+  for almost 4 minutes (one run): full clocks as well, 10 ms per token.
+- **The `GpuIdle` reason is no proof.** In that last run the driver gave it all through 11 of 12 requests, at 1920 MHz and about 70% use.
+- What switches the state is not known. The power plan was "Balanced". `bench/clock_states.py` now also stores the
+  time without keyboard or mouse input and the use of the video decoder, to compare when the state comes back.
+
+## F52. Rules of the memory compression on the RTX 3070 Ti: blocks of 128 bytes, a base plus small offsets, and one kernel write undoes about 256 bytes
+
+`bench/compress_rules.py`, `results/compress_rules.json`, 256 MiB, data written by a GPU copy, one run of 10 readings per row. Incompressible data
+read at 558 GB/s, zeros at 3262.
+
+- **Blocks of 128 bytes.** Zero and random data in turns read at normal speed in runs of 32 or 64 bytes (547 and 548), and faster from 128
+  bytes on (768, then 872-955).
+- **A base plus offsets.** Words of 32 bits that share a random base over 128 bytes compress if their offsets are small:
+
+| Random bits per 32-bit word | 4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|
+| GB/s, one base per 128 bytes | 1351 | 930 | 892 | 559 | 558 |
+| GB/s, one base per 32 bytes | 892 | 554 | 552 | 554 | 555 |
+
+- **Three speeds** appear: about 1.6-1.7x, 2.4-2.6x and, for zeros, 6x. The steps suggest fixed compressed sizes.
+- **The position of the bits matters little:** 8 random bits at the top of each word compress like 8 at the bottom (938 and 946), 12 at the
+  top do not (547).
+- **A kernel write undoes it locally.** After one word in every 256 bytes is overwritten by a kernel the speed is 906, in every 128 bytes
+  534, in every 64 KB 3409: a write costs the compression of about its 256 bytes, not of the buffer.
+
+**What it means.** Data gain if they are written once and read often, and neighbouring 32-bit words are close in value: sorted
+indices, counters, positions, sparse data in blocks. Quantized weights are none of these (F49). NVIDIA's documents say only that the hardware picks
+"between several possible compression algorithms"; no source with these rules was found. Limits: one card, the rules are inferred from
+speed alone, offsets near the limit (13-15 bits, 64-bit words) were not tried.

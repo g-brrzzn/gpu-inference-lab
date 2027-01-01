@@ -1,0 +1,70 @@
+[
+ {
+  "where": "alone",
+  "work_ms": 0.2,
+  "duty": 100,
+  "fell_after_s": null,
+  "kernels_per_s": 4592,
+  "end": {
+   "mem": 9251.0,
+   "core": 1920.0,
+   "power": 238.38,
+   "use": 99.0,
+   "use_mem": 100.0
+  },
+  "reasons": [
+   "0x0000000000000001"
+  ]
+ },
+ {
+  "where": "alone",
+  "work_ms": 0.2,
+  "duty": 50,
+  "fell_after_s": null,
+  "kernels_per_s": 1946,
+  "end": {
+   "mem": 9251.0,
+   "core": 1920.0,
+   "power": 155.9,
+   "use": 40.0,
+   "use_mem": 46.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "where": "beside a silent server",
+  "work_ms": 0.2,
+  "duty": 100,
+  "fell_after_s": null,
+  "kernels_per_s": 4746,
+  "end": {
+   "mem": 9251.0,
+   "core": 1920.0,
+   "power": 243.89,
+   "use": 100.0,
+   "use_mem": 100.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "where": "beside a silent server",
+  "work_ms": 0.2,
+  "duty": 50,
+  "fell_after_s": null,
+  "kernels_per_s": 2160,
+  "end": {
+   "mem": 9251.0,
+   "core": 1920.0,
+   "power": 164.385,
+   "use": 45.5,
+   "use_mem": 54.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ }
+]

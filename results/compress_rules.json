@@ -1,0 +1,195 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3070 Ti",
+ "rows": [
+  {
+   "test": "random",
+   "x": 0,
+   "GBps": 558
+  },
+  {
+   "test": "zeros",
+   "x": 0,
+   "GBps": 3262
+  },
+  {
+   "test": "run",
+   "x": 32,
+   "GBps": 547
+  },
+  {
+   "test": "run",
+   "x": 64,
+   "GBps": 548
+  },
+  {
+   "test": "run",
+   "x": 128,
+   "GBps": 768
+  },
+  {
+   "test": "run",
+   "x": 256,
+   "GBps": 872
+  },
+  {
+   "test": "run",
+   "x": 512,
+   "GBps": 955
+  },
+  {
+   "test": "run",
+   "x": 1024,
+   "GBps": 932
+  },
+  {
+   "test": "run",
+   "x": 4096,
+   "GBps": 940
+  },
+  {
+   "test": "values, one base per 32 bytes",
+   "x": 4,
+   "GBps": 892
+  },
+  {
+   "test": "values, one base per 32 bytes",
+   "x": 8,
+   "GBps": 554
+  },
+  {
+   "test": "values, one base per 32 bytes",
+   "x": 12,
+   "GBps": 552
+  },
+  {
+   "test": "values, one base per 32 bytes",
+   "x": 16,
+   "GBps": 554
+  },
+  {
+   "test": "values, one base per 32 bytes",
+   "x": 20,
+   "GBps": 555
+  },
+  {
+   "test": "values, one base per 128 bytes",
+   "x": 4,
+   "GBps": 1351
+  },
+  {
+   "test": "values, one base per 128 bytes",
+   "x": 8,
+   "GBps": 930
+  },
+  {
+   "test": "values, one base per 128 bytes",
+   "x": 12,
+   "GBps": 892
+  },
+  {
+   "test": "values, one base per 128 bytes",
+   "x": 16,
+   "GBps": 559
+  },
+  {
+   "test": "values, one base per 128 bytes",
+   "x": 20,
+   "GBps": 558
+  },
+  {
+   "test": "values, one base per 256 bytes",
+   "x": 4,
+   "GBps": 1406
+  },
+  {
+   "test": "values, one base per 256 bytes",
+   "x": 8,
+   "GBps": 877
+  },
+  {
+   "test": "values, one base per 256 bytes",
+   "x": 12,
+   "GBps": 878
+  },
+  {
+   "test": "values, one base per 256 bytes",
+   "x": 16,
+   "GBps": 539
+  },
+  {
+   "test": "values, one base per 256 bytes",
+   "x": 20,
+   "GBps": 555
+  },
+  {
+   "test": "place, bottom bits",
+   "x": 4,
+   "GBps": 1477
+  },
+  {
+   "test": "place, top bits",
+   "x": 4,
+   "GBps": 954
+  },
+  {
+   "test": "place, bottom bits",
+   "x": 8,
+   "GBps": 946
+  },
+  {
+   "test": "place, top bits",
+   "x": 8,
+   "GBps": 938
+  },
+  {
+   "test": "place, bottom bits",
+   "x": 12,
+   "GBps": 958
+  },
+  {
+   "test": "place, top bits",
+   "x": 12,
+   "GBps": 547
+  },
+  {
+   "test": "place, bottom bits",
+   "x": 16,
+   "GBps": 551
+  },
+  {
+   "test": "place, top bits",
+   "x": 16,
+   "GBps": 553
+  },
+  {
+   "test": "touch",
+   "x": 128,
+   "GBps": 534
+  },
+  {
+   "test": "touch",
+   "x": 256,
+   "GBps": 906
+  },
+  {
+   "test": "touch",
+   "x": 512,
+   "GBps": 1466
+  },
+  {
+   "test": "touch",
+   "x": 1024,
+   "GBps": 1748
+  },
+  {
+   "test": "touch",
+   "x": 4096,
+   "GBps": 2775
+  },
+  {
+   "test": "touch",
+   "x": 65536,
+   "GBps": 3409
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+[
+ {
+  "work_ms": 0.2,
+  "duty": 100,
+  "fell_after_s": null,
+  "kernels_per_s": 4825,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 244.22,
+   "use": 99.0,
+   "use_mem": 100.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 0.2,
+  "duty": 90,
+  "fell_after_s": null,
+  "kernels_per_s": 3715,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 218.70499999999998,
+   "use": 82.0,
+   "use_mem": 93.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 0.2,
+  "duty": 75,
+  "fell_after_s": null,
+  "kernels_per_s": 3286,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 195.965,
+   "use": 65.0,
+   "use_mem": 76.5
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 0.2,
+  "duty": 50,
+  "fell_after_s": null,
+  "kernels_per_s": 2204,
+  "end": {
+   "mem": 9251.0,
+   "core": 1920.0,
+   "power": 166.735,
+   "use": 46.0,
+   "use_mem": 53.5
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 2.0,
+  "duty": 100,
+  "fell_after_s": null,
+  "kernels_per_s": 517,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 253.89,
+   "use": 100.0,
+   "use_mem": 100.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 2.0,
+  "duty": 90,
+  "fell_after_s": null,
+  "kernels_per_s": 458,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 237.825,
+   "use": 88.5,
+   "use_mem": 100.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 2.0,
+  "duty": 75,
+  "fell_after_s": null,
+  "kernels_per_s": 371,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 212.58,
+   "use": 71.0,
+   "use_mem": 86.5
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 2.0,
+  "duty": 50,
+  "fell_after_s": null,
+  "kernels_per_s": 248,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 177.14,
+   "use": 49.0,
+   "use_mem": 59.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 10.0,
+  "duty": 100,
+  "fell_after_s": null,
+  "kernels_per_s": 341,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 248.45,
+   "use": 98.0,
+   "use_mem": 100.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 10.0,
+  "duty": 90,
+  "fell_after_s": null,
+  "kernels_per_s": 279,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 234.57,
+   "use": 89.0,
+   "use_mem": 99.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 10.0,
+  "duty": 75,
+  "fell_after_s": null,
+  "kernels_per_s": 246,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 212.33999999999997,
+   "use": 75.0,
+   "use_mem": 85.0
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ },
+ {
+  "work_ms": 10.0,
+  "duty": 50,
+  "fell_after_s": null,
+  "kernels_per_s": 165,
+  "end": {
+   "mem": 9251.0,
+   "core": 1905.0,
+   "power": 175.255,
+   "use": 50.0,
+   "use_mem": 56.5
+  },
+  "reasons": [
+   "0x0000000000000000"
+  ]
+ }
+]

@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F48 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F52 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -16,8 +16,24 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F48 are the latest results),
 - **H3** (the best choice for a time limit can be predicted): the simple rule is the result on MMLU-Pro. A
   voting 3B beats a 7B that is cut at 5 s (F47), but a 7B asked for its letter just before the limit beats the
   3B by 9.0 points, p = 0.0024 (F48), and is ahead at every limit from 3 to 8 s.
-- **Now:** five confirmatory tests are finished. The paper has a draft ([PAPER.md](PAPER.md)) with the
-  corrected conclusion. Next: step 7.
+- **Now:** five confirmatory tests are finished and the paper has a draft. Next: the plan below.
+
+## Plan (2027-01-01)
+
+In this order. GPU time in all: about 15 minutes, in sessions of 5 or less.
+
+| # | Step | GPU | Done when | Stop if |
+|---|---|---|---|---|
+| A | A real use of the memory compression (F52): index lists and a sparse matrix, with code that does not know about it | about 5 min | measured against normal memory and against indices packed in software | the gain is below 1.2x, or packing in software wins everywhere |
+| B | Are the two llama-server defects of F42 still in the current version? Needs a download | about 5 min | reproduced or gone, with a short script | they are gone |
+| C | Short report on this card: F49, F51, F52, and A if it holds | none | every number checked against `results/` | |
+| D | The five tests (PAPER.md) as a technical report: finish reading three related works, review the text | none | no claim of novelty beyond RELATED_WORK.md | |
+| E | Publish: a remote repository, the reports, the defects of B. Ask others to run the scripts on other cards | none | results from at least one other card | |
+
+Estimate for A: in a sparse matrix with 32-bit values and indices the values do not compress, so at most about 1.26x; lists of indices alone
+reach 1.6-1.7x. Packing 12-bit offsets in software reads 2.7x less, but needs its own code and loses direct access.
+
+When the slow clocks come back (F51): one minute of `bench/clock_states.py`, before anything else.
 
 ## State of the files
 
@@ -78,10 +94,12 @@ First draft in [PAPER.md](PAPER.md), 2027-01-01. Its numbers were checked agains
 Started 2027-01-01. F49: compressible memory works on this card, which was not found documented. Its use for weights with
 precision by block was tested and dropped (F50). Left, in short sessions:
 
-1. **Reduced clocks: remedy found (F51)**, `scripts/keep_clocks.py`, 1.5-1.7x. Open: does it hold on other cards, drivers and programs
-   (Ollama, LM Studio)? Only others can test that, so it is worth publishing with the script. Also open: an hour-long run,
-   and the temperature in it.
-2. Which store patterns of a kernel get compressed (F49)? About 2 minutes.
+1. **Reduced clocks (F51):** remedy found, `scripts/keep_clocks.py`, 1.5-1.7x. The slowdown comes and goes with a state of the machine.
+   Find what switches it: run `bench/clock_states.py --conditions draft --seconds 24` (1 minute) at different moments and compare
+   the stored context. Ruled out in the good state: browser, video, 3D drawing, nobody at the PC, the load itself. Left: the other programs
+   of the slow period, and time since start or sleep. Do not publish a cause before that.
+2. **Memory compression (F49, F52):** the rules are measured. Open: a real use, for example sorted indices of a sparse matrix or a search
+   index, and the same scripts on another card.
 3. Texture units to decode weights: an estimate first, no GPU.
 
 ## Smaller open points

@@ -4793,5 +4793,993 @@
     ]
    }
   ]
+ },
+ {
+  "when": "2027-01-01 11:32",
+  "test": "baseline",
+  "condition": "draft",
+  "rows": [
+   {
+    "ms": 11.02,
+    "mem": 9251,
+    "core": 1935,
+    "power": 131,
+    "use": 64,
+    "use_mem": 41,
+    "temp": 62,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.97,
+    "mem": 9251,
+    "core": 1935,
+    "power": 206,
+    "use": 75,
+    "use_mem": 54,
+    "temp": 68,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.27,
+    "mem": 9251,
+    "core": 1935,
+    "power": 217,
+    "use": 74,
+    "use_mem": 57,
+    "temp": 70,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 10.08,
+    "mem": 9251,
+    "core": 1920,
+    "power": 216,
+    "use": 74,
+    "use_mem": 50,
+    "temp": 71,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.81,
+    "mem": 9251,
+    "core": 1920,
+    "power": 214,
+    "use": 76,
+    "use_mem": 57,
+    "temp": 71,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.43,
+    "mem": 9251,
+    "core": 1920,
+    "power": 217,
+    "use": 70,
+    "use_mem": 53,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.53,
+    "mem": 9251,
+    "core": 1920,
+    "power": 220,
+    "use": 73,
+    "use_mem": 51,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.63,
+    "mem": 9251,
+    "core": 1920,
+    "power": 221,
+    "use": 73,
+    "use_mem": 52,
+    "temp": 73,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.18,
+    "mem": 9251,
+    "core": 1920,
+    "power": 223,
+    "use": 75,
+    "use_mem": 54,
+    "temp": 73,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.26,
+    "mem": 9251,
+    "core": 1920,
+    "power": 224,
+    "use": 78,
+    "use_mem": 56,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.23,
+    "mem": 9251,
+    "core": 1920,
+    "power": 224,
+    "use": 75,
+    "use_mem": 53,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 9.25,
+    "mem": 9251,
+    "core": 1920,
+    "power": 225,
+    "use": 75,
+    "use_mem": 54,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000004"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 1
+   },
+   {
+    "ms": 9.44,
+    "mem": 9251,
+    "core": 1920,
+    "power": 226,
+    "use": 75,
+    "use_mem": 54,
+    "temp": 75,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 1
+   }
+  ],
+  "beside": "browser open, no video"
+ },
+ {
+  "when": "2027-01-01 11:34",
+  "test": "baseline",
+  "condition": "draft",
+  "rows": [
+   {
+    "ms": 13.09,
+    "mem": 9251,
+    "core": 1935,
+    "power": 96,
+    "use": 69,
+    "use_mem": 44,
+    "temp": 58,
+    "pstates": [
+     "P2",
+     "P3",
+     "P5"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ],
+    "video_decoder": 18,
+    "no_input_s": 2
+   },
+   {
+    "ms": 11.07,
+    "mem": 9251,
+    "core": 1935,
+    "power": 198,
+    "use": 72,
+    "use_mem": 48,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 10,
+    "no_input_s": 1
+   },
+   {
+    "ms": 10.67,
+    "mem": 9251,
+    "core": 1935,
+    "power": 203,
+    "use": 71,
+    "use_mem": 48,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 12,
+    "no_input_s": 3
+   },
+   {
+    "ms": 12.05,
+    "mem": 9251,
+    "core": 1935,
+    "power": 195,
+    "use": 70,
+    "use_mem": 44,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 12,
+    "no_input_s": 0
+   },
+   {
+    "ms": 10.74,
+    "mem": 9251,
+    "core": 1920,
+    "power": 201,
+    "use": 74,
+    "use_mem": 48,
+    "temp": 68,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 12,
+    "no_input_s": 2
+   },
+   {
+    "ms": 11.1,
+    "mem": 9251,
+    "core": 1920,
+    "power": 200,
+    "use": 68,
+    "use_mem": 44,
+    "temp": 68,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 10,
+    "no_input_s": 4
+   },
+   {
+    "ms": 10.26,
+    "mem": 9251,
+    "core": 1920,
+    "power": 210,
+    "use": 76,
+    "use_mem": 52,
+    "temp": 69,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 12,
+    "no_input_s": 6
+   },
+   {
+    "ms": 9.92,
+    "mem": 9251,
+    "core": 1920,
+    "power": 211,
+    "use": 74,
+    "use_mem": 52,
+    "temp": 70,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 12,
+    "no_input_s": 8
+   },
+   {
+    "ms": 9.98,
+    "mem": 9251,
+    "core": 1920,
+    "power": 210,
+    "use": 78,
+    "use_mem": 56,
+    "temp": 70,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 10,
+    "no_input_s": 10
+   },
+   {
+    "ms": 9.71,
+    "mem": 9251,
+    "core": 1920,
+    "power": 218,
+    "use": 76,
+    "use_mem": 52,
+    "temp": 71,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 10,
+    "no_input_s": 12
+   },
+   {
+    "ms": 9.61,
+    "mem": 9251,
+    "core": 1920,
+    "power": 218,
+    "use": 77,
+    "use_mem": 53,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 11,
+    "no_input_s": 14
+   }
+  ],
+  "beside": "1080p video in a browser"
+ },
+ {
+  "when": "2027-01-01 11:35",
+  "test": "baseline",
+  "condition": "draft",
+  "rows": [
+   {
+    "ms": 11.8,
+    "mem": 9251,
+    "core": 1935,
+    "power": 163,
+    "use": 76,
+    "use_mem": 47,
+    "temp": 64,
+    "pstates": [
+     "P2",
+     "P3"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ],
+    "video_decoder": 19,
+    "no_input_s": 0
+   },
+   {
+    "ms": 13.87,
+    "mem": 9251,
+    "core": 1935,
+    "power": 180,
+    "use": 56,
+    "use_mem": 38,
+    "temp": 64,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 11,
+    "no_input_s": 0
+   },
+   {
+    "ms": 15.38,
+    "mem": 9251,
+    "core": 1935,
+    "power": 180,
+    "use": 54,
+    "use_mem": 34,
+    "temp": 65,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 10,
+    "no_input_s": 0
+   },
+   {
+    "ms": 12.24,
+    "mem": 9251,
+    "core": 1935,
+    "power": 179,
+    "use": 64,
+    "use_mem": 40,
+    "temp": 67,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 9,
+    "no_input_s": 0
+   },
+   {
+    "ms": 10.22,
+    "mem": 9251,
+    "core": 1920,
+    "power": 211,
+    "use": 79,
+    "use_mem": 54,
+    "temp": 70,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 20,
+    "no_input_s": 0
+   },
+   {
+    "ms": 10.47,
+    "mem": 9251,
+    "core": 1920,
+    "power": 211,
+    "use": 78,
+    "use_mem": 49,
+    "temp": 71,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 10,
+    "no_input_s": 0
+   },
+   {
+    "ms": 10.54,
+    "mem": 9251,
+    "core": 1920,
+    "power": 210,
+    "use": 77,
+    "use_mem": 49,
+    "temp": 71,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 10,
+    "no_input_s": 0
+   },
+   {
+    "ms": 10.84,
+    "mem": 9251,
+    "core": 1920,
+    "power": 205,
+    "use": 70,
+    "use_mem": 45,
+    "temp": 71,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 15,
+    "no_input_s": 2
+   },
+   {
+    "ms": 9.8,
+    "mem": 9251,
+    "core": 1920,
+    "power": 216,
+    "use": 80,
+    "use_mem": 55,
+    "temp": 72,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 11,
+    "no_input_s": 4
+   },
+   {
+    "ms": 9.31,
+    "mem": 9251,
+    "core": 1920,
+    "power": 224,
+    "use": 82,
+    "use_mem": 57,
+    "temp": 73,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 11,
+    "no_input_s": 0
+   },
+   {
+    "ms": 8.91,
+    "mem": 9251,
+    "core": 1920,
+    "power": 227,
+    "use": 82,
+    "use_mem": 55,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000004"
+    ],
+    "video_decoder": 14,
+    "no_input_s": 2
+   }
+  ],
+  "beside": "1080p video in a browser"
+ },
+ {
+  "when": "2027-01-01 11:36",
+  "test": "baseline",
+  "condition": "draft",
+  "rows": [
+   {
+    "ms": 16.75,
+    "mem": 9251,
+    "core": 1935,
+    "power": 140,
+    "use": 61,
+    "use_mem": 36,
+    "temp": 63,
+    "pstates": [
+     "P2",
+     "P3",
+     "P5"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 14.24,
+    "mem": 9251,
+    "core": 1935,
+    "power": 182,
+    "use": 57,
+    "use_mem": 36,
+    "temp": 66,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 3
+   },
+   {
+    "ms": 13.97,
+    "mem": 9251,
+    "core": 1920,
+    "power": 188,
+    "use": 65,
+    "use_mem": 44,
+    "temp": 68,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 14.45,
+    "mem": 9251,
+    "core": 1920,
+    "power": 186,
+    "use": 54,
+    "use_mem": 34,
+    "temp": 68,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 0
+   },
+   {
+    "ms": 15.51,
+    "mem": 9251,
+    "core": 1920,
+    "power": 177,
+    "use": 61,
+    "use_mem": 39,
+    "temp": 67,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 1
+   },
+   {
+    "ms": 14.06,
+    "mem": 9251,
+    "core": 1920,
+    "power": 184,
+    "use": 63,
+    "use_mem": 42,
+    "temp": 69,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 2
+   },
+   {
+    "ms": 15.67,
+    "mem": 9251,
+    "core": 1920,
+    "power": 179,
+    "use": 51,
+    "use_mem": 33,
+    "temp": 68,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 1
+   },
+   {
+    "ms": 14.05,
+    "mem": 9251,
+    "core": 1920,
+    "power": 185,
+    "use": 53,
+    "use_mem": 34,
+    "temp": 69,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000000"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 4
+   }
+  ],
+  "beside": "3D drawing in a browser"
+ },
+ {
+  "when": "2027-01-01 11:47",
+  "test": "baseline",
+  "condition": "draft",
+  "rows": [
+   {
+    "ms": 10.12,
+    "mem": 9251,
+    "core": 1920,
+    "power": 161,
+    "use": 67,
+    "use_mem": 49,
+    "temp": 70,
+    "pstates": [
+     "P2",
+     "P5"
+    ],
+    "reasons": [
+     "0x0000000000000000",
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 217
+   },
+   {
+    "ms": 9.78,
+    "mem": 9251,
+    "core": 1920,
+    "power": 216,
+    "use": 70,
+    "use_mem": 53,
+    "temp": 74,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 219
+   },
+   {
+    "ms": 9.98,
+    "mem": 9251,
+    "core": 1920,
+    "power": 215,
+    "use": 73,
+    "use_mem": 55,
+    "temp": 75,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 221
+   },
+   {
+    "ms": 10.02,
+    "mem": 9251,
+    "core": 1920,
+    "power": 215,
+    "use": 68,
+    "use_mem": 50,
+    "temp": 76,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 223
+   },
+   {
+    "ms": 9.97,
+    "mem": 9251,
+    "core": 1920,
+    "power": 219,
+    "use": 69,
+    "use_mem": 50,
+    "temp": 76,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 225
+   },
+   {
+    "ms": 10.09,
+    "mem": 9251,
+    "core": 1920,
+    "power": 219,
+    "use": 70,
+    "use_mem": 52,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 227
+   },
+   {
+    "ms": 10.19,
+    "mem": 9251,
+    "core": 1920,
+    "power": 220,
+    "use": 70,
+    "use_mem": 52,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 229
+   },
+   {
+    "ms": 10.2,
+    "mem": 9251,
+    "core": 1920,
+    "power": 218,
+    "use": 70,
+    "use_mem": 51,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 231
+   },
+   {
+    "ms": 9.92,
+    "mem": 9251,
+    "core": 1920,
+    "power": 220,
+    "use": 72,
+    "use_mem": 54,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 233
+   },
+   {
+    "ms": 10.24,
+    "mem": 9251,
+    "core": 1920,
+    "power": 217,
+    "use": 69,
+    "use_mem": 51,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 236
+   },
+   {
+    "ms": 10.01,
+    "mem": 9251,
+    "core": 1920,
+    "power": 221,
+    "use": 70,
+    "use_mem": 52,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 237
+   },
+   {
+    "ms": 10.16,
+    "mem": 9251,
+    "core": 1920,
+    "power": 218,
+    "use": 68,
+    "use_mem": 50,
+    "temp": 77,
+    "pstates": [
+     "P2"
+    ],
+    "reasons": [
+     "0x0000000000000001"
+    ],
+    "video_decoder": 0,
+    "no_input_s": 239
+   }
+  ],
+  "beside": "nobody at the PC for 217-239 s"
  }
 ]
