@@ -165,7 +165,7 @@ class ParallelSampler:
         finished: dict[int, list[int]] = {}
         seen = [0] * self.n
         steps = 0
-        took = 0.0
+        took, rows = 0.0, [[] for _ in range(self.n)]
         while True:
             began = time.perf_counter()
             if stop_at is not None and began + took > stop_at:

@@ -81,6 +81,8 @@ def ask(run, close, prompt, reserve):
     torch.cuda.synchronize()
     t0 = time.perf_counter()
     run.sampler.start(prompt)
+    torch.cuda.synchronize()
+    prefill = time.perf_counter() - t0
     seqs, _ = run.sampler.run(CAP, [run.eos], CHECK_V, stop_when=agreed, stop_at=t0 + T - reserve)
     ended = agreed({}) or len(answers) == N or all(len(s) >= CAP for b, s in enumerate(seqs) if b not in answers)
     t1, letters = time.perf_counter(), []
@@ -88,7 +90,7 @@ def ask(run, close, prompt, reserve):
         letters = [x for b, x in enumerate(close()) if b not in answers]
     vote = majority(order + letters)
     t2 = time.perf_counter()
-    return {"answer": vote, "s": round(t2 - t0, 4), "close_s": round(t2 - t1, 4), "closed": not ended, "finished": order, "letters": letters,
+    return {"answer": vote, "s": round(t2 - t0, 4), "prefill_s": round(prefill, 4), "close_s": round(t2 - t1, 4), "closed": not ended, "finished": order, "letters": letters,
             "tokens": [len(s) for s in seqs]}
 
 

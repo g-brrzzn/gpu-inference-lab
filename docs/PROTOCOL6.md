@@ -51,3 +51,12 @@ its end, and the 7B has 19. With about 19 right the 3B would reach 51.3%, agains
 
 Questions 388-412, which are not in the test (`results/h3_close_vote_trial.json`): 5 of 25 were closed, closing took 0.06 s in the median and 0.13 s at most, and no
 question ran over 5 s. On three of these questions the 24 letters equalled those of the engine's reference path.
+
+## Amendment, before any answer of the test was stored or seen
+
+The first start, on 2027-01-01 at about 16:54, ended with an error and wrote no file. On one question reading the prompt took almost the whole 5 s, and the
+program could not handle a vote without a single step. At about that time another job with a dozen processes had started on the same PC. Reading all 71 prompts
+again, without producing answers, took 0.28 to 1.23 s each.
+
+Changes: the program now handles that case (every answer is asked for its letter after its first token), and the time to read the prompt is stored. The test starts
+only when no other heavy job is running. Arms, questions, limit, reserve and decision stay as they are.
