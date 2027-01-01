@@ -5,7 +5,7 @@ to do with the arithmetic that stays idle, how to spend a limited time per quest
 documented.
 
 Everything ran on one machine: RTX 3070 Ti 8 GB, Ryzen 5 7600, Windows 11, driver 610.88. Each number comes from a script in `bench/` and a
-file in `results/`, and has an entry (F1 to F55) in [docs/FINDINGS.md](docs/FINDINGS.md).
+file in `results/`, and has an entry (F1 to F56) in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Results
 
@@ -57,11 +57,11 @@ While the weights stream in, most of the arithmetic units wait. One step that pr
 step that produces one. That room can go to a draft model, which makes one answer faster, or to several answers and a vote, which makes the
 result more accurate.
 
-Five tests compared the options. The rules, the questions and the expected outcome of each were committed before it ran.
+Six tests compared the options. The rules, the questions and the expected outcome of each were committed before it ran.
 
-![Accuracy gaps of the five tests](docs/figures/tests.svg)
+![Accuracy gaps of the six tests](docs/figures/tests.svg)
 
-*Each line is one comparison, with the vote on the right. The second test holds two of them. In the last two rows both models had 5 seconds per question.*
+*Each line is one comparison, with the vote on the right. The second test holds two of them. In the last three rows both models had 5 seconds per question.*
 
 Votes helped the same model in all three tests. In older runs with every answer stored, the gain came from counting the answers, and stopping at 3 alike cost at most one
 point (F55). They look almost free next to an answer decoded token by token. Against an answer with a draft
@@ -80,8 +80,8 @@ An average hides late answers. The 7B needs 4.8 s per question on average, yet i
 
 The first version of this test threw unfinished answers away, and a voting 3B beat the 7B, 47.7% to 38.3%. Then the 7B was stopped
 just before the limit and asked for its letter, which takes 0.02 s. It rose to 56.7% and won. At 3 s it already had 51.3% right, as much as the voting 3B
-with no limit. A comparison under a time limit can name the wrong winner if it discards unfinished answers. The voting 3B has not been
-given the same help yet. It missed the limit on 71 of the 300 questions, so its 47.7% may be too low.
+with no limit. A comparison under a time limit can name the wrong winner if it discards unfinished answers. The vote then got
+the same help: its unfinished answers were asked for a letter too. The 7B stayed ahead, 56.7% to 50.3% (p = 0.040).
 
 That asking beats cutting was already known for single answers. The full report, with the related work, is [docs/PAPER.md](docs/PAPER.md).
 
@@ -186,8 +186,8 @@ Results from other cards are the most useful addition, above all for `bench/comp
 | Document | For |
 |---|---|
 | [STUDY.md](docs/STUDY.md), [ENGINE.md](docs/ENGINE.md) | where the time of one token goes, and the engine in detail |
-| [PAPER.md](docs/PAPER.md) | the five tests on models, votes and time limits |
+| [PAPER.md](docs/PAPER.md) | the six tests on models, votes and time limits |
 | [CARD.md](docs/CARD.md) | memory compression and clocks |
 | [FINDINGS.md](docs/FINDINGS.md) | every result in order, failures included |
-| Test rules [1](docs/PROTOCOL.md), [2](docs/PROTOCOL2.md), [3](docs/PROTOCOL3.md), [4](docs/PROTOCOL4.md), [5](docs/PROTOCOL5.md) | what was fixed before each test, and its outcome |
+| Test rules [1](docs/PROTOCOL.md), [2](docs/PROTOCOL2.md), [3](docs/PROTOCOL3.md), [4](docs/PROTOCOL4.md), [5](docs/PROTOCOL5.md), [6](docs/PROTOCOL6.md) | what was fixed before each test, and its outcome |
 | [NEXT_STEPS.md](docs/NEXT_STEPS.md) | what is open |

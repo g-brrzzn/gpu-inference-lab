@@ -1817,3 +1817,17 @@ can be taken one at a time. Points, with 95% intervals:
 - Counting helped in all five sets. Sampling alone had no steady effect: the interval includes zero in four sets, and on ARC it lost points.
 - On MMLU-Pro the two parts cannot be told apart well with 88 questions. Part of the 5.0 points of F44 may come from sampling.
 - Exploratory. All questions had been used before, and the confirmatory runs stored no answers after the stop, so they cannot be split this way.
+
+## F56. With the same help on both sides the 7B stays ahead of the voting 3B at 5 s (2027-01-01, confirmatory)
+
+[PROTOCOL6.md](PROTOCOL6.md), `bench/h3_close_vote.py`, `results/h3_close_vote_verdict.json`. MMLU-Pro, the 300 questions of F47 and F48.
+
+| At 5 s | 3B, vote | 7B, asked in time | Gap | p |
+|---|---|---|---|---|
+| Vote cut (F48) | 47.7% | 56.7% | 9.0 (3.7 to 14.7) | 0.0024 |
+| Vote asked for its letters too | 50.3% | 56.7% | **6.3 (0.7 to 12.0)** | **0.040** |
+
+- F48 holds, with a smaller and less certain gap. The bias of the design favors the 3B: only its late questions were drawn again.
+- **Asking unfinished answers for a letter did not help the vote.** On the 71 late questions it gave as many right as counting the finished answers of the same
+  run (16). The letters were right in 23% of 351 cases, against 43% for the 7B on its own late questions (F48).
+- A first start failed before any answer was stored: a prompt took almost 5 s to read, at about the time another heavy job started on the PC. The cause was not proven.

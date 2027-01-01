@@ -273,3 +273,5 @@ Short dated entries: what was done, what was learned, what is next.
   pasted text from language models. Next: publish (licence, authors, remote).
 - 2027-01-01: F55 (a vote gains by counting; stored answers). New plan in NEXT_STEPS.md: close the holes of the reports, other cards, compression in depth, INT4
   only after an estimate. `main` equals `protocol-3`; the repository is public, so every push is a publication.
+- 2027-01-01: protocol 6 (F56): with the same help for the vote the 7B stays ahead at 5 s, 6.3 points, p = 0.040. No other card is available, so the plan relies on
+  predictions, repeats and a second family of models. Check for other heavy jobs on the PC before a run against the clock.

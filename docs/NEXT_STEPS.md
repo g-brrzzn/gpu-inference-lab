@@ -2,7 +2,7 @@
 
 Written 2026-12-27, updated 2027-01-01, so that the work can be continued in a new session with no other context.
 Update it when a step is finished. Background: [RESEARCH_PLAN.md](RESEARCH_PLAN.md) (question
-and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F55 are the latest results),
+and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F56 are the latest results),
 [CLAIMS.md](CLAIMS.md) (what is proven and what is not).
 
 ## In short
@@ -16,7 +16,7 @@ and hypotheses), [FINDINGS.md](FINDINGS.md) (F44-F55 are the latest results),
 - **H3** (the best choice for a time limit can be predicted): the simple rule is the result on MMLU-Pro. A
   voting 3B beats a 7B that is cut at 5 s (F47), but a 7B asked for its letter just before the limit beats the
   3B by 9.0 points, p = 0.0024 (F48), and is ahead at every limit from 3 to 8 s.
-- **Now:** five confirmatory tests are finished and the paper has a draft. Next: the plan below.
+- **Now:** six confirmatory tests are finished and the paper has a draft. Next: the plan below.
 
 ## Plan (2027-01-01, for one card)
 
@@ -26,7 +26,7 @@ elsewhere: repeated runs under other conditions, predictions written down before
 
 | # | Phase | GPU | Done when |
 |---|---|---|---|
-| 1 | **Close the holes of the reports** | about 10 min | the vote gets the same help as the 7B ([PROTOCOL6.md](PROTOCOL6.md)), the speed tables say what they include, the repository has a licence |
+| 1 | **Close the holes of the reports** | done | done: the vote got the same help as the 7B (F56) and the speed tables say what they include. Open: a licence |
 | 2 | **Compression: predict, then measure** | 2 sessions of 5 min | a small model built from the rules of F52 predicts the reading speed of data it has not seen, and the predictions are committed first. Also new: 13-15 bits, 64-bit words, and the cost of compressing again by a copy |
 | 3 | **Repeat the findings about the card** | 2 min on each of 3 days | F49, F52 and F53 hold on three days, one of them after a restart, with driver version and uptime stored. The clocks of F51 are looked at on the same occasions |
 | 4 | **How far do the results on votes reach?** | part 1 none, part 2 about 15 min | part 1: from stored times, a map of which method wins if a vote cost more or less against one answer, as it would on a card with another ratio of arithmetic to bandwidth (a card that is faster at everything only moves the time limit). Part 2: one frozen test of vote against single answer on Llama-3.2, a family not used for votes so far |
@@ -45,7 +45,7 @@ When the slow clocks come back (F51): one minute of `bench/clock_states.py`, bef
 
 ## State of the files
 
-Everything up to F55 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
+Everything up to F56 is on `main` and on `protocol-3`, which are equal. The repository on GitHub is public.
 
 Not in git, needed by the scripts: `models/`, `third_party/llama.cpp-b13554/`, and
 `.cache/data/mmlu_pro/` (see [SETUP.md](SETUP.md)).
@@ -80,6 +80,7 @@ Outcome section in PROTOCOL3.md, F44, CLAIMS.md, ROADMAP.md, RESEARCH_PLAN.md an
 Done 2026-12-31 in the short form of [PROTOCOL4.md](PROTOCOL4.md): `results/h3_verdict.json`, F47.
 
 Then corrected by [PROTOCOL5.md](PROTOCOL5.md), 2027-01-01, F48: the 7B wins if it is asked for its letter in time.
+It still wins, by 6.3 points, if the vote gets the same help ([PROTOCOL6.md](PROTOCOL6.md), F56).
 
 Tests are kept short: reuse stored answers and compute the sample size first.
 
@@ -91,8 +92,6 @@ First draft in [PAPER.md](PAPER.md), 2027-01-01. Its numbers were checked agains
 - Author names and where to publish it.
 - **How new it is** ([RELATED_WORK.md](RELATED_WORK.md), last section): little. Most results confirm known ones on
   other hardware. Decide whether the text is a paper or a technical report.
-- Optional, short GPU session: ask the 3B's unfinished answers for a letter as well, so that both sides of F48 have
-  the same help. Its texts were not stored, so the vote has to run again.
 
 ## Step 8: something new, specific to this card
 

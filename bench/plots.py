@@ -270,20 +270,22 @@ def fig_deadline():
 
 
 def fig_tests():
-    """Accuracy gaps of the five tests with fixed rules (F35, F37, F44, F47, F48), with 95% intervals."""
+    """Accuracy gaps of the six tests with fixed rules (F35, F37, F44, F47, F48, F56), with 95% intervals."""
     rows = load("confirm_vote_qwen2.5-1.5b.json")["rows"]
     d = [(r["V"]["answer"] == r["gold"]) - (r["S"]["answer"] == r["gold"]) for r in rows]
     rng = random.Random(0)
     boot = sorted(100 * sum(rng.choices(d, k=len(d))) / len(d) for _ in range(4000))
     arc, p3, h3, close = (load(f) for f in ("arc_verdict_test.json", "protocol3_verdict_test.json", "h3_verdict.json", "h3_close_verdict.json"))
+    both = load("h3_close_vote_verdict.json")
     c, a, r5 = arc["A_vs_C"], arc["A_vs_B"], close["5.0"]
     items = [("1.5B: vote or one answer", "GSM8K, 250 questions, 1.43x the time", 100 * sum(d) / len(d), (boot[100], boot[3899])),
              ("1.5B: vote or one answer", "ARC-Challenge, 500 questions, 1.28x the time", 100 * c["gap"], [100 * x for x in c["gap_ci95"]]),
              ("7B: vote or one answer", "MMLU-Pro, 500 questions, 2.23x the time", p3["gap_points"], p3["gap_95"]),
              ("Voting 1.5B or 3B", "ARC-Challenge, 1172 questions, 0.71x the time", 100 * a["gap"], [100 * x for x in a["gap_ci95"]]),
              ("Voting 3B or 7B, cut at 5 s", "MMLU-Pro, 300 questions", h3["gap_points"], h3["gap_95"]),
-             ("Voting 3B or 7B, asked before 5 s", "MMLU-Pro, 300 questions", r5["gap_points"], r5["gap_95"])]
-    fig, ax = plt.subplots(figsize=(8.2, 3.9))
+             ("Voting 3B or 7B, 7B asked before 5 s", "MMLU-Pro, same 300 questions", r5["gap_points"], r5["gap_95"]),
+             ("Voting 3B or 7B, both asked before 5 s", "MMLU-Pro, same 300 questions", both["gap_points"], both["gap_95"])]
+    fig, ax = plt.subplots(figsize=(8.2, 4.4))
     for y, (name, note, gap, (lo, hi)) in enumerate(items):
         color = ENGINE if gap > 0 else LLAMA
         ax.plot([lo, hi], [y, y], color=color, linewidth=2)

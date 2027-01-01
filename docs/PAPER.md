@@ -7,13 +7,13 @@ Technical report, draft of 2027-01-01. Numbers come from the files in `results/`
 When a language model serves one user, the GPU spends its time reading weights and most of its arithmetic is idle. A draft model can use
 that arithmetic to make one answer faster. Writing several answers at once and taking a vote uses it to make the answer more accurate. If
 memory allows, a larger model is a third option. This report compares the three by wall-clock time on an RTX 3070 Ti with 8 GB, using Qwen2.5
-models of 1.5B, 3B and 7B, in five tests whose rules were committed before the run.
+models of 1.5B, 3B and 7B, in six tests whose rules were committed before the run.
 
 A vote of 8 answers, stopped when 3 agree, beat one answer of the same model in the three cases tested, by 5.0 to 7.6 points. It took 1.28 to
 2.23 times as long as an answer sped up by a draft model. Counting average time, a 3B with a draft model beat a voting 1.5B by 6.6 points and
 took 1.40 times as long. With a hard limit of 5 s per question and late answers thrown away, a voting 3B had 47.7% right and a 7B 38.3%,
 although the 7B needs only 4.8 s on average. That order reversed once the 7B was asked for its answer 0.1 s before the limit: it then
-had 56.7% right. In these tests the best use of a time limit was the larger model with a draft model, asked for its answer before time
+had 56.7% right. It stayed ahead, by 6.3 points (p = 0.040), when the vote's unfinished answers were asked for as well. In these tests the best use of a time limit was the larger model with a draft model, asked for its answer before time
 runs out. Votes helped when about twice the time was acceptable.
 
 ## 1. Introduction
@@ -30,7 +30,7 @@ gives the most right answers within a time limit. Most work on this counts token
 other hardware (section 2).
 
 This report adds wall-clock comparisons on a consumer GPU in which the single answer always has a draft model. Against that rival a vote
-costs more than it first seems. The rules, questions and expected outcome of the five tests were committed before each run, and two of the
+costs more than it first seems. The rules, questions and expected outcome of the six tests were committed before each run, and two of the
 outcomes went against expectations. One of the tests also shows how a comparison can go wrong: a smaller model that votes beat a larger one only
 because the larger one's unfinished answers were thrown away.
 
@@ -79,10 +79,11 @@ Time is wall time per question, prompt included, with the model already loaded. 
 tokens, and to 1024 on MMLU-Pro. An answer from which no number or letter can be read counts as wrong.
 
 For each test a file with the arms, questions and decision rules was committed first
-([1](PROTOCOL.md), [2](PROTOCOL2.md), [3](PROTOCOL3.md), [4](PROTOCOL4.md), [5](PROTOCOL5.md)). Accuracy is compared with a two-sided sign test on the
+([1](PROTOCOL.md), [2](PROTOCOL2.md), [3](PROTOCOL3.md), [4](PROTOCOL4.md), [5](PROTOCOL5.md), [6](PROTOCOL6.md)). Accuracy is compared with a two-sided sign test on the
 questions where only one arm is right; intervals are 95% bootstrap intervals. In tests 1 to 3 no arm had seen
 the questions. In test 4 the answers of the 7B came from test 3 and were known when the limit was
-chosen; only the 3B's were new. In test 5 only the closing letters were new.
+chosen; only the 3B's were new. In test 5 only the closing letters were new, and in test 6 only the 71 questions on which the
+3B had been late. Tests 4 to 6 share the same 300 questions.
 
 ## 4. What a vote costs
 
@@ -160,6 +161,15 @@ At 5 s the 7B is 9.0 points ahead (3.7 to 14.7), 51 questions against 24, p = 0.
 129 answers closed this way 55 were right. So most of the 3B's lead in section 5.4 came from throwing the 7B's answers away.
 That asking beats cutting was known for single answers [9].
 
+### 5.6 Test: the same help for the vote
+
+Section 5.5 helps only one side. Here the voting 3B gets the same: just before 5 s every unfinished answer is asked for its letter, and all 8 count. This
+takes 0.06 s. The 71 questions on which the vote had been late ran again, against the real clock.
+
+The 3B rises from 47.7% to 50.3%, and the 7B stays ahead by 6.3 points (0.7 to 12.0), 48 questions against 29, p = 0.040. The letters themselves added nothing to the
+vote. Counting only the finished answers of the same run gives the same number of right answers, so the rise came from drawing the answers again. Of the 3B's
+letters 23% were right, against 43% of the 7B's.
+
 ## 6. What did not work
 
 A rule that used only times looked good at first: take the largest model that finishes 90% of questions in time, and let it vote if the vote fits
@@ -178,7 +188,7 @@ the GPU's memory was estimated at 1.3 times the speed of the CPU and dropped (F3
 - A vote differs from the single answer in two ways: it samples, and it counts. The confirmatory runs cannot separate them. In five older sets with all 8
   answers stored, counting gained 2.4 to 9.5 points each time, and sampling alone had no steady effect (F55). On MMLU-Pro, with 88 questions, sampling may
   account for part of the gain.
-- In section 5.5 only the 7B is asked for its answer. The 3B's unfinished answers were not, which might help its vote too.
+- In section 5.6 only the questions on which the 3B was late ran again, which favors the 3B. The result there is close to the 5% line.
 - The tasks are multiple choice or a number. Where a guess is worth nothing, asking early may help less.
 - The driver sometimes halves the memory clock under llama.cpp (F43). Section 5.1 compares the 7B's times only at equal
   clocks, and section 5.4 uses only questions on which the 7B was not slowed.
@@ -199,6 +209,7 @@ guide to a hard limit: at 5 s the 7B, with an average of 4.8 s, had finished onl
 | 5.3 | `bench/h3_map.py`, `bench/plots.py deadline` | `h3_map.json` |
 | 5.4 | `bench/h3_run.py`, `bench/h3_judge.py`, `bench/h3_robust.py` | `h3_verdict.json`, `h3_robust.json` |
 | 5.5 | `bench/h3_close.py` | `h3_close_verdict.json` |
+| 5.6 | `bench/h3_close_vote.py` | `h3_close_vote_verdict.json` |
 | 4 | `bench/predict_time.py`, `bench/predict_round.py` | `predict_time.json` |
 
 ## References

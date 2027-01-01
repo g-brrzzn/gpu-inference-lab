@@ -60,3 +60,16 @@ again, without producing answers, took 0.28 to 1.23 s each.
 
 Changes: the program now handles that case (every answer is asked for its letter after its first token), and the time to read the prompt is stored. The test starts
 only when no other heavy job is running. Arms, questions, limit, reserve and decision stay as they are.
+
+## Outcome (added after the run; everything above is unchanged)
+
+Run on 2027-01-01 at 17:18, `results/h3_close_vote_test.json`, `results/h3_close_vote_verdict.json`.
+
+- **Verdict: the 7B is ahead at 5 s, with the same help on both sides.** C has 56.7% right and A 50.3%: 6.3 points for C (95% interval 0.7-12.0), only C right on
+  48 questions, only A on 29, p = 0.040.
+- On the 71 questions A has 16 right, against 8 when the stored vote was cut, and C has 19. 13 votes ended in time in this run.
+- The letters did not help the vote. Counting only the finished answers of the new run also gives 16 right. Of the 351 letters 81 were right (23%). The gain from 8 to
+  16 came from drawing the answers again, which the known limits list as favoring A.
+- Closing took 0.06 s. No question ran over 5 s, and the longest took 4.90 s. Reading the prompt took 0.48 s at most.
+
+The expected outcome was right: a smaller gap with the 7B ahead. The gap was expected at 5.4 points.

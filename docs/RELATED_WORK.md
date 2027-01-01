@@ -125,7 +125,7 @@ found in these searches.
 | Small models can win under strict limits | Yes for single answers: Sun et al., EMNLP 2025 | |
 | Averages mislead under a hard deadline (F45) | Yes in general: 2611.11910, for thinking against fast modes of hosted models | The choice between model size and votes |
 | At a hard limit near the larger model's average time, a voting smaller model beats it (F47) | Not found | Little: it reverses when the larger model is asked for its answer in time (F48) |
-| A larger model asked for its answer in time beats a voting smaller one at every limit from 3 to 8 s (F48) | In part: that asking beats cutting is Sun et al., EMNLP 2025 | The comparison with votes: not found |
+| A larger model asked for its answer in time beats a voting smaller one at every limit from 3 to 8 s (F48), and at 5 s also when the vote gets the same help (F56) | In part: that asking beats cutting is Sun et al., EMNLP 2025 | The comparison with votes: not found |
 
 - **"Probe, Predict, Plan"**, arXiv 2612.40754 (24 Dec 2026), is the closest work: it picks model size, reasoning
   budget and number of votes for a time limit on personal machines (Apple, MLX), with rules fixed in
